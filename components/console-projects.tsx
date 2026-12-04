@@ -157,7 +157,10 @@ export function ConsoleProjects() {
               <div className={styles.caption}>
                 <span>{project === tensaProject ? tensa.status : t.web}</span>
                 <h3>{project.name}</h3>
-                {project === tensaProject && <p>{tensa.description}</p>}
+                {project === tensaProject && <>
+                  <p>{tensa.description}</p>
+                  <div><a href={tensaProject.caseStudyUrl}>{tensa.caseStudyLink}<ArrowUpRight size={16} aria-hidden /></a></div>
+                </>}
                 <a href={project.url} target="_blank" rel="noreferrer">
                   {project === tensaProject ? tensa.link : t.view}
                   <ArrowUpRight size={16} aria-hidden />
