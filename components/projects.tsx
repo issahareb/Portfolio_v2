@@ -249,6 +249,7 @@ export function Projects() {
     es: { studio: 'Visitar el estudio', website: 'Ver la web', code: 'Ver código' },
   }[lang]
   const links = (project: Project) => <div className={styles.projectLinks}>
+    {project.name === tensaProject.name && <a className={styles.projectAction} href={tensaProject.caseStudyUrl}><span>{tensa.caseStudyLink}</span><ArrowUpRight size={20} aria-hidden /></a>}
     {project.liveUrl && <a className={styles.projectAction} href={project.liveUrl} target="_blank" rel="noreferrer"><span>{project.name === 'Hareb Digital' ? actionCopy.studio : project.name === tensaProject.name ? tensa.link : actionCopy.website}</span><ArrowUpRight size={20} aria-hidden /></a>}
     {project.githubUrl && <a className={styles.codeAction} href={project.githubUrl} target="_blank" rel="noreferrer"><CodeXml size={16} aria-hidden />{actionCopy.code}</a>}
   </div>
@@ -260,7 +261,7 @@ export function Projects() {
       </Reveal>
       <div className={styles.featuredWork}>
         {featured.map(project => <Fragment key={project.name}><Reveal y={24}>
-          <article className={styles.projectFeature} data-project={project.name}>
+          <article className={styles.projectFeature} data-project={project.name} id={project.name === tensaProject.name ? 'tensa' : undefined}>
             <div className={styles.projectHeading}>
               <div><p className={styles.projectCategory}>{project.category}</p><h3>{project.name}</h3></div>
               <p className={styles.projectStatus}>{project.status}</p>

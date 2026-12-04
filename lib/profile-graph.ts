@@ -1,4 +1,5 @@
 import { HREFLANG, langUrl, SITE_URL, type Lang } from './i18n'
+import { tensaProject } from './tensa-project'
 
 const PERSON_ID = `${SITE_URL}/#issa-hareb`
 const WEBSITE_ID = `${SITE_URL}/#website`
@@ -111,6 +112,16 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         author: { '@id': PERSON_ID },
       },
       {
+        '@type': 'CreativeWork',
+        '@id': `${tensaProject.caseStudyUrl}#projektbericht`,
+        url: tensaProject.caseStudyUrl,
+        name: 'TENSA',
+        description: tensaProject.copy[lang].description,
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        about: { '@type': 'WebSite', name: 'TENSA', url: tensaProject.url },
+      },
+      {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         url: `${SITE_URL}/`,
@@ -130,6 +141,7 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         about: { '@id': PERSON_ID },
         mainEntity: { '@id': PERSON_ID },
         mentions: [
+          { '@id': `${tensaProject.caseStudyUrl}#projektbericht` },
           { '@id': `${SITE_URL}/#lukas-quelltext` },
           { '@id': ORGANIZATION_ID },
           { '@type': 'WebSite', name: 'Taxi B&B Essen', url: 'https://www.taxibbessen.de/' },

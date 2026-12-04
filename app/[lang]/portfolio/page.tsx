@@ -21,9 +21,9 @@ import { SiteFooter } from '@/components/site-footer'
 import { EntityBridge } from '@/components/entity-bridge'
 
 const copy = {
-  de: { title: 'Entwicklerportfolio: Taxi B&B, Hareb Digital und L.U.K.A.S.', description: 'Issa Hareb aus Essen zeigt seine Arbeit an der Taxi-Buchung für Taxi B&B, am Webauftritt von Hareb Digital und am KI-Assistenten L.U.K.A.S.' },
-  en: { title: 'Developer portfolio: Taxi B&B, Hareb Digital and L.U.K.A.S.', description: 'Explore how Issa Hareb built the Taxi B&B booking website, the Hareb Digital studio site and L.U.K.A.S., an AI assistant with a knowledge graph.' },
-  es: { title: 'Proyectos de desarrollo: Taxi B&B, Hareb Digital y L.U.K.A.S.', description: 'Descubre cómo Issa Hareb desarrolló la web de reservas de Taxi B&B, el sitio de Hareb Digital y L.U.K.A.S., su asistente de IA con un grafo de conocimiento.' },
+  de: { title: 'Portfolio: Taxi B&B, TENSA und L.U.K.A.S.', description: 'Kundenprojekte von Issa Hareb: Taxi B&B mit Online-Fahrtanfrage und TENSA mit animierter Gate-Seite und Onlineshop im Aufbau. Dazu Hareb Digital und L.U.K.A.S.' },
+  en: { title: 'Developer portfolio: Taxi B&B, TENSA and L.U.K.A.S.', description: 'Client work by Issa Hareb: the Taxi B&B booking website and the TENSA launch page, with its online shop in development. Also featuring Hareb Digital and L.U.K.A.S.' },
+  es: { title: 'Proyectos de desarrollo: Taxi B&B, TENSA y L.U.K.A.S.', description: 'Proyectos de clientes de Issa Hareb: la web de reservas de Taxi B&B y el prelanzamiento de TENSA, cuya tienda está en desarrollo. También Hareb Digital y L.U.K.A.S.' },
 }
 
 export async function generateMetadata(
