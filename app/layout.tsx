@@ -9,7 +9,8 @@ import './globals.css'
 // backend (fpissaip-source/lukas_autonom), self-injects a floating
 // button + panel into document.body. lazyOnload: not critical for first
 // paint, and the backend's own origin-check only allows this domain.
-const LUKAS_API = 'https://portfoliov2-production-992f.up.railway.app'
+// Eigene Domain statt Railway-Adresse: bleibt stabil, wenn der Dienst umzieht.
+const LUKAS_API = 'https://lukas.issahareb.me'
 
 const manrope = Manrope({
   subsets: ['latin'],
