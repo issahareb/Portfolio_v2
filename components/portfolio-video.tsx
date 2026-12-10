@@ -13,8 +13,11 @@ const LABELS = {
 }
 
 /** A visible preview plays quietly; user pause and system preferences take priority. */
-export function PortfolioVideo({ src, poster, label, active = true, playbackRate = 1, width, height }: {
-  src: string; poster?: string; label: string; active?: boolean; playbackRate?: number; width?: number; height?: number;
+export function PortfolioVideo({ src, poster, label, active = true, playbackRate = 1, previewFrom = 0, width, height }: {
+  src: string; poster?: string; label: string; active?: boolean; playbackRate?: number;
+  /** Seconds the quiet preview skips, e.g. a white title card that reads as an empty frame.
+   *  Pressing play or turning the sound on plays the full recording from the start. */
+  previewFrom?: number; width?: number; height?: number;
 }) {
   const { lang } = useLanguage()
   const t = LABELS[lang]
@@ -76,6 +79,14 @@ export function PortfolioVideo({ src, poster, label, active = true, playbackRate
     return () => { cancelled = true }
   }, [near, allowed, playbackRate])
 
+  // The quiet preview starts (and loops back) past `previewFrom`; a visitor who asked for the
+  // video or for sound gets every second of it.
+  const fullRecording = requested || !muted
+  const skipIntro = (event: { currentTarget: HTMLVideoElement }) => {
+    const element = event.currentTarget
+    if (previewFrom > 0 && !fullRecording && element.currentTime < previewFrom - 0.05) element.currentTime = previewFrom
+  }
+
   const toggle = () => {
     const element = video.current
     if (!element || !active || focusElsewhere || hidden) return
@@ -93,6 +104,7 @@ export function PortfolioVideo({ src, poster, label, active = true, playbackRate
       <video ref={video} src={src} aria-label={label} width={width} height={height}
         controls={!enhanced} autoPlay={near && allowed} muted={silentPreview || muted} loop playsInline preload="none"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onLoadedMetadata={skipIntro} onTimeUpdate={skipIntro}
         onPlaying={event => {
           const element = event.currentTarget
           if (typeof element.requestVideoFrameCallback === 'function') frameCallback.current = element.requestVideoFrameCallback(() => { frameCallback.current = null; setDecoded(true) })

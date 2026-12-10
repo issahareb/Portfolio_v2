@@ -1029,3 +1029,31 @@ html[data-perf='low'] .wellenfeld::after {
 :root { --site-header-height: calc(84px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 600px) { :root { --site-header-height: calc(76px + env(safe-area-inset-top, 0px)); } }
 [data-hero="stage"] { padding-top: calc(var(--site-header-height) + 24px); }
+
+/* Liquid Glass (components/glass). Until the WebGL glass has drawn, and wherever
+   it is not loaded (no WebGL2, Save-Data, data-perf=low), these hosts keep a
+   plain surface in the same shape. Once ready the glass layer makes their own
+   background and border transparent. */
+[data-glass-host] { -webkit-tap-highlight-color: transparent; }
+.lg-button { color: #f0f0f2; }
+.lg-button:not([data-glass-ready]) {
+  background: #14151acc;
+  border: 1px solid #ffffff22;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.lg-button[data-glass-tone='light'] { color: #101115; }
+.lg-press { outline: none; cursor: pointer; }
+.lg-press:not([data-glass-ready]) { transition: transform .18s ease, border-color .2s ease; }
+.lg-press:not([data-glass-ready]):active { transform: scale(.96); }
+.lg-press:focus-visible { outline: 2px solid #c1a1e2; outline-offset: 3px; }
+.lg-popup:not([data-glass-ready]) {
+  background: #101115f0;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 22px 55px #0008;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-press:not([data-glass-ready]) { transition: none; }
+}

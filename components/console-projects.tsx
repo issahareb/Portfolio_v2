@@ -136,6 +136,7 @@ export function ConsoleProjects() {
               name: 'Hareb Digital',
               image: '/videos/hareb-digital-final.jpg',
               video: '/videos/hareb-digital-final.mp4',
+              previewFrom: 4.23, // skip the white title cards (see projects.tsx)
               url: 'https://hareb.digital/',
             },
             {
@@ -152,6 +153,7 @@ export function ConsoleProjects() {
                   src={project.video}
                   poster={project.image}
                   label={project.name}
+                  previewFrom={'previewFrom' in project ? project.previewFrom : undefined}
                 />
               </div>
               <div className={styles.caption}>

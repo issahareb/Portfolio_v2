@@ -326,7 +326,10 @@
   content: '';
   position: absolute;
   width: 12px;
-  height: 150px;
+  /* Ends tucked under the top edge of the L.U.K.A.S. card below (36px
+     away, stacked above it), so it reads as plugged in instead of hanging
+     across the card and its call button. */
+  height: 48px;
   top: 26px;
   left: 13px;
   background: linear-gradient(90deg, #353b2b, #65774a, #353b2b);
@@ -350,21 +353,13 @@
   align-items: center;
 }
 .footer a,
-.footer button {
+.footer button:not([data-glass-host]):not([role='menuitemradio']) {
   text-decoration: underline;
   text-underline-offset: 4px;
   padding: 10px 0;
 }
 .footer button {
   cursor: pointer;
-}
-.footer select {
-  color: var(--paper);
-  background: #23271d;
-  border: 1px solid #626956;
-  border-radius: 5px;
-  min-height: 44px;
-  padding: 0 8px;
 }
 .cabinet[data-ready='true'] .caseHeader {
   top: 36px;
@@ -908,10 +903,6 @@
   }
   .footer > div {
     gap: 12px;
-  }
-  .footer select {
-    min-height: 44px;
-    padding: 0 5px;
   }
   .dialogHeader {
     padding: 18px;

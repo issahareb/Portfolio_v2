@@ -89,6 +89,8 @@ type Project = {
   video?: string
   /** Playback speed multiplier for `video` — defaults to 1 (normal speed). */
   videoPlaybackRate?: number
+  /** Seconds the muted preview skips (see PortfolioVideo). */
+  videoPreviewFrom?: number
   stack: string[]
   status: string
   featured?: boolean
@@ -123,6 +125,7 @@ type ProjectMeta = Pick<
   | 'orbImage'
   | 'video'
   | 'videoPlaybackRate'
+  | 'videoPreviewFrom'
   | 'stack'
   | 'featured'
   | 'hobby'
@@ -143,6 +146,9 @@ const PROJECT_META: ProjectMeta[] = [
     name: 'Hareb Digital',
     image: '/videos/hareb-digital-final.jpg',
     video: '/videos/hareb-digital-final.mp4',
+    // The recording opens on white "Welcome to my Portfolio" title cards, which in
+    // the card read as an empty white box. 4.23 s is the first keyframe after them.
+    videoPreviewFrom: 4.23,
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SEO / AEO'],
     featured: true,
     liveUrl: 'https://hareb.digital/',
@@ -268,7 +274,7 @@ export function Projects() {
             </div>
             <div className={styles.projectPreview}>
               <div className={styles.mediaSurface}>
-                {project.video ? <PortfolioVideo src={project.video} poster={project.image} label={`${project.name} — ${project.tagline}`} playbackRate={project.videoPlaybackRate} /> :
+                {project.video ? <PortfolioVideo src={project.video} poster={project.image} label={`${project.name} — ${project.tagline}`} playbackRate={project.videoPlaybackRate} previewFrom={project.videoPreviewFrom} /> :
                   <Image src={project.image!} alt={`${project.name} — ${project.tagline}`} width={1200} height={800} sizes="(min-width: 1024px) 1100px, 100vw" />}
               </div>
             </div>

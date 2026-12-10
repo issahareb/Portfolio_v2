@@ -423,6 +423,8 @@ export const ES: Dictionary = {
     bannerAria: 'Preferencias de cookies',
     bannerBody:
       "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway (EE. UU.) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
+    bannerShort:
+      'Solo con tu permiso, la analítica propia mide cómo se usa el sitio: secciones, clics, vídeos y pasos de formularios. Nunca recoge textos introducidos ni chats. Los datos se guardan en Railway (EE. UU.) y se eliminan tras 90 días. Rechazar no cambia nada.',
     privacyLink: 'Política de privacidad',
     acceptAll: 'Permitir',
     rejectAll: 'Rechazar',

@@ -292,7 +292,16 @@
 .site :global(#contact dl) { border-color: #ffffff18; }
 .contactAction { padding: 8px 0; color: #e3dbee; background: transparent; border: 0; border-bottom: 1px solid #c3b7d650; border-radius: 0; min-height: 44px; }
 .contactAction:hover { background: transparent; color: #ffffff; border-color: #e3dbee; }
-.brainLoading { height: 100%; display: grid; place-items: center; padding: 32px; color: #a29d94; font-size: 16px; }
+.brainLoading { position: relative; height: 100%; display: grid; place-items: center; padding: 32px; color: #a29d94; font-size: 16px; overflow: hidden; }
+/* While the graph loads, a slow violet pulse stands in for it, so the
+   stage reads as "something is coming" rather than as an empty box. */
+.brainLoading::before, .brainLoading::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; translate: -50% -50%; }
+.brainLoading::before { width: min(62%, 420px); aspect-ratio: 1; background: radial-gradient(circle, #8b6bc433 0%, #4d3a6420 38%, transparent 70%); animation: brain-breathe 3.2s ease-in-out infinite; }
+.brainLoading::after { width: min(40%, 270px); aspect-ratio: 1; border: 1px solid #b89adc40; box-shadow: 0 0 0 28px #b89adc0d, 0 0 0 64px #b89adc08, inset 0 0 40px #b89adc1f; animation: brain-ring 3.2s ease-in-out infinite; }
+.brainLoading p { position: relative; z-index: 1; margin-top: min(46%, 300px); }
+@keyframes brain-breathe { 0%, 100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.04; } }
+@keyframes brain-ring { 0%, 100% { opacity: .5; scale: .96; } 50% { opacity: 1; scale: 1.02; } }
+@media (prefers-reduced-motion: reduce) { .brainLoading::before, .brainLoading::after { animation: none; } }
 .brainPrivacy { max-width: 70ch; font-size: 15px; line-height: 1.7; color: #a39e95; margin-top: 28px; }
 .brainExhibit { border: 0; border-radius: 18px; box-shadow: none; }
 .brainToolbar { border-bottom-color: #ffffff0a; }

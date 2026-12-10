@@ -125,7 +125,7 @@ export function ConsentBanner() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none fixed inset-x-0 bottom-0 z-[119] h-56 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
+              className="pointer-events-none fixed inset-x-0 bottom-0 z-[119] h-40 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
             />
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -149,54 +149,50 @@ export function ConsentBanner() {
               // like this, which is the entire point.
               className="fixed inset-x-0 bottom-0 z-[120] border-t border-white/20 bg-[#15171e] shadow-[0_-24px_60px_-12px_rgba(0,0,0,0.9)]"
             >
-              <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-5 sm:px-8 sm:py-6 lg:flex-row lg:items-center lg:gap-8">
-                <div className="min-w-0 flex-1">
+              <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3.5 sm:px-8 sm:py-5 lg:flex-row lg:items-center lg:gap-8">
+                <p className="min-w-0 flex-1 max-w-[72ch] text-pretty text-[13.5px] leading-[1.5] text-white/72 sm:text-[14.5px]">
                   {/* Plain sentence case, not the site's tracked-out accent
                       label: that treatment is what section headers use. */}
-                  <p className="text-[15px] font-semibold tracking-tight text-white">
-                    {c.kicker}
-                  </p>
-                  <p className="mt-1.5 max-w-[68ch] text-pretty text-[15px] leading-[1.55] text-white/72">
-                    {c.bannerBody}{' '}
-                    <Link
-                      href="/datenschutz"
-                      className="underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-                    >
-                      {c.privacyLink}
-                    </Link>
-                  </p>
-                </div>
+                  <span className="font-semibold text-white">{c.kicker}.</span>{' '}
+                  {/* First layer only. The full list (session ID, DNT/GPC,
+                      withdrawal) is one click away under "Details", where the
+                      same text already lived. The whole paragraph here used
+                      to take ~60 % of a 390×844 screen. */}
+                  {c.bannerShort}{' '}
+                  <Link
+                    href="/datenschutz"
+                    className="underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  >
+                    {c.privacyLink}
+                  </Link>
+                </p>
 
-                {/* Side by side even on a phone. Stacked, the bar ate close to
-                    half a 390x844 screen before anyone had read a word of the
-                    page behind it. */}
-                <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:items-center">
-                  <div className="flex gap-2.5">
-                    {/* Reject and accept stay the same size, weight and shape.
-                        A decline that is visually cheaper than an accept is
-                        not a free choice, and in the EU it is not a valid one. */}
-                    <button
-                      type="button"
-                      onClick={() => decide(false)}
-                      className="flex-1 rounded-lg border border-white/25 px-6 py-2.5 text-[15px] font-semibold tracking-tight text-white transition-colors hover:border-white/55 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none"
-                    >
-                      {c.rejectAll}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => decide(true)}
-                      className="flex-1 rounded-lg bg-white px-6 py-2.5 text-[15px] font-semibold tracking-tight text-[#15171e] transition-colors hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none"
-                    >
-                      {c.acceptAll}
-                    </button>
-                  </div>
+                {/* One row on every width. Reject and accept stay the same
+                    size, weight and shape: a decline that is visually cheaper
+                    than an accept is not a free choice, and in the EU it is
+                    not a valid one. */}
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => decide(false)}
+                    className="flex-1 rounded-lg border border-white/25 px-5 py-2 text-[14px] font-semibold tracking-tight text-white transition-colors hover:border-white/55 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-6 sm:py-2.5 sm:text-[15px]"
+                  >
+                    {c.rejectAll}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => decide(true)}
+                    className="flex-1 rounded-lg border border-white bg-white px-5 py-2 text-[14px] font-semibold tracking-tight text-[#15171e] transition-colors hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-6 sm:py-2.5 sm:text-[15px]"
+                  >
+                    {c.acceptAll}
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
                       openerRef.current = document.activeElement as HTMLElement | null
                       setSettingsOpen(true)
                     }}
-                    className="rounded-lg px-3 py-2 text-[15px] font-medium tracking-tight text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="shrink-0 rounded-lg px-2.5 py-2 text-[14px] font-medium tracking-tight text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[15px]"
                   >
                     {c.settings}
                   </button>

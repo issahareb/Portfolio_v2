@@ -5,6 +5,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { ArrowUpRight, Power, X } from 'lucide-react'
 import { useLanguage } from './language-context'
+import { GlassLanguageMenu } from './glass/language-menu'
 import { langPath } from '@/lib/i18n'
 import { OPEN_CONSENT_EVENT } from '@/lib/consent'
 import { ConsoleProjects } from './console-projects'
@@ -311,15 +312,12 @@ export function RetroConsole() {
             >
               {t.cookies}
             </button>
-            <select
-              aria-label={t.lang}
+            <GlassLanguageMenu
+              label={t.lang}
               value={lang}
-              onChange={(e) => setLang(e.target.value as typeof lang)}
-            >
-              <option value="de">DE</option>
-              <option value="en">EN</option>
-              <option value="es">ES</option>
-            </select>
+              onChange={setLang}
+              placement="up"
+            />
           </div>
         </footer>
       </section>

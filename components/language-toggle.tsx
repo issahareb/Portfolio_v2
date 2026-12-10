@@ -1,6 +1,7 @@
 'use client'
 
 import { useLanguage, type Lang } from './language-context'
+import { GlassLanguageMenu } from './glass/language-menu'
 
 const LANGUAGE_LABELS: Record<Lang, string> = {
   de: 'Deutsch',
@@ -15,11 +16,11 @@ export function LanguageToggle({ inline = false }: { inline?: boolean }) {
   if (!lang) return null
 
   if (inline) return (
-    <select aria-label="Language" value={lang}
-      onChange={event => setLang(event.target.value as Lang)}
-      className="min-h-11 w-[64px] rounded-none border-0 bg-transparent px-1 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-soft">
-      {(['de', 'en', 'es'] as const).map(language => <option key={language} value={language} className="bg-[#101115]">{language.toUpperCase()}</option>)}
-    </select>
+    <GlassLanguageMenu
+      label={lang === 'de' ? 'Sprache' : lang === 'es' ? 'Idioma' : 'Language'}
+      value={lang}
+      onChange={setLang}
+    />
   )
 
   return (

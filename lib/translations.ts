@@ -263,6 +263,9 @@ export type Dictionary = {
     kicker: string
     bannerAria: string
     bannerBody: string
+    /** The first layer: what is measured, where it goes, that rejecting
+     *  costs nothing. The full list lives in analyticsBody ("Details"). */
+    bannerShort: string
     privacyLink: string
     acceptAll: string
     rejectAll: string
@@ -768,6 +771,8 @@ export const EN: Dictionary = {
     bannerAria: 'Cookie preferences',
     bannerBody:
       "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+    bannerShort:
+      'With your permission, first-party analytics measures how the site is used: sections, clicks, videos and form steps. Field values and chats are never collected. Data is stored with Railway in the USA and deleted after 90 days. Declining changes nothing.',
     privacyLink: 'Privacy policy',
     acceptAll: 
       'Allow',
@@ -1292,6 +1297,8 @@ export const DE: Dictionary = {
     bannerAria: 'Cookie-Einstellungen',
     bannerBody:
       "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+    bannerShort:
+      'Nur mit Ihrer Zustimmung misst die eigene Website-Analyse, wie die Seite genutzt wird: Abschnitte, Klicks, Videos und Formularschritte. Eingaben und Chats werden nie erfasst. Die Daten liegen bei Railway in den USA und werden nach 90 Tagen gelöscht. Ablehnen ändert keine Funktionen.',
     privacyLink: 'Datenschutzhinweise',
     acceptAll: 
       'Erlauben',

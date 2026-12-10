@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import styles from './site-navigation.module.css'
+import { GlassSlot, warmGlass } from './glass'
 
 export type BubbleItem = { label: string; href: string; ariaLabel?: string }
 type Props = {
@@ -67,7 +68,7 @@ export function BubbleMenu({ logo, items, controls, menuAriaLabel = 'Menü öffn
       <a href="#top" onClick={onLogoClick} className={styles.brand}>{logo}</a>
       <div className={styles.controls}>
         {controls}
-        <button ref={trigger} type="button" className={styles.toggle} aria-label={menuAriaLabel} aria-expanded={open} aria-controls={id} onClick={openMenu}><Menu size={23} strokeWidth={1.5} aria-hidden /></button>
+        <button ref={trigger} type="button" data-glass-host="" className={`${styles.toggle} lg-press`} aria-label={menuAriaLabel} aria-expanded={open} aria-controls={id} onClick={openMenu} onPointerEnter={warmGlass} onFocus={warmGlass}><GlassSlot kind="button" live /><Menu size={23} strokeWidth={1.5} aria-hidden /></button>
       </div>
     </header>
     <dialog ref={dialog} id={id} className={styles.dialog} aria-label={navAriaLabel}
