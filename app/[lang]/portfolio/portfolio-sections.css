@@ -1,0 +1,374 @@
+/* Continue the rhythm of the results section without changing the hero or the scroll stages. */
+#main-content {
+  --folio-gutter: 24px;
+  --folio-accent: #d7c6ff;
+  --folio-body: #c9c8db;
+  --folio-rule: #cec1ff38;
+  --folio-space: clamp(42px, 5vw, 78px);
+}
+@media (min-width: 831px) {
+  #main-content { --folio-gutter: 36px; }
+}
+@media (min-width: 1111px) {
+  #main-content { --folio-gutter: 64px; }
+}
+
+#main-content > :is(#work, #lukas, #stack, #contact, #about) {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--folio-space) var(--folio-gutter);
+  scroll-margin-top: 84px;
+}
+#main-content > #work { padding-top: 12px; }
+#main-content .portfolio-intro {
+  max-width: none;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+#main-content .portfolio-intro > p:first-child,
+#lukas-story > div > p,
+#lukas .portfolio-demo > div > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--folio-accent);
+  font-size: 15px;
+  letter-spacing: .03em;
+  margin-bottom: 14px;
+}
+.portfolio-intro > p:first-child::before,
+#lukas-story > div > p::before,
+.portfolio-demo > div > p:first-child::before {
+  content: '';
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dfceff;
+  box-shadow: 0 0 15px 3px #9473ff99;
+}
+#main-content section .portfolio-intro h2 {
+  max-width: 18ch;
+  font-size: clamp(38px, 11vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  color: #f7f5ff;
+}
+#main-content .portfolio-intro > p:last-child {
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.52;
+  color: var(--folio-body);
+}
+@media (min-width: 831px) {
+  #main-content :is(#work, #lukas, #stack, #contact) .portfolio-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 54px);
+    align-items: end;
+  }
+  #main-content :is(#work, #lukas, #stack, #contact) .portfolio-intro h2 {
+    grid-column: 1;
+    font-size: clamp(50px, 5.85vw, 84px);
+  }
+  #main-content :is(#work, #lukas, #stack, #contact) .portfolio-intro > p:last-child {
+    grid-area: 1/2/3/3;
+    margin: 0 0 4px;
+  }
+}
+
+/* The project number, title and status travel with each media preview. */
+#work .portfolio-projects {
+  counter-reset: work;
+  gap: clamp(54px, 7vw, 104px);
+}
+#work [data-project] { counter-increment: work; scroll-margin-top: 104px; }
+#work .portfolio-project-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: baseline;
+  margin-bottom: clamp(16px, 2vw, 30px);
+}
+#work .portfolio-project-header > div { display: contents; }
+#work .portfolio-project-header > div p {
+  margin-bottom: 0;
+  color: var(--folio-body);
+  font-size: 14px;
+}
+#work .portfolio-project-header > div p::before {
+  content: counter(work, decimal-leading-zero);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  height: auto;
+  width: auto;
+  padding-right: 10px;
+  border-right: 1px solid var(--folio-rule);
+  color: var(--folio-accent);
+  background: transparent;
+}
+#work .portfolio-project-header h3 {
+  flex: 1 0 100%;
+  order: 1;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.1;
+}
+#work .portfolio-project-header > p {
+  margin: 0;
+  color: var(--folio-accent);
+  font-size: 14px;
+  max-width: none;
+}
+#work .portfolio-project-info {
+  margin-top: clamp(18px, 2vw, 32px);
+  gap: 16px clamp(36px, 7vw, 110px);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 831px) {
+  #work .portfolio-project-info { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+#work .portfolio-project-info > div > p {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  max-width: 55ch;
+  color: var(--folio-body);
+}
+#work .portfolio-project-info > div > div { margin-top: 14px; gap: 10px 20px; }
+#work .portfolio-project-info > div a:first-child,
+#lukas > a[href='#lukas-story'] {
+  border: 1px solid #d5c7ff60;
+  background: #c3adff0d;
+  border-radius: 30px;
+  padding: 10px 16px;
+  gap: 12px;
+  font-size: 15px;
+  text-decoration: none;
+  color: #f2ecff;
+}
+#work .portfolio-project-info details {
+  padding: 0;
+  border-block: 1px solid var(--folio-rule);
+}
+#work .portfolio-project-info details[open] { padding-bottom: 20px; }
+#work .portfolio-project-info summary { min-height: 56px; color: #e7e1fb; font-size: 16px; }
+#work .portfolio-project-info summary svg { color: var(--folio-accent); }
+
+/* The controls stay reachable while a film plays without covering its content with labels. */
+:is(#work, #lukas) [data-video-player][data-playing='true'] button {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+  background: #10101ab8;
+}
+:is(#work, #lukas) [data-video-player][data-playing='true'] button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:is(#work, #lukas) [data-video-player] button:is(:hover, :focus-visible) {
+  border-color: var(--folio-accent);
+  background: #1d1930;
+}
+
+/* Keep the diagram full bleed. Its controls and legend retain a 44px touch target. */
+#lukas .portfolio-tools { padding: 0 var(--folio-gutter) 8px; gap: 8px; }
+#lukas .portfolio-tools > span { color: var(--folio-body); font-size: 14px; }
+#lukas .portfolio-tools fieldset { gap: 6px; }
+#lukas .portfolio-tools button,
+#lukas .portfolio-legend button {
+  color: #e1dcf0;
+  border: 1px solid var(--folio-rule);
+  background: #17192f66;
+}
+#lukas .portfolio-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px var(--folio-gutter);
+}
+#lukas .portfolio-legend button { font-size: 14px; padding: 8px 12px; }
+#lukas .portfolio-legend button span { flex-shrink: 0; width: 8px; height: 8px; }
+#lukas .portfolio-legend button[aria-pressed='true'] {
+  border-color: var(--folio-accent);
+  background: #b7a0ff30;
+  color: #fff;
+}
+#lukas .portfolio-context { max-width: 76ch; margin-inline: auto; padding: 12px var(--folio-gutter) 0; }
+#lukas .portfolio-context p { color: var(--folio-body); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+#lukas .portfolio-context p + p { margin-top: 16px; font-size: 14px; color: #b5b4ce; }
+#lukas .portfolio-demo { margin: var(--folio-space) auto 0; padding-block: 16px; }
+#lukas .portfolio-demo > div > p:last-child { color: var(--folio-body); line-height: 1.55; margin-top: 16px; }
+#lukas .portfolio-demo figure { width: min(78vw, clamp(218px, 32svh, 300px)); max-width: 100%; justify-self: center; }
+#lukas .portfolio-demo figure > div {
+  border: 1px solid #ccbbff61;
+  border-radius: 26px;
+  box-shadow: 0 18px 65px #070d27, 0 0 90px #966cff30;
+}
+#lukas .portfolio-demo figcaption { text-align: center; padding: 0; color: #bab9d0; }
+#lukas > a[href='#lukas-story'] { display: flex; width: fit-content; margin: 20px auto 0; }
+@media (max-width: 639px) {
+  #lukas .portfolio-demo { margin-inline: -24px; }
+  #lukas .portfolio-demo h3 { font-size: clamp(34px, 9.5vw, 42px); }
+  #lukas .portfolio-tools { justify-content: center; }
+  #lukas .portfolio-context { text-align: left; }
+}
+@media (min-width: 640px) {
+  #lukas .portfolio-legend { display: flex; flex-wrap: wrap; }
+  #lukas .portfolio-tools, #lukas .portfolio-legend { padding-inline: 0; }
+  #lukas .portfolio-demo { padding-inline: 0; }
+}
+#lukas-story [data-story-beat] > span {
+  color: var(--folio-accent);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+#lukas-story :is([data-story-title], [data-story-beat], [data-story-closing]) p {
+  color: #d3d5eb;
+  text-shadow: 0 1px 5px #080918;
+  line-height: 1.55;
+}
+#lukas-story [data-story-bar] { background: linear-gradient(90deg, #9fbaff, #debaff); }
+
+/* Keep the short biography and the tools list easy to scan. */
+#main-content #about > div:last-child {
+  max-width: none;
+  padding: 0;
+  gap: clamp(24px, 5vw, 78px);
+}
+#main-content #about .portfolio-intro { margin-bottom: 24px; }
+#main-content #about dl { margin-top: 0; border-color: var(--folio-rule); }
+#about dl > div {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  padding-block: 14px;
+}
+#about dt { color: var(--folio-accent); font-size: 14px; }
+#about dd { font-size: clamp(16px, 1.2vw, 18px); }
+#main-content #about article, #stack dl > div {
+  padding: clamp(20px, 2vw, 32px) 0;
+  border-top: 1px solid var(--folio-rule);
+}
+#main-content #about article h3, #stack dt {
+  font-size: clamp(23px, 2.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+#main-content #about article p, #stack dd {
+  color: var(--folio-body);
+  font-size: clamp(16px, 1.26vw, 18px);
+  line-height: 1.55;
+}
+#stack dt { margin-bottom: 8px; }
+@media (min-width: 1024px) {
+  #main-content #about .portfolio-intro h2 { font-size: clamp(52px, 5vw, 72px); }
+}
+@media (min-width: 1260px) {
+  #stack dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+  #stack dt { font-size: 25px; }
+}
+
+/* Direct email first, then the two existing ways to brief the agency. */
+#main-content #contact > div { max-width: none; }
+#main-content #contact .portfolio-intro { margin-bottom: 24px; }
+#contact .portfolio-mail { margin-bottom: var(--folio-space); }
+#contact .portfolio-mail a, #lukas-story [data-story-closing] button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  gap: 20px;
+  background: #e3dcff;
+  color: #141124;
+  border: 0;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: 500;
+}
+#contact .portfolio-topics h3 {
+  font: 500 clamp(24px, 2.5vw, 36px) / 1.18 var(--font-heading-face), sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+#contact .portfolio-topics p { color: var(--folio-body); line-height: 1.55; }
+#contact .portfolio-topics > div a { gap: 14px; color: var(--folio-accent); }
+#contact .portfolio-topics ul { gap: 0 24px; margin-top: 30px; }
+#contact .portfolio-topics li a { color: var(--folio-body); font-size: 15px; }
+#main-content #contact dl {
+  margin-top: 12px;
+  border-bottom: 0;
+  border-top: 1px solid var(--folio-rule);
+  padding: 28px 0 0;
+  gap: 18px 24px;
+}
+#contact dt, #contact dt svg { color: var(--folio-accent); }
+#contact dd { margin-top: 4px; }
+#main-content #contact dd :is(a, span) {
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+#main-content #contact dd a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (hover: hover) {
+  #contact .portfolio-mail a:hover, #lukas-story [data-story-closing] button:hover { background: white; }
+  #work .portfolio-project-info > div a:first-child:hover,
+  #lukas > a[href='#lukas-story']:hover,
+  #lukas :is(.portfolio-tools, .portfolio-legend) button:enabled:hover {
+    background: #b7a0ff2b;
+    border-color: var(--folio-accent);
+  }
+  #work .portfolio-project-info summary:hover,
+  #contact .portfolio-topics a:hover { color: #fff; }
+}
+
+#contact + section[aria-label], [data-portfolio-footer] footer {
+  padding-inline: var(--folio-gutter);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+#contact + section[aria-label] > div,
+[data-portfolio-footer] footer > :is(div, p) { max-width: none; }
+[data-portfolio-footer] footer > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 18px 24px;
+}
+[data-portfolio-footer] footer > div > div:first-child {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 20px;
+}
+[data-portfolio-footer] footer > div > div:first-child > span:last-child {
+  flex-basis: 100%;
+  font-size: 15px;
+}
+[data-portfolio-footer] footer > div > div:last-child {
+  justify-content: flex-start;
+  gap: 0 16px;
+  font-size: 14px;
+}
+[data-portfolio-footer] footer > div :is(a, button) { min-height: 44px; }
+[data-portfolio-footer] footer > div p { font-size: 13px; margin-top: 8px; flex-basis: 100%; }
+[data-portfolio-footer] footer > p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 26px;
+  line-height: 1.55;
+  color: #b1b8cf;
+}
+[data-portfolio-footer] footer > p span[aria-hidden] { display: none; }
+[data-portfolio-footer] footer > p a { display: inline-flex; align-items: center; min-height: 36px; }
+@media (max-width: 639px) {
+  #contact + section[aria-label] > div { align-items: start; text-align: left; }
+  #contact + section[aria-label] nav { justify-content: flex-start; }
+  [data-portfolio-footer] footer { padding-block: 32px 90px; }
+}
+@media (min-width: 760px) {
+  [data-portfolio-footer] footer > div { grid-template-columns: 1fr auto; }
+  [data-portfolio-footer] footer > div > div:last-child { grid-column: 1/-1; }
+  [data-portfolio-footer] footer > p { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

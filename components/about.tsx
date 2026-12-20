@@ -14,7 +14,7 @@ export function About() {
     <section id="about" className="relative">
       <div className="mx-auto grid max-w-7xl gap-16 px-6 pb-32 pt-24 lg:grid-cols-[1.08fr_1fr] 2xl:max-w-[96rem]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal className={styles.sectionIntro}><p className={styles.eyebrow}>{t.about.kicker}</p><h2>{t.about.heading}</h2><p>{t.about.intro}</p></Reveal>
+          <Reveal className={`portfolio-intro ${styles.sectionIntro}`}><p className={styles.eyebrow}>{t.about.kicker}</p><h2>{t.about.heading}</h2><p>{t.about.intro}</p></Reveal>
 
           <Reveal>
             <dl className="mt-10 divide-y divide-white/10 border-t border-white/10">

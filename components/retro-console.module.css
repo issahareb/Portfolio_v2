@@ -1030,3 +1030,55 @@
 .contactForm textarea::placeholder {
   color: #636958;
 }
+
+/* The cabinet's screen and its physical controls share an inner edge. */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.meter::before {
+  content: '';
+  width: 43px;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 5px);
+  mask-image: linear-gradient(90deg, #000 50%, #0003 50%);
+}
+.cabinet[data-ready='true'] .meter::before { mask-image: none; }
+.cabinet[data-ready='true'] .status i {
+  background: #609206;
+  box-shadow: 0 0 0 3px #789f2e22, 0 0 6px #74b019bb;
+}
+.intro h1 {
+  text-shadow: 0 0 16px #efffd51a;
+}
+.intro .focus {
+  text-wrap: balance;
+  color: #d6ddcc;
+}
+.footer > div { flex-wrap: wrap; }
+@media (min-width: 641px) {
+  .screenRail, .screenBottom { padding-inline: 30px; font-size: 10px; }
+  .intro { padding-block: 21px 31px; }
+  .intro h1 { margin-bottom: 20px; }
+}
+@media (max-width: 640px) {
+  .caseHeader { top: 18px; }
+  .wordmark { font-size: 14px; }
+  .status, .powerLabel, .screenRail { font-size: 8px; }
+  .intro { padding: 10px 12px 14px; }
+  .intro p { font-size: clamp(14px, 3.8vw, 16px); }
+  .intro .focus { text-wrap: pretty; }
+  .footer { font-size: 12px; }
+  .footer > div { gap: 4px 12px; }
+  .footer a, .footer button { min-height: 44px; }
+}
+@media (max-width: 359px) {
+  .face { grid-template-columns: minmax(0, 1fr) 66px; }
+  .power { width: 64px; height: 64px; }
+  .clickHint { width: 76px; font-size: 13px; }
+  .screenBottom { display: none; }
+  .shortcuts .key { padding-inline: 7px; }
+  .shortcuts .key strong { font-size: 15px; }
+  .shortcuts .key > svg { width: 13px; }
+}

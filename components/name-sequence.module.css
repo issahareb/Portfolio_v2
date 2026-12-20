@@ -1,0 +1,149 @@
+.stage {
+  min-height: 100svh;
+  padding: calc(var(--site-header-height) + 1.5rem) clamp(14px, 5vw, 48px) 2rem;
+}
+
+/* Leave the city lights around the edges of the film. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 88% 40% at 50% 54%, #060914e8, #090d1c9e 54%, transparent),
+    linear-gradient(#080c154d, transparent 22% 72%, #080c1580);
+}
+
+.stage .title {
+  grid-template-columns: minmax(0, 1fr);
+  color: #fffcfa;
+}
+
+.title > [data-name-invitation] {
+  font-size: clamp(32px, 10.1vw, 82px);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.title > p:last-of-type {
+  margin-top: clamp(14px, 2.45svh, 26px);
+  max-width: 30ch;
+  font-size: clamp(16px, 3.8vw, 22px);
+  letter-spacing: -.005em;
+  color: #f0ebf7;
+  text-shadow: 0 1px 8px #080915;
+}
+
+.title [data-name-prelude] {
+  color: #d7bcf8;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 4svh, 42px);
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 47px;
+  padding: 11px 15px;
+  border-radius: 100px;
+  border: 1px solid #e8ddff51;
+  background: #101629bb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 #ffffff17, 0 6px 24px #080c1530;
+}
+
+.actions a:first-child {
+  background: linear-gradient(110deg, #f8edff, #d4b8ff);
+  color: #1c132d;
+  border-color: #ede3ff80;
+}
+
+.actions a:focus-visible {
+  outline: 2px solid #f1e4ff;
+  outline-offset: 4px;
+}
+
+.playhead { display: none; }
+
+@media (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .playhead {
+    position: absolute;
+    bottom: max(4.5svh, env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    color: #d4cadf;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: .18em;
+  }
+  .playhead > span {
+    display: block;
+    width: 76px;
+    height: 2px;
+    background: #ffffff3d;
+  }
+  .playhead > span > span {
+    display: block;
+    height: 100%;
+    background: #ddc5ff;
+    box-shadow: 0 0 9px #b277ffc4;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 359px) {
+  .actions { gap: 8px; }
+  .actions a { font-size: 13px; padding-inline: 10px; }
+}
+
+@media (min-width: 650px) {
+  .scrim {
+    background:
+      radial-gradient(ellipse 53% 46% at 50% 52%, #060914ea, #090d1c91 54%, transparent),
+      linear-gradient(#080c154d, transparent 23% 72%, #080c1580);
+  }
+  .title > [data-name-invitation] { font-size: clamp(54px, 6vw, 88px); }
+  .title > p:last-of-type { max-width: 52ch; }
+  .actions { gap: 14px; }
+  .actions a {
+    padding: 15px 24px;
+    gap: 10px;
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 540px) {
+  .stage { padding-block: calc(var(--site-header-height) + 12px) 16px; }
+  .title > [data-name-invitation] { font-size: clamp(28px, 8svh, 43px); }
+  .stage .title h1 { font-size: clamp(38px, 13svh, 68px); }
+  .stage .title [data-name-prelude] { margin-bottom: 6px; font-size: 22px; }
+  .title > p:last-of-type { margin-top: 8px; font-size: 16px; max-width: 52ch; }
+  .actions { margin-top: 14px; }
+  .actions a { padding-block: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .title { row-gap: clamp(8px, 2.8svh, 22px); }
+  .title > p:last-of-type, .actions { margin-top: 0; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .actions a, .actions svg { transition: transform .2s, border-color .2s; }
+  .actions a:hover { transform: translateY(-2px); border-color: #f8ebff; }
+  .actions a:first-child:hover svg { transform: translateY(3px); }
+}

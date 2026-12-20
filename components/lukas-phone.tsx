@@ -4,9 +4,9 @@ import styles from './lukas-phone.module.css'
 
 const COPY = {
   de: {
-    tests: 'Vier eigene Benchmarks',
-    heading: 'L.U.K.A.S. im Test',
-    result: 'Mein KI-Agent beantwortete 196 von 200 Fragen richtig. Dafür habe ich ihn zweimal mit denselben 100 fiktiven Geschäftsfällen getestet.',
+    solved: 'Programmieraufgaben gelöst',
+    result: 'Mein adaptiver Einzellauf ergab zunächst 278 Lösungen. Nach 16 Wiederholungen wegen einer Unterbrechung waren es 289.',
+    pending: 'Unabhängige Prüfung angefragt, Ergebnis offen.',
     results: 'Alle Ergebnisse ansehen',
     phone: 'KI am Telefon testen',
     label: 'L.U.K.A.S. / Telefonie',
@@ -16,9 +16,9 @@ const COPY = {
     note: 'Du sprichst mit einer KI. Es gilt dein Telefontarif.',
   },
   en: {
-    tests: 'Four tests I ran',
-    heading: 'Testing L.U.K.A.S.',
-    result: 'My AI agent gave 196 correct answers out of 200 across two runs of 100 simulated business cases.',
+    solved: 'coding tasks solved',
+    result: 'My single adaptive run went from 278 to 289 solutions after 16 retries following an interruption.',
+    pending: 'Independent review requested and pending.',
     results: 'See all results',
     phone: 'Try the AI by phone',
     label: 'L.U.K.A.S. / Phone',
@@ -28,9 +28,9 @@ const COPY = {
     note: 'You’ll speak to an AI. Your usual call charges apply.',
   },
   es: {
-    tests: 'Cuatro pruebas propias',
-    heading: 'L.U.K.A.S. a prueba',
-    result: 'Mi agente de IA acertó 196 de 200 respuestas en dos rondas de 100 casos empresariales ficticios.',
+    solved: 'tareas de programación resueltas',
+    result: 'En mi única prueba adaptativa, el resultado pasó de 278 a 289 tras repetir 16 tareas por una interrupción.',
+    pending: 'Verificación independiente solicitada y pendiente.',
     results: 'Ver todos los resultados',
     phone: 'Probar la IA por teléfono',
     label: 'L.U.K.A.S. / Teléfono',
@@ -47,9 +47,12 @@ export function LukasPhone({ lang, console = false }: { lang: keyof typeof COPY;
   return (
     <section id="lukas-telefonie" className={styles.section} data-console={console} aria-labelledby="lukas-phone-title">
       <div className={styles.copy}>
-        <p className={styles.label}><Icon size={16} aria-hidden="true" />{console ? t.tests : t.label}</p>
-        <h2 id="lukas-phone-title">{console ? t.heading : t.title}</h2>
+        <p className={styles.label}><Icon size={16} aria-hidden="true" />{console ? 'L.U.K.A.S. · Claw-SWE-Bench' : t.label}</p>
+        <h2 id="lukas-phone-title">{console ? (
+          <><span className={styles.score}>289<span>/350</span></span> {t.solved}</>
+        ) : t.title}</h2>
         <p className={styles.description}>{console ? t.result : t.description}</p>
+        {console && <p className={styles.note}>{t.pending}</p>}
       </div>
       <div className={styles.action}>
         {console && (

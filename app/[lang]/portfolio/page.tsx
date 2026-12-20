@@ -21,6 +21,7 @@ import { TechStack } from '@/components/tech-stack'
 import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
 import { EntityBridge } from '@/components/entity-bridge'
+import './portfolio-sections.css'
 
 const copy = {
   de: { title: 'L.U.K.A.S. und meine Projekte', description: 'Ich bin Issa Hareb, Entwickler von L.U.K.A.S. und Gründer von Hareb Digital. Erkunde das Gedächtnis meines KI-Assistenten und meine Projekte für Taxi B&B und TENSA.' },

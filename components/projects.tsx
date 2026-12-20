@@ -261,14 +261,14 @@ export function Projects() {
   </div>
   return (
     <section id="work" className={styles.work} aria-labelledby="work-heading">
-      <Reveal className={styles.sectionIntro}>
+      <Reveal className={`portfolio-intro ${styles.sectionIntro}`}>
         <p className={styles.eyebrow}>{t.projects.kicker}</p>
         <h2 id="work-heading">{t.projects.heading}</h2><p>{t.projects.subtitle}</p>
       </Reveal>
-      <div className={styles.featuredWork}>
+      <div className={`portfolio-projects ${styles.featuredWork}`}>
         {featured.map(project => <Fragment key={project.name}><Reveal y={24}>
           <article className={styles.projectFeature} data-project={project.name} id={project.name === tensaProject.name ? 'tensa' : undefined}>
-            <div className={styles.projectHeading}>
+            <div className={`portfolio-project-header ${styles.projectHeading}`}>
               <div><p className={styles.projectCategory}>{project.category}</p><h3>{project.name}</h3></div>
               <p className={styles.projectStatus}>{project.status}</p>
             </div>
@@ -278,7 +278,7 @@ export function Projects() {
                   <Image src={project.image!} alt={`${project.name} — ${project.tagline}`} width={1200} height={800} sizes="(min-width: 1024px) 1100px, 100vw" />}
               </div>
             </div>
-            <div className={styles.projectContent}>
+            <div className={`portfolio-project-info ${styles.projectContent}`}>
               <div><p className={styles.projectSummary}>{summaries[project.name] ?? project.description}</p>{links(project)}</div>
               <details className={styles.projectDetails}>
                 <summary>{editorial.details}<Plus size={18} aria-hidden /></summary>

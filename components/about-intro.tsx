@@ -8,6 +8,8 @@ import { NameSequence, type NameSequenceHandle } from './name-sequence'
 import { ScrubVideo, type ScrubVideoHandle } from './scrub-video'
 import { useNearViewport } from './use-near-viewport'
 import { followProgress } from '@/lib/lukas-motion'
+import { useLanguage } from './language-context'
+import intro from './name-sequence.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -25,8 +27,10 @@ const SRC_MOBILE = '/videos/intro-mobile.mp4'
 const POSTER = '/intro/cinematic-poster.jpg'
 
 export function AboutIntro({ hero = false }: { hero?: boolean }) {
+  const { lang } = useLanguage()
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const positionRef = useRef<HTMLSpanElement>(null)
   const progressRef = useRef(0)
   const videoRef = useRef<ScrubVideoHandle>(null)
   // The film is the largest asset on the site. Mounted with the section it
@@ -61,6 +65,7 @@ export function AboutIntro({ hero = false }: { hero?: boolean }) {
     const apply = (progress: number) => {
       videoRef.current?.seek(progress)
       nameRef.current?.setProgress(progress)
+      if (positionRef.current) positionRef.current.style.transform = `scaleX(${progress})`
     }
 
     let current = progressRef.current, target = current
@@ -135,7 +140,7 @@ export function AboutIntro({ hero = false }: { hero?: boolean }) {
      * festgelegt, damit direkte Sprungziele bei reduzierter Bewegung stimmen.
      */
     <div id={hero ? 'top' : undefined} data-personal-intro ref={rootRef} className="relative motion-safe:h-[300svh]">
-      <div ref={stageRef} data-intro-stage className="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-6">
+      <div ref={stageRef} data-intro-stage className={`${intro.stage} sticky top-0 flex items-center justify-center overflow-hidden`}>
         <div ref={filmRef} data-intro-film aria-hidden className="absolute inset-0">
           {filmNear && filmRequested && !reduced ? (
             <ScrubVideo
@@ -149,7 +154,6 @@ export function AboutIntro({ hero = false }: { hero?: boolean }) {
             />
           ) : (
             // The poster alone until then: same picture, no 29 MB.
-            // eslint-disable-next-line @next/next/no-img-element
             <Image
               fill
               sizes="100vw"
@@ -160,30 +164,13 @@ export function AboutIntro({ hero = false }: { hero?: boolean }) {
             />
           )}
         </div>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              // The scrim is a reading band, not a lid. It used to darken
-              // the whole frame from 88% at the centre outwards, on top of a
-              // film already held at 55% — together that left a night city
-              // barely distinguishable from the page's own black. The film
-              // runs at 90% now and only the strip the name occupies is
-              // held down.
-              'radial-gradient(120% 26% at 50% 46%, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.55) 55%, rgba(5,5,5,0) 100%)',
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(8,12,21,.35) 0%, transparent 22%, transparent 74%, rgba(8,12,21,.35) 100%)',
-          }}
-        />
+        <div aria-hidden className={intro.scrim} />
         <div className="relative z-10 w-full">
           <NameSequence ref={nameRef} hero={hero} />
+        </div>
+        <div aria-hidden className={intro.playhead}>
+          {lang === 'de' ? 'Scrollen' : lang === 'es' ? 'Desplázate' : 'Scroll'}
+          <span><span ref={positionRef} /></span>
         </div>
       </div>
     </div>
