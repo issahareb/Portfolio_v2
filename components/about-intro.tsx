@@ -131,9 +131,10 @@ export function AboutIntro({ hero = false }: { hero?: boolean }) {
      *
      * Es gibt hier keinen zweiten Regler: Film und Typografie haengen an
      * einem einzigen ScrollTrigger, und `seek(progress)` bekommt den
-     * Fortschritt der Strecke. Wer langsamer will, macht die Strecke laenger.
+     * Fortschritt der Strecke. Die Höhe wird schon vor der Hydration per CSS
+     * festgelegt, damit direkte Sprungziele bei reduzierter Bewegung stimmen.
      */
-    <div id={hero ? 'top' : undefined} data-personal-intro ref={rootRef} className={`relative ${reduced ? '' : 'h-[300svh]'}`}>
+    <div id={hero ? 'top' : undefined} data-personal-intro ref={rootRef} className="relative motion-safe:h-[300svh]">
       <div ref={stageRef} data-intro-stage className="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-6">
         <div ref={filmRef} data-intro-film aria-hidden className="absolute inset-0">
           {filmNear && filmRequested && !reduced ? (

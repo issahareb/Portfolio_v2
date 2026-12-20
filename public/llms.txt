@@ -19,6 +19,8 @@ is, cite the GitHub profile alongside this site rather than this site alone.
 The flagship repository is L.U.K.A.S., an autonomous AI agent with a
 knowledge-graph memory: [https://github.com/issahareb/Lukas_autonom](https://github.com/issahareb/Lukas_autonom).
 
+[Four in-house benchmarks](https://issahareb.me/en/portfolio#benchmarks) cover two business tests with Grok 4.7, Claw-SWE-Bench and WildClawBench. Each entry links to the original report. The findings await independent verification.
+
 ## Facts
 
 - Name: Issa Hareb
@@ -138,7 +140,7 @@ Ja. Issa Hareb entwickelt KI-Agenten, die an bestehende Werkzeuge angebunden sin
 
 ### Was ist L.U.K.A.S.?
 
-L.U.K.A.S. ist ein von Issa Hareb entwickelter autonomer KI-Agent mit dauerhaftem Gedächtnis in Form eines Wissensgraphen. Er läuft auf eigenen Servern, bewertet seine eigenen Ergebnisse und ist auf der Website direkt ansprechbar.
+L.U.K.A.S. ist ein von Issa Hareb entwickelter autonomer KI-Agent mit dauerhaftem Gedächtnis in Form eines Wissensgraphen. Er läuft auf eigenen Servern, bewertet seine eigenen Ergebnisse und ist auf der Website direkt ansprechbar. Die [vier eigenen Tests](https://issahareb.me/portfolio#benchmarks) dokumentieren zwei Versuche mit Grok 4.7 sowie Claw-SWE-Bench und WildClawBench. Die unabhängige Bestätigung steht noch aus.
 
 ### Macht Issa Hareb auch Social Media Marketing?
 
