@@ -13,15 +13,15 @@ const LABELS = {
 }
 
 /** A visible preview plays quietly; user pause and system preferences take priority. */
-export function PortfolioVideo({ src, poster, label, active = true, playbackRate = 1, previewFrom = 0, width, height }: {
+export function PortfolioVideo({ src, poster, label, active = true, playbackRate = 1, previewFrom = 0, width, height, controlsBelow = false }: {
   src: string; poster?: string; label: string; active?: boolean; playbackRate?: number;
   /** Seconds the quiet preview skips, e.g. a white title card that reads as an empty frame.
    *  Pressing play or turning the sound on plays the full recording from the start. */
-  previewFrom?: number; width?: number; height?: number;
+  previewFrom?: number; width?: number; height?: number; controlsBelow?: boolean;
 }) {
   const { lang } = useLanguage()
   const t = LABELS[lang]
-  const silentPreviews = ['taxibb', 'guardiangrid', 'schau-1', 'schau-2', 'schau-3', 'lukas-interface']
+  const silentPreviews = ['taxibb', 'guardiangrid', 'schau-1', 'schau-2', 'schau-3', 'lukas-overview-v2']
   const previewKey = src.split('/').pop()?.replace(/\.mp4$/, '') ?? ''
   const silentPreview = silentPreviews.includes(previewKey)
   const frame = useRef<HTMLDivElement>(null)
@@ -98,7 +98,7 @@ export function PortfolioVideo({ src, poster, label, active = true, playbackRate
     }
   }
   return (
-    <div ref={frame} className={styles.player} data-video-player data-video-active={active} data-playing={playing} data-decoded={decoded}>
+    <div ref={frame} className={styles.player} data-video-controls-below={controlsBelow || undefined} data-video-player data-video-active={active} data-playing={playing} data-decoded={decoded}>
       {poster && <Image fill sizes="(min-width: 1024px) 1100px, 100vw" className={styles.poster} src={poster} alt="" aria-hidden loading="lazy" />}
       {/* Keep the source mounted: playback changes must never reload or blank the preview. */}
       <video ref={video} src={src} aria-label={label} width={width} height={height}

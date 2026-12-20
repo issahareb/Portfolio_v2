@@ -83,8 +83,8 @@ const APPS = [
   },
   {
     name: 'L.U.K.A.S.',
-    image: '/videos/lukas-interface.jpg',
-    video: '/videos/lukas-interface.mp4',
+    image: '/videos/lukas-overview-v2.webp',
+    video: '/videos/lukas-overview-v2.mp4',
     anchor: '#lukas',
     code: 'Lukas_autonom',
   },
