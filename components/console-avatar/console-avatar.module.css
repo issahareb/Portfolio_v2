@@ -1,0 +1,60 @@
+.portrait {
+  position: relative;
+  /* At 691px display width, 1191/1254 of the sprite is visible.
+     Target height is (236 + 382) / 2 = 309px, including neither margin. */
+  width: min(47.1%, 208px);
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  pointer-events: none;
+  clip-path: inset(0 -55% 2.3% 0);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --delay: 0s;
+}
+
+.portrait[data-gesture='hello'] .wink {
+  --delay: .86s;
+}
+
+.lid, .lash {
+  opacity: 0;
+  animation: closeEye .42s steps(1) var(--delay) both;
+}
+
+.lash {
+  animation-name: lash;
+}
+
+@keyframes closeEye {
+  0%, 100% { opacity: 0; transform: scaleY(0); }
+  6%, 91% { opacity: 1; transform: scaleY(.35); }
+  13%, 83% { opacity: 1; transform: scaleY(.64); }
+  21%, 71% { opacity: 1; transform: scaleY(1); }
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
+@keyframes lash {
+  0%, 98%, 100% { opacity: 0; transform: translateY(-42px); }
+  6%, 91% { opacity: 1; transform: translateY(-25px); }
+  13%, 83% { opacity: 1; transform: translateY(-11px); }
+  21%, 71% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wink { display: none; }
+}

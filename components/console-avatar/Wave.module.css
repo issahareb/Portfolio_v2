@@ -1,0 +1,36 @@
+.wave {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 106% 100%;
+  animation: greet 2.4s ease-in-out both;
+}
+
+.wrist {
+  transform-origin: 0 0;
+  animation: wave 2.4s ease-in-out both;
+}
+
+@keyframes greet {
+  0%, 100% { transform: translate(0, 84%) rotate(16deg); visibility: hidden; }
+  1%, 99% { visibility: visible; }
+  21% { transform: translate(0, -1%) rotate(-2deg); }
+  35% { transform: rotate(2deg); }
+  49% { transform: translate(0, 1%) rotate(-2deg); }
+  63% { transform: rotate(2deg); }
+  77% { transform: translate(0, -1%) rotate(-2deg); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(10deg); }
+  21%, 49%, 77% { transform: rotate(-17deg); }
+  35%, 63% { transform: rotate(22deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave { display: none; }
+}

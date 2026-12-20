@@ -8,6 +8,7 @@ import { useLanguage } from './language-context'
 import { GlassLanguageMenu } from './glass/language-menu'
 import { langPath } from '@/lib/i18n'
 import { OPEN_CONSENT_EVENT } from '@/lib/consent'
+import { ConsoleAvatar, portraitUrl } from './console-avatar/console-avatar'
 import { ConsoleProjects } from './console-projects'
 import styles from './retro-console.module.css'
 
@@ -200,11 +201,7 @@ export function RetroConsole() {
               <div className={styles.screen}>
                 {ready ? (
                   <div className={styles.welcome}>
-                    <div className={styles.monogram} aria-hidden="true">
-                      <span>i</span>
-                      <span>h</span>
-                      <b>.</b>
-                    </div>
+                    <ConsoleAvatar paused={panel !== null} />
                     <h1>{t.welcome}</h1>
                     <p>{t.menu}</p>
                   </div>
@@ -217,6 +214,7 @@ export function RetroConsole() {
                 )}
                 {phase === 'booting' && (
                   <div className={styles.bootTrack} aria-hidden="true">
+                    <link rel="preload" as="image" href={portraitUrl} />
                     <span />
                   </div>
                 )}

@@ -374,35 +374,12 @@
   min-height: 250px;
 }
 .welcome {
-  padding: 0 16px 10px;
+  padding: 12px 0 16px;
   text-align: center;
   animation: screenIn 0.7s ease both;
 }
-.monogram {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  line-height: 0.8;
-  font-family: var(--font-heading-face), sans-serif;
-  font-size: clamp(110px, 15vw, 160px);
-  font-weight: 750;
-  letter-spacing: -0.09em;
-  color: var(--accent);
-  text-shadow:
-    0 0 30px #d4ed8a35,
-    2px 4px 0 #93ab5b;
-  margin: 12px 0 26px;
-}
-.monogram span:first-child {
-  animation: letterIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.monogram span:nth-child(2) {
-  animation: letterIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.monogram b {
-  font-weight: inherit;
-}
 .welcome h1 {
+  padding-inline: 8px;
   font-size: 23px;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -410,6 +387,7 @@
   margin: 0;
 }
 .welcome p {
+  padding-inline: 8px;
   font-size: 13px;
   color: #bfcbb0;
   margin: 5px 0 0;
@@ -681,16 +659,6 @@
     transform: none;
   }
 }
-@keyframes letterIn {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @media (min-width: 900px) and (min-height: 850px) {
   .cabinet[data-ready='true'] {
     padding-top: 144px;
@@ -828,10 +796,6 @@
   }
   .cabinet[data-ready='true'] .screen {
     min-height: 235px;
-  }
-  .monogram {
-    font-size: 120px;
-    margin: 16px 0 22px;
   }
   .welcome h1 {
     font-size: 21px;
