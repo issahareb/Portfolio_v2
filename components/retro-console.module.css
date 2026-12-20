@@ -3,7 +3,7 @@
   --ink: #20211e;
   --accent: #d4ed8a;
   min-height: 100svh;
-  background: #181916;
+  background: radial-gradient(ellipse at 50% 34%, #2b3026, #141612 74%);
   color: var(--ink);
   font-family: var(--font-body-face), sans-serif;
   color-scheme: light;
@@ -14,15 +14,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 12px;
+  padding: 32px 22px 16px;
   overflow: hidden;
 }
 .cabinet {
   position: relative;
   isolation: isolate;
-  width: min(100%, 1040px);
+  margin-top: auto;
+  width: min(100%, 840px);
   border-radius: 24px;
-  padding: 54px 38px 32px;
+  padding: 68px 38px 38px;
   background: linear-gradient(128deg, #fffdf5, var(--paper) 42%, #dddbd0);
   border: 1px solid #fff9;
   box-shadow:
@@ -66,6 +67,11 @@
 .wordmark > span {
   color: #686b5e;
 }
+.cabinet[data-ready='false'] .wordmark {
+  font-size: 26px;
+  letter-spacing: -.08em;
+  gap: 0;
+}
 .status {
   display: flex;
   align-items: center;
@@ -103,8 +109,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 245px;
+  justify-content: center;
+  min-height: 292px;
   border-radius: 9px;
   background: radial-gradient(ellipse at 40% 25%, #30382b, #171e16 80%);
   color: var(--paper);
@@ -122,80 +128,63 @@
     repeating-linear-gradient(0deg, transparent 0 3px, #0002 3px 4px);
   box-shadow: inset 0 0 28px #0006;
 }
-.screenRail,
-.screenBottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 14px 20px;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  color: #b9c4a4;
-}
-.screenRail {
-  text-transform: uppercase;
-}
-.screenBottom {
-  font-size: 7px;
-}
 .intro {
-  padding: 25px 30px 35px;
+  text-align: center;
+  padding: 48px 12px 30px;
 }
 .intro h1 {
+  margin: 0;
   font-family: var(--font-heading-face), sans-serif;
   font-weight: 600;
-  font-size: clamp(34px, 5vw, 62px);
-  letter-spacing: -0.06em;
-  line-height: 1;
-  margin: 0 0 15px;
-  text-wrap: balance;
+  font-size: clamp(42px, 7vw, 78px);
+  letter-spacing: -.058em;
+  line-height: 1.08;
+  text-shadow: 0 0 20px #efffd521;
 }
+.intro h1 span { color: var(--accent); }
 .intro p {
-  max-width: 54ch;
-  text-wrap: pretty;
-  font-size: clamp(15px, 1.8vw, 20px);
-  color: #c4cbb9;
-  line-height: 1.5;
-  margin: 0;
+  margin: 12px 0 0;
+  font-size: clamp(15px, 2vw, 20px);
+  line-height: 1.4;
+  color: #d3ddc6;
 }
-.intro p:first-of-type {
-  color: var(--accent);
-  font-weight: 600;
+.signal {
+  width: 84%;
+  max-width: 420px;
+  margin: 25px auto 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 5px #c2ff546b);
 }
-/* Keep the power button still while the short boot message replaces the copy. */
-.intro .focus {
-  display: grid;
-  margin-top: 8px;
-  max-width: 48ch;
+.signal path {
+  stroke-width: 1.25;
+  transform-origin: center;
+  animation: signal 4s ease-in-out infinite alternate;
 }
-.focus > span {
-  grid-area: 1 / 1;
-}
-.focus > span[aria-hidden='true'] {
-  visibility: hidden;
-}
-.cursor {
-  display: inline-block;
-  width: 0.45em;
-  height: 1em;
-  margin-left: 5px;
-  background: var(--accent);
-  vertical-align: -0.1em;
-  box-shadow: 0 0 12px #d4ed8a8c;
-  animation: blink 1.2s step-end infinite;
+.signal path:nth-child(2) { animation-delay: -.55s; opacity: .73; }
+.signal path:nth-child(3) { animation-delay: -1.1s; opacity: .6; }
+.signal path:nth-child(4) { animation-delay: -1.65s; opacity: .48; }
+.signal path:nth-child(5) { animation-delay: -2.2s; opacity: .39; }
+.signal path:nth-child(6) { animation-delay: -2.75s; opacity: .32; }
+.signal path:nth-child(7) { animation-delay: -3.3s; opacity: .23; }
+@keyframes signal {
+  0% { transform: scaleY(.26); }
+  60% { transform: scaleY(1.05); }
+  100% { transform: scaleY(.74); }
 }
 .hardware {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 46px;
 }
 .power {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 118px;
   height: 118px;
   flex-shrink: 0;
@@ -208,8 +197,7 @@
     inset 0 -8px 0 #a5be66,
     0 3px 0 2px #777e68,
     0 0 0 2px #b5f83d,
-    0 0 12px 5px #abf72dbd,
-    0 0 30px 12px #9bf52c7a;
+    0 0 28px 8px #9bf52c64;
   cursor: pointer;
   transition:
     box-shadow 0.2s,
@@ -225,8 +213,7 @@
   pointer-events: none;
   box-shadow:
     0 0 4px 2px #c4ff4c,
-    0 0 15px 6px #a2fb29d9,
-    0 0 35px 14px #95f12380;
+    0 0 20px 6px #a2fb2980;
   opacity: .85;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -239,8 +226,8 @@
   to { opacity: 1; }
 }
 .power svg {
-  width: 44px;
-  height: 44px;
+  width: 39px;
+  height: 39px;
   stroke-width: 2.2;
 }
 .power:hover {
@@ -254,30 +241,6 @@
 }
 .power:active {
   transform: translateY(4px);
-}
-.clickHint {
-  position: absolute;
-  right: -8px;
-  top: -52px;
-  z-index: 3;
-  transform: rotate(-9deg);
-  padding: 12px 17px;
-  border-radius: 24px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-heading-face), sans-serif;
-  font-size: 17px;
-  font-weight: 650;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px #0002;
-}
-.clickHint::after {
-  content: '';
-  position: absolute;
-  bottom: -9px;
-  left: 25px;
-  border-top: 13px solid var(--ink);
-  border-right: 10px solid transparent;
 }
 .speaker {
   width: 96px;
@@ -294,9 +257,11 @@
     0 1px 0 #fff;
 }
 .powerLabel {
-  font-size: 8px;
-  letter-spacing: 0.18em;
-  color: #5f6653;
+  position: absolute;
+  top: calc(100% + 24px);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: #555948;
   font-weight: 700;
 }
 .screw {
@@ -332,35 +297,12 @@
   bottom: 15px;
   right: 14px;
 }
-.connector {
-  position: absolute;
-  bottom: -18px;
-  right: 14%;
-  width: 38px;
-  height: 28px;
-  background: linear-gradient(90deg, #a2b768, var(--accent), #a2b768);
-  border-radius: 5px 5px 9px 9px;
-  box-shadow: 0 6px 10px #0005;
-  z-index: 3;
-}
-.connector::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  /* Ends tucked under the top edge of the L.U.K.A.S. card below (36px
-     away, stacked above it), so it reads as plugged in instead of hanging
-     across the card and its call button. */
-  height: 48px;
-  top: 26px;
-  left: 13px;
-  background: linear-gradient(90deg, #353b2b, #65774a, #353b2b);
-  z-index: -1;
-}
 .footer {
   position: relative;
   z-index: 4;
-  width: min(100%, 890px);
+  width: min(100%, 970px);
   display: flex;
+  margin-top: auto;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -371,13 +313,15 @@
 .footer > div {
   display: flex;
   gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
 }
 .footer a,
 .footer button:not([data-glass-host]):not([role='menuitemradio']) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
   padding: 10px 0;
+  min-height: 44px;
 }
 .footer button {
   cursor: pointer;
@@ -402,6 +346,10 @@
   position: absolute;
   right: 42px;
   top: 28px;
+}
+.cabinet[data-ready='true'] .status i {
+  background: #609206;
+  box-shadow: 0 0 0 3px #789f2e22, 0 0 6px #74b019bb;
 }
 .cabinet[data-ready='true'] .hardware .speaker,
 .cabinet[data-ready='true'] .powerLabel {
@@ -549,41 +497,25 @@
     0 4px 0 #151a12;
 }
 .shortcuts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 22px);
-  margin-top: clamp(16px, 2vw, 24px);
+  margin-top: clamp(38px, 6svh, 62px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 4vw, 42px);
 }
-.shortcuts .key {
-  justify-content: space-between;
-  min-height: 60px;
-  gap: 6px;
-  padding: 14px clamp(8px, 2.4vw, 24px) 16px;
-  border-width: 4px;
-  border-radius: 10px;
+.shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #e2e5d8;
+  text-decoration: none;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 500;
+  transition: color .22s;
 }
-.shortcuts .key strong {
-  max-width: none;
-  font-size: clamp(17px, 2.3vw, 24px);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.shortcuts .key > svg {
-  position: static;
-  flex: none;
-  opacity: 0.8;
-  transition: transform 0.18s ease-out;
-}
-.shortcuts .key:focus-visible {
-  outline-color: var(--ink);
-  outline-offset: 3px;
-}
-@media (hover: hover) {
-  .shortcuts .key:hover > svg {
-    transform: translate(2px, -2px);
-  }
-}
+.shortcuts a:hover, .footer a:hover { color: var(--accent); }
 .caseFooter {
   display: flex;
   justify-content: space-between;
@@ -594,7 +526,7 @@
 .bootTrack {
   position: absolute;
   height: 3px;
-  bottom: 37px;
+  bottom: 16px;
   left: 20px;
   right: 20px;
   background: #d4ed8a22;
@@ -721,11 +653,6 @@
   background: var(--accent);
   color: var(--ink);
 }
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
 @keyframes boot {
   from {
     transform: scaleX(0);
@@ -777,11 +704,11 @@
 }
 @media (max-width: 640px) {
   .stage {
-    padding: 16px 8px;
+    padding: 32px clamp(14px, 5vw, 28px) 12px;
   }
   .cabinet {
     border-radius: 17px;
-    padding: 48px 18px 24px;
+    padding: 52px 18px 22px;
   }
   .cabinet::before {
     border-radius: 12px;
@@ -796,12 +723,14 @@
     font-size: 12px;
   }
   .status {
-    font-size: 6px;
+    font-size: 8px;
   }
   .face {
-    grid-template-columns: minmax(0, 1fr) 80px;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
   }
+  .cabinet[data-ready='false'] .wordmark { font-size: 21px; }
+  .cabinet[data-ready='false'] { max-width: 430px; }
   .monitor {
     padding: 6px;
     border-radius: 11px;
@@ -810,28 +739,21 @@
     border-radius: 6px;
     min-height: 210px;
   }
-  .screenRail,
-  .screenBottom {
-    padding: 12px;
-    font-size: 7px;
-    letter-spacing: 0.05em;
-  }
-  .screenRail > span:last-child {
-    display: none;
-  }
   .intro {
-    padding: 12px;
+    padding: 35px 6px 21px;
   }
   .intro h1 {
-    font-size: clamp(29px, 8vw, 43px);
-    margin-bottom: 14px;
+    font-size: clamp(36px, 11vw, 54px);
   }
   .intro p {
-    font-size: 14px;
-    line-height: 1.4;
+    margin-top: 8px;
+    font-size: clamp(14px, 4vw, 17px);
   }
+  .signal { margin-top: 22px; }
   .hardware {
-    gap: 17px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 10px;
   }
   .power {
     width: 77px;
@@ -842,26 +764,14 @@
     width: 31px;
     height: 31px;
   }
-  .clickHint {
-    width: 90px;
-    padding: 9px;
-    top: -58px;
-    right: -5px;
-    font-size: 14px;
-    line-height: 1.1;
-    white-space: normal;
-    text-align: center;
-    text-wrap: balance;
-  }
-  .clickHint::after {
-    left: 30px;
-  }
   .speaker {
-    width: 60px;
-    gap: 4px;
+    width: 82px;
+    gap: 6px;
   }
   .powerLabel {
-    font-size: 6px;
+    top: auto;
+    right: calc(100% + 22px);
+    font-size: 10px;
   }
   .screw {
     width: 9px;
@@ -888,7 +798,7 @@
   }
   .cabinet[data-ready='true'] {
     padding: 108px 20px 24px;
-    min-height: calc(100svh - 100px);
+    width: calc(100% + 16px);
   }
   .cabinet[data-ready='true'] .caseHeader {
     left: 25px;
@@ -900,11 +810,12 @@
   }
   .cabinet[data-ready='true'] .status {
     padding-top: 5px;
-    font-size: 6px;
+    font-size: 8px;
   }
   .cabinet[data-ready='true'] .hardware {
     top: 25px;
     right: 25px;
+    padding: 0;
   }
   .cabinet[data-ready='true'] .power {
     width: 65px;
@@ -961,14 +872,12 @@
     font-size: 8px;
   }
   .footer {
-    flex-wrap: wrap;
-    font-size: 10px;
-    padding: 30px 10px 0;
-    gap: 0 14px;
+    flex-direction: column;
+    padding: 35px 0 0;
+    gap: 0;
+    font-size: 12px;
   }
-  .footer > div {
-    gap: 12px;
-  }
+  .footer > div { gap: 0 12px; }
   .dialogHeader {
     padding: 18px;
   }
@@ -979,7 +888,7 @@
     padding: 18px;
   }
   .bootTrack {
-    bottom: 29px;
+    bottom: 12px;
     left: 12px;
     right: 12px;
   }
@@ -995,9 +904,13 @@
   .key strong {
     font-size: 20px;
   }
-  .status {
-    display: none;
-  }
+  .cabinet[data-ready='true'] .status { display: none; }
+  .power { width: 66px; height: 66px; }
+  .shortcuts { gap: 0 15px; }
+  .shortcuts a { font-size: 13px; }
+  .speaker { width: 60px; gap: 4px; }
+  .footer > div { gap: 0 9px; }
+  .footer { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .entrance *,
@@ -1029,56 +942,4 @@
 .contactForm input::placeholder,
 .contactForm textarea::placeholder {
   color: #636958;
-}
-
-/* The cabinet's screen and its physical controls share an inner edge. */
-.meter {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.meter::before {
-  content: '';
-  width: 43px;
-  height: 9px;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 5px);
-  mask-image: linear-gradient(90deg, #000 50%, #0003 50%);
-}
-.cabinet[data-ready='true'] .meter::before { mask-image: none; }
-.cabinet[data-ready='true'] .status i {
-  background: #609206;
-  box-shadow: 0 0 0 3px #789f2e22, 0 0 6px #74b019bb;
-}
-.intro h1 {
-  text-shadow: 0 0 16px #efffd51a;
-}
-.intro .focus {
-  text-wrap: balance;
-  color: #d6ddcc;
-}
-.footer > div { flex-wrap: wrap; }
-@media (min-width: 641px) {
-  .screenRail, .screenBottom { padding-inline: 30px; font-size: 10px; }
-  .intro { padding-block: 21px 31px; }
-  .intro h1 { margin-bottom: 20px; }
-}
-@media (max-width: 640px) {
-  .caseHeader { top: 18px; }
-  .wordmark { font-size: 14px; }
-  .status, .powerLabel, .screenRail { font-size: 8px; }
-  .intro { padding: 10px 12px 14px; }
-  .intro p { font-size: clamp(14px, 3.8vw, 16px); }
-  .intro .focus { text-wrap: pretty; }
-  .footer { font-size: 12px; }
-  .footer > div { gap: 4px 12px; }
-  .footer a, .footer button { min-height: 44px; }
-}
-@media (max-width: 359px) {
-  .face { grid-template-columns: minmax(0, 1fr) 66px; }
-  .power { width: 64px; height: 64px; }
-  .clickHint { width: 76px; font-size: 13px; }
-  .screenBottom { display: none; }
-  .shortcuts .key { padding-inline: 7px; }
-  .shortcuts .key strong { font-size: 15px; }
-  .shortcuts .key > svg { width: 13px; }
 }

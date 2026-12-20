@@ -9,7 +9,6 @@ import { GlassLanguageMenu } from './glass/language-menu'
 import { langPath } from '@/lib/i18n'
 import { OPEN_CONSENT_EVENT } from '@/lib/consent'
 import { ConsoleProjects } from './console-projects'
-import { LukasPhone } from './lukas-phone'
 import styles from './retro-console.module.css'
 
 const EnquiryForm = dynamic(
@@ -20,12 +19,7 @@ type Phase = 'standby' | 'booting' | 'ready'
 type Panel = 'projects' | 'contact' | null
 const COPY = {
   de: {
-    role: 'Full-Stack-Entwickler · Gründer',
-    hello: 'Ich bin Issa Hareb.',
-    intro: 'Ich entwickle L.U.K.A.S. und leite Hareb Digital.',
-    focus: 'Wie plant mein KI-Agent Aufgaben und wann fragt er dich um Erlaubnis?',
-    lukas: 'L.U.K.A.S. erkunden',
-    more: 'Weitere Projekte',
+    intro: 'Ich entwickle L.U.K.A.S.',
     hint: 'Drück auf Start.',
     power: 'Konsole einschalten',
     off: 'Konsole ausschalten',
@@ -47,12 +41,7 @@ const COPY = {
     cookies: 'Cookie-Einstellungen',
   },
   en: {
-    role: 'Full-stack developer · Founder',
-    hello: 'I’m Issa Hareb.',
-    intro: 'I build L.U.K.A.S. and run Hareb Digital.',
-    focus: 'How does my AI agent plan its work and when does it ask for approval?',
-    lukas: 'Explore L.U.K.A.S.',
-    more: 'More projects',
+    intro: 'I build L.U.K.A.S.',
     hint: 'Press Start.',
     power: 'Turn on console',
     off: 'Turn off console',
@@ -74,12 +63,7 @@ const COPY = {
     cookies: 'Cookie settings',
   },
   es: {
-    role: 'Desarrollador full stack · Fundador',
-    hello: 'Soy Issa Hareb.',
-    intro: 'Desarrollo L.U.K.A.S. y dirijo Hareb Digital.',
-    focus: '¿Cómo planifica las tareas mi agente de IA y cuándo te pide permiso?',
-    lukas: 'Explorar L.U.K.A.S.',
-    more: 'Más proyectos',
+    intro: 'Desarrollo L.U.K.A.S.',
     hint: 'Pulsa Start.',
     power: 'Encender la consola',
     off: 'Apagar la consola',
@@ -101,6 +85,24 @@ const COPY = {
     cookies: 'Preferencias de cookies',
   },
 }
+// The curves share one envelope so both ends of the trace always meet.
+const signalPaths = Array.from({ length: 7 }, (_, i) =>
+  Array.from({ length: 61 }, (_, j) => {
+    const x = (j - 30) / 30
+    const envelope = (1 - x * x) ** 4
+    const y = 26 + envelope * (17 * Math.sin(x * 12 - i * .42) + 6 * Math.sin(x * 22 + i * .18))
+    return (j ? 'L' : 'M') + j * 6 + ' ' + y.toFixed(1)
+  }).join(''),
+)
+
+function Signal() {
+  return (
+    <svg viewBox="0 0 360 52" className={styles.signal} aria-hidden="true">
+      {signalPaths.map((d, i) => <path key={i} d={d} />)}
+    </svg>
+  )
+}
+
 function Speaker({ className = '' }: { className?: string }) {
   return (
     <div className={`${styles.speaker} ${className}`} aria-hidden="true">
@@ -157,7 +159,7 @@ export function RetroConsole() {
       })
       return () => cancelAnimationFrame(frame)
     }
-    if (['#lukas', '#lukas-einblick', '#benchmarks', '#about', '#stack', '#creative-skills'].includes(hash))
+    if (['#lukas', '#lukas-einblick', '#benchmarks', '#about', '#stack', '#creative-skills', '#lukas-telefonie'].includes(hash))
       window.location.replace(`${langPath(lang, '/portfolio')}${hash}`)
   }, [lang])
   function openPanel(value: Panel, opener: HTMLElement) {
@@ -186,7 +188,7 @@ export function RetroConsole() {
           ))}
           <div className={styles.caseHeader}>
             <span className={styles.wordmark}>
-              ISSA<span>HAREB.</span>
+              {ready ? <>ISSA<span>HAREB.</span></> : <>ih<span>.</span></>}
             </span>
             <div className={styles.status}>
               <i aria-hidden="true" />
@@ -196,10 +198,6 @@ export function RetroConsole() {
           <div className={styles.face}>
             <div className={styles.monitor} aria-busy={phase === 'booting'}>
               <div className={styles.screen}>
-                <div className={styles.screenRail}>
-                  <span>{t.role}</span>
-                  <span aria-hidden="true" className={styles.meter}>IH / 01</span>
-                </div>
                 {ready ? (
                   <div className={styles.welcome}>
                     <div className={styles.monogram} aria-hidden="true">
@@ -212,15 +210,9 @@ export function RetroConsole() {
                   </div>
                 ) : (
                   <div className={styles.intro}>
-                    <h1>{t.hello}</h1>
-                    <p>{t.intro}</p>
-                    <p className={styles.focus}>
-                      <span aria-hidden={phase === 'booting'}>
-                        {t.focus}
-                        <span className={styles.cursor} aria-hidden="true" />
-                      </span>
-                      {phase === 'booting' && <span>{t.boot}</span>}
-                    </p>
+                    <h1>Issa Hareb<span>.</span></h1>
+                    <p>{phase === 'booting' ? t.boot : t.intro}</p>
+                    <Signal />
                   </div>
                 )}
                 {phase === 'booting' && (
@@ -228,55 +220,25 @@ export function RetroConsole() {
                     <span />
                   </div>
                 )}
-                <div className={styles.screenBottom}>
-                  <span>ISSA HAREB · ESSEN</span>
-                  <span>{ready ? '01 — 04' : 'PRESS START'}</span>
-                </div>
               </div>
             </div>
             <div className={styles.hardware}>
-              {!ready && (
-                <span className={styles.clickHint} aria-hidden="true">
-                  {t.hint}
-                </span>
-              )}
+              <Speaker />
               <button
                 className={styles.power}
                 type="button"
-                aria-label={phase !== 'standby' ? t.off : t.power}
+                aria-label={phase !== 'standby' ? t.off : `Start – ${t.power}`}
                 aria-pressed={phase !== 'standby'}
                 aria-controls={ready ? 'console-menu' : undefined}
                 onClick={() =>
                   setPhase(phase === 'standby' ? 'booting' : 'standby')
                 }
               >
-                {ready ? (
-                  <X aria-hidden="true" />
-                ) : (
-                  <Power aria-hidden="true" />
-                )}
+                {ready ? <X aria-hidden="true" /> : <Power aria-hidden="true" />}
+                {!ready && <span className={styles.powerLabel} aria-hidden="true">START</span>}
               </button>
-              <Speaker />
-              <span className={styles.powerLabel}>
-                {ready ? 'POWER OFF' : 'START'}
-              </span>
             </div>
           </div>
-          {!ready && (
-            <nav className={styles.shortcuts} aria-label={t.projects}>
-              <Link
-                href={langPath(lang, '/portfolio#lukas-einblick')}
-                className={`${styles.key} ${styles.primaryKey}`}
-              >
-                <strong>{t.lukas}</strong>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <Link href={langPath(lang, '/portfolio#work')} className={styles.key}>
-                <strong>{t.more}</strong>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </nav>
-          )}
           {ready && (
             <>
               <Speaker className={styles.centerSpeaker} />
@@ -327,9 +289,14 @@ export function RetroConsole() {
               </div>
             </>
           )}
-          <span className={styles.connector} aria-hidden="true" />
         </div>
-        <LukasPhone lang={lang} console />
+        <nav className={styles.shortcuts} aria-label={t.skip}>
+          <Link href={langPath(lang, '/portfolio#lukas-einblick')}>L.U.K.A.S.</Link>
+          <Link href={langPath(lang, '/portfolio#work')}>{t.projects}</Link>
+          <Link href={langPath(lang, '/portfolio#benchmarks')} data-track-id="lukas-benchmarks">
+            Benchmarks
+          </Link>
+        </nav>
         <footer className={styles.footer}>
           <Link href={langPath(lang, '/portfolio')}>{t.skip}</Link>
           <div>
@@ -392,7 +359,7 @@ export function RetroConsole() {
                   <a href="mailto:kontakt@hareb.digital">
                     kontakt@hareb.digital
                   </a>
-                  <a href="tel:+4920185393123">+49 201 85393123</a>
+                  <a href="tel:+4920185393123" data-track-id="lukas-portfolio-call">L.U.K.A.S. · +49 201 85393123</a>
                 </div>
                 <div className={styles.contactForm}>
                   <EnquiryForm />

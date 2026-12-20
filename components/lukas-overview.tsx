@@ -53,8 +53,8 @@ export function LukasOverview() {
         </div>
       </Reveal>
       <Reveal y={24} className={`portfolio-demo ${styles.lukasDemo}`}>
-        <figure className={styles.mobileRecording}>
-          <div className={styles.phoneScreen}><PortfolioVideo src="/videos/lukas-interface.mp4" poster="/videos/lukas-interface.jpg" width={640} height={1318} label={t.videoTitle} /></div>
+        <figure className={styles.mobileRecording} id="lukas-dashboard">
+          <div className={styles.phoneScreen}><PortfolioVideo src="/videos/lukas-overview-v2.mp4" poster="/videos/lukas-overview-v2.webp" width={780} height={1624} controlsBelow label={t.videoTitle} /></div>
           <figcaption>{t.videoCaption}</figcaption>
         </figure>
         <div className={styles.demoCopy}><p className={styles.eyebrow}>{t.videoLabel}</p><h3>{t.videoTitle}</h3><p>{t.videoBody}</p></div>

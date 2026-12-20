@@ -200,13 +200,13 @@
 #lukas .portfolio-context p + p { margin-top: 16px; font-size: 14px; color: #b5b4ce; }
 #lukas .portfolio-demo { margin: var(--folio-space) auto 0; padding-block: 16px; }
 #lukas .portfolio-demo > div > p:last-child { color: var(--folio-body); line-height: 1.55; margin-top: 16px; }
-#lukas .portfolio-demo figure { width: min(78vw, clamp(218px, 32svh, 300px)); max-width: 100%; justify-self: center; }
+#lukas .portfolio-demo figure { scroll-margin-top: 96px; width: min(82vw, clamp(242px, calc((100svh - 190px) * .48), 332px)); max-width: 100%; justify-self: center; }
 #lukas .portfolio-demo figure > div {
   border: 1px solid #ccbbff61;
   border-radius: 26px;
   box-shadow: 0 18px 65px #070d27, 0 0 90px #966cff30;
 }
-#lukas .portfolio-demo figcaption { text-align: center; padding: 0; color: #bab9d0; }
+#lukas .portfolio-demo figcaption { margin-top: 64px; text-align: center; padding: 0; color: #bab9d0; }
 #lukas > a[href='#lukas-story'] { display: flex; width: fit-content; margin: 20px auto 0; }
 @media (max-width: 639px) {
   #lukas .portfolio-demo { margin-inline: -24px; }

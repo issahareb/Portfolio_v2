@@ -61,11 +61,11 @@
     "demoSource": "lib/public-brain.ts"
   },
   "mobileRecording": {
-    "source": "ScreenRecording_10-13-2026 11-00-13_1.mov",
-    "durationSeconds": 4.561667,
-    "video": "public/videos/lukas-interface.mp4",
-    "poster": "public/videos/lukas-interface.jpg",
-    "note": "User-supplied recording. Full frame retained, H.264/AAC at 640 px and 30 fps for browsers, native playback controls."
+    "source": "issahareb/Lukas_autonom@87ab8ba5b582d8f877abac5513c83453166fea10/artifacts/lukas-ui",
+    "durationSeconds": 10,
+    "video": "public/videos/lukas-overview-v2.mp4",
+    "poster": "public/videos/lukas-overview-v2.webp",
+    "note": "Local dashboard build at 390 × 812, captured at 2x with synthetic records. Approval, token use, goals and memory. No live account or external requests. Silent H.264, 30 fps."
   },
   "harebDigitalRecording": {
     "source": "Hareb-Digital-Final.mov",

@@ -201,7 +201,7 @@
 .brainSection > .sectionIntro h2 { font-size: clamp(52px,6.4vw,92px); max-width: 12ch; letter-spacing: -.05em; }
 .lukasDemo { grid-template-columns: 1.15fr .85fr; padding: 56px 72px; gap: 64px; background: radial-gradient(ellipse at 85% 40%,#4b34603b,transparent 65%),#0b0c12; border: 1px solid #b099d025; border-radius: 12px; position: relative; }
 .mobileRecording { order: 2; justify-self: end; max-width: 268px; }
-.phoneScreen { aspect-ratio: 640/1318; border-radius: 26px; overflow: hidden; border: 1px solid #d9c0fe35; box-shadow: 0 35px 80px -20px #0009,0 0 80px -35px #b18ee887; }
+.phoneScreen { aspect-ratio: 780/1624; border-radius: 26px; overflow: visible; border: 1px solid #d9c0fe35; box-shadow: 0 35px 80px -20px #0009,0 0 80px -35px #b18ee887; }
 .mobileRecording video { border: 0; border-radius: 0; }
 .demoCopy { order: 1; }
 .demoCopy h3 { font-size: clamp(38px,4.5vw,66px); letter-spacing: -.045em; line-height: 1.03; }
