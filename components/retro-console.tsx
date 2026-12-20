@@ -23,7 +23,7 @@ const COPY = {
     role: 'Full-Stack-Entwickler · Gründer',
     hello: 'Ich bin Issa Hareb.',
     intro: 'Ich entwickle L.U.K.A.S. und leite Hareb Digital.',
-    focus: 'Ich zeige dir, was sich mein KI-Assistent merkt und wann er deine Freigabe braucht.',
+    focus: 'Wie plant mein KI-Agent Aufgaben und wann fragt er dich um Erlaubnis?',
     lukas: 'L.U.K.A.S. erkunden',
     more: 'Weitere Projekte',
     hint: 'Drück auf Start.',
@@ -50,7 +50,7 @@ const COPY = {
     role: 'Full-stack developer · Founder',
     hello: 'I’m Issa Hareb.',
     intro: 'I build L.U.K.A.S. and run Hareb Digital.',
-    focus: 'I’ll show you what my AI assistant remembers and when it needs your approval.',
+    focus: 'How does my AI agent plan its work and when does it ask for approval?',
     lukas: 'Explore L.U.K.A.S.',
     more: 'More projects',
     hint: 'Press Start.',
@@ -77,7 +77,7 @@ const COPY = {
     role: 'Desarrollador full stack · Fundador',
     hello: 'Soy Issa Hareb.',
     intro: 'Desarrollo L.U.K.A.S. y dirijo Hareb Digital.',
-    focus: 'Te muestro qué recuerda mi asistente de IA y cuándo necesita tu permiso.',
+    focus: '¿Cómo planifica las tareas mi agente de IA y cuándo te pide permiso?',
     lukas: 'Explorar L.U.K.A.S.',
     more: 'Más proyectos',
     hint: 'Pulsa Start.',
@@ -157,7 +157,7 @@ export function RetroConsole() {
       })
       return () => cancelAnimationFrame(frame)
     }
-    if (['#lukas', '#about', '#stack', '#creative-skills'].includes(hash))
+    if (['#lukas', '#lukas-einblick', '#benchmarks', '#about', '#stack', '#creative-skills'].includes(hash))
       window.location.replace(`${langPath(lang, '/portfolio')}${hash}`)
   }, [lang])
   function openPanel(value: Panel, opener: HTMLElement) {
@@ -198,7 +198,7 @@ export function RetroConsole() {
               <div className={styles.screen}>
                 <div className={styles.screenRail}>
                   <span>{t.role}</span>
-                  <span aria-hidden="true">IH / 01</span>
+                  <span aria-hidden="true" className={styles.meter}>IH / 01</span>
                 </div>
                 {ready ? (
                   <div className={styles.welcome}>
@@ -265,7 +265,7 @@ export function RetroConsole() {
           {!ready && (
             <nav className={styles.shortcuts} aria-label={t.projects}>
               <Link
-                href={langPath(lang, '/portfolio#lukas')}
+                href={langPath(lang, '/portfolio#lukas-einblick')}
                 className={`${styles.key} ${styles.primaryKey}`}
               >
                 <strong>{t.lukas}</strong>

@@ -1,9 +1,17 @@
 'use client'
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { ArrowDown, ChartNoAxesColumn } from 'lucide-react'
 import { useLanguage, useT } from './language-context'
 import { smoothStep } from '@/lib/lukas-motion'
 import styles from './portfolio.module.css'
+import intro from './name-sequence.module.css'
+
+const heroCopy = {
+  de: { lead: 'Ich entwickle L.U.K.A.S. und leite Hareb Digital.', explore: 'L.U.K.A.S. erleben', results: 'Testergebnisse' },
+  en: { lead: 'I build L.U.K.A.S. and run Hareb Digital.', explore: 'Explore L.U.K.A.S.', results: 'Test results' },
+  es: { lead: 'Desarrollo L.U.K.A.S. y dirijo Hareb Digital.', explore: 'Explorar L.U.K.A.S.', results: 'Resultados' },
+}
 
 export type NameSequenceHandle = { setProgress: (progress: number) => void }
 
@@ -11,6 +19,7 @@ export type NameSequenceHandle = { setProgress: (progress: number) => void }
 export const NameSequence = forwardRef<NameSequenceHandle, { hero?: boolean }>(function NameSequence({ hero = false }, ref) {
   const t = useT()
   const { lang } = useLanguage()
+  const copy = heroCopy[lang]
   const root = useRef<HTMLDivElement>(null)
   const progress = useRef(0)
   const apply = useRef((_: number) => {})
@@ -48,7 +57,7 @@ export const NameSequence = forwardRef<NameSequenceHandle, { hero?: boolean }>(f
 
   const Heading = hero ? 'h1' : 'h2'
   const prelude = lang === 'de' ? 'Ich bin' : lang === 'es' ? 'Soy' : 'I am'
-  return <div ref={root} className={styles.personalName}>
+  return <div ref={root} className={`${styles.personalName} ${intro.title}`}>
     <p data-name-invitation style={{ opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }}>{t.about.introTitle}</p>
     <Heading aria-label={`${prelude} Issa Hareb.`}>
       <span data-name-word data-name-prelude aria-hidden className={styles.namePrelude}>{prelude}</span>
@@ -56,6 +65,12 @@ export const NameSequence = forwardRef<NameSequenceHandle, { hero?: boolean }>(f
         {Array.from('Issa Hareb.').map((letter, i) => <span className={styles.nameLetter} key={i}><span data-name-letter>{letter === ' ' ? '\u00a0' : letter}</span></span>)}
       </span>
     </Heading>
-    <p className={styles.personalRole}>{t.hero.headingLine2}</p>
+    <p className={styles.personalRole}>{hero ? copy.lead : t.hero.headingLine2}</p>
+    {hero && (
+      <div className={intro.actions}>
+        <a href="#lukas-einblick">{copy.explore}<ArrowDown size={16} aria-hidden /></a>
+        <a href="#benchmarks"><ChartNoAxesColumn size={17} aria-hidden />{copy.results}</a>
+      </div>
+    )}
   </div>
 })

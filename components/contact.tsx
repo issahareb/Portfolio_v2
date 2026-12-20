@@ -74,13 +74,25 @@ export function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative overflow-hidden px-6 py-32 sm:py-40">
+    <section id="contact" className="relative">
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <Reveal className={styles.sectionIntro}><p className={styles.eyebrow}>{t.contact.kicker}</p><h2>{t.contact.heading}</h2><p>{t.contact.subtitle}</p></Reveal>
+        <Reveal className={`portfolio-intro ${styles.sectionIntro}`}><p className={styles.eyebrow}>{t.contact.kicker}</p><h2>{t.contact.heading}</h2><p>{t.contact.subtitle}</p></Reveal>
+
+        <Reveal delay={0.06}>
+          <div className="portfolio-mail">
+            <a
+              href={`mailto:kontakt@hareb.digital?subject=${encodeURIComponent(t.contact.ctaSubject)}`}
+              className={styles.contactAction}
+            >
+              {t.contact.cta}
+              <ArrowUpRight size={22} aria-hidden />
+            </a>
+          </div>
+        </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mb-10 rounded-3xl border border-purple/20 bg-white/[0.03] p-6 sm:p-8">
+          <div className="portfolio-topics">
             <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0">
               {topics.map(topic => (
                 <div key={topic.title} className="flex flex-col items-start first:pb-6 last:pt-6 md:first:pr-8 md:first:pb-0 md:last:pt-0 md:last:pl-8">
@@ -124,18 +136,6 @@ export function Contact() {
               </div>
             ))}
           </dl>
-        </Reveal>
-
-        <Reveal delay={0.28}>
-          <div className="mt-8 flex justify-start">
-            <a
-              href={`mailto:kontakt@hareb.digital?subject=${encodeURIComponent(t.contact.ctaSubject)}`}
-              className={styles.contactAction}
-            >
-              {t.contact.cta}
-              <ArrowUpRight size={22} aria-hidden />
-            </a>
-          </div>
         </Reveal>
       </div>
     </section>

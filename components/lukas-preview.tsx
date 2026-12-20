@@ -10,19 +10,20 @@ import { Constellation } from './lukas-constellation'
 
 const copy = {
   de: {
-    label: 'Mein KI-Assistent',
+    label: 'Mein KI-Agent',
+    lead: 'Ich entwickle einen KI-Agenten, dem ich Arbeit anvertrauen kann.',
     steps: [
       [
         'Gedächtnis',
-        'Ein Lieferant ändert seinen Preis. Ich will wissen, welcher Betrag jetzt gilt und woher er stammt. L.U.K.A.S. verknüpft die neue Angabe mit dem passenden Angebot.',
+        'Ändert ein Lieferant seinen Preis, merkt sich L.U.K.A.S. den neuen Betrag. Ich kann direkt im Angebot nachsehen, woher die Zahl stammt.',
       ],
       [
         'Freigabe',
-        'L.U.K.A.S. kann Preise vergleichen und prüfen, ob sie ins Budget passen. Welche Schritte er selbst erledigen darf und wann er mich fragen muss, lege ich vorher fest.',
+        'Der Vergleich läuft selbstständig. Ich bestimme das Budget und entscheide, ob aus dem Entwurf eine Bestellung wird.',
       ],
       [
         'Fortsetzen',
-        'Ich gebe den Entwurf erst am nächsten Tag frei. L.U.K.A.S. greift den letzten bestätigten Stand auf und setzt die Aufgabe dort fort, wo wir aufgehört haben.',
+        'Auch wenn ich erst morgen antworte, kann L.U.K.A.S. mit dem geprüften Angebot weiterarbeiten. Ich muss den Auftrag nicht neu erklären.',
       ],
     ],
     explore: 'Gedächtnis erkunden',
@@ -32,19 +33,20 @@ const copy = {
     controls: 'So arbeitet L.U.K.A.S.',
   },
   en: {
-    label: 'My AI assistant',
+    label: 'My AI agent',
+    lead: 'I’m building an AI agent I can trust with real work.',
     steps: [
       [
         'Memory',
-        'A supplier changes a price. I want to know which price applies now and where it came from. L.U.K.A.S. links the new figure to the right quote.',
+        'When a supplier changes a price, L.U.K.A.S. remembers the new figure. I can check the original quote to see where it came from.',
       ],
       [
         'Approval',
-        'L.U.K.A.S. can compare prices and check them against my budget. I decide in advance what it can do on its own and when it needs to ask me.',
+        'It compares quotes on its own. I set the budget and decide whether the draft becomes an order.',
       ],
       [
         'Resume',
-        'I approve the draft the next day. L.U.K.A.S. retrieves the last confirmed state and picks up where we left off.',
+        'If I reply tomorrow, L.U.K.A.S. can pick up from the quote we reviewed. I don’t have to explain the task again.',
       ],
     ],
     explore: 'Explore memory',
@@ -54,19 +56,20 @@ const copy = {
     controls: 'How L.U.K.A.S. works',
   },
   es: {
-    label: 'Mi asistente de IA',
+    label: 'Mi agente de IA',
+    lead: 'Desarrollo un agente de IA al que puedo confiar mi trabajo.',
     steps: [
       [
         'Memoria',
-        'Un proveedor cambia un precio. Quiero saber qué importe se aplica ahora y de dónde viene. L.U.K.A.S. vincula el nuevo precio con la oferta correspondiente.',
+        'Cuando cambia un precio, L.U.K.A.S. recuerda el nuevo importe. Puedo consultar la oferta original para comprobar el dato.',
       ],
       [
         'Permiso',
-        'L.U.K.A.S. compara precios y comprueba si se ajustan a mi presupuesto. Yo decido de antemano qué puede hacer por su cuenta y cuándo debe pedirme permiso.',
+        'Compara las ofertas por su cuenta. Yo fijo el presupuesto y decido si el borrador se convierte en un pedido.',
       ],
       [
         'Reanudar',
-        'Apruebo el borrador al día siguiente. L.U.K.A.S. recupera el último estado confirmado y retoma la tarea donde la dejamos.',
+        'Si contesto mañana, L.U.K.A.S. puede retomar la oferta revisada. No tengo que volver a explicar el encargo.',
       ],
     ],
     explore: 'Explorar la memoria',
@@ -94,7 +97,10 @@ export function LukasPreview({ lang }: { lang: Lang }) {
         <Constellation lang={lang} phase={selected} />
         <div className={styles.copy}>
           <p className={styles.label}>{t.label}</p>
-          <h2 id="preview-title">L.U.K.A.S.</h2>
+          <h2 id="preview-title">
+            L.U.K.A.S<span>.</span>
+          </h2>
+          <p className={styles.lead}>{t.lead}</p>
           <div className={styles.actions} role="group" aria-label={t.controls}>
             {t.steps.map(([title], i) => {
               const Icon = icons[i]
@@ -116,10 +122,6 @@ export function LukasPreview({ lang }: { lang: Lang }) {
             <p key={selected}>{t.steps[selected][1]}</p>
           </div>
           <div className={styles.links}>
-            <a href="#lukas" onClick={(e) => handleAnchorClick(e, '#lukas', -80)}>
-              {t.explore}
-              <ArrowDown size={17} aria-hidden />
-            </a>
             <a href="#benchmarks" onClick={(e) => handleAnchorClick(e, '#benchmarks', -80)}>
               {t.tests}
               <ArrowDown size={15} aria-hidden />
@@ -130,12 +132,18 @@ export function LukasPreview({ lang }: { lang: Lang }) {
                 <ArrowUpRight size={16} aria-hidden />
               </a>
             )}
-            <a href="#work" onClick={(e) => handleAnchorClick(e, '#work', -80)}>
-              {t.work}
-              <ArrowDown size={15} aria-hidden />
-            </a>
           </div>
         </div>
+      </div>
+      <div className={styles.more}>
+        <a href="#lukas" onClick={(e) => handleAnchorClick(e, '#lukas', -80)}>
+          {t.explore}
+          <ArrowDown size={17} aria-hidden />
+        </a>
+        <a href="#work" onClick={(e) => handleAnchorClick(e, '#work', -80)}>
+          {t.work}
+          <ArrowDown size={15} aria-hidden />
+        </a>
       </div>
     </section>
   )

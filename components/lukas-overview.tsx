@@ -27,12 +27,12 @@ export function LukasOverview() {
   const index = selected ? bereich(graph?.knoten.find(n => n.id === selected)?.art ?? 'erinnerung') : -1
   return (
     <section id="lukas" className={styles.brainSection} aria-labelledby="brain-heading">
-      <Reveal className={styles.sectionIntro}>
+      <Reveal className={`portfolio-intro ${styles.sectionIntro}`}>
         <p className={styles.eyebrow}>{t.label}</p>
         <h2 id="brain-heading">{t.title}</h2><p>{t.intro}</p>
       </Reveal>
       <Reveal y={24} className={styles.brainExhibit}>
-        <div className={styles.brainToolbar}>
+        <div className={`portfolio-tools ${styles.brainToolbar}`}>
           <span className={styles.sampleLabel}>{t.sample}</span>
           <fieldset className={styles.brainActions} disabled={!ready}>
             <button type="button" aria-label={t.closer} onClick={() => scene.current?.zoom(0.8)}><Plus size={17} /></button>
@@ -44,15 +44,15 @@ export function LukasOverview() {
         <div className={styles.brainStage} data-lenis-prevent data-brain-interactive>
           <DashboardBrainCanvas selected={selected} interactive motion={motion} onSelect={setSelected} onReady={onReady} />
         </div>
-        <div className={styles.brainLegend} aria-label={t.hint}>
+        <div className={`portfolio-legend ${styles.brainLegend}`} aria-label={t.hint}>
           {REGION_NAMES[lang].map((name, i) => <button key={name} type="button" aria-pressed={index === i} disabled={status !== 'ready' || !representatives[i]} onClick={() => setSelected(index === i ? null : representatives[i])}><span style={{ background: BEREICHE[i].farbe }} aria-hidden />{name}</button>)}
         </div>
-        <div className={styles.brainContext}>
+        <div className={`portfolio-context ${styles.brainContext}`}>
           <p aria-live="polite">{index < 0 ? t.hint : t.regions[index]}</p>
           <p className={styles.brainPrivacy} style={{ marginInline: 'auto' }}>{t.privacy}</p>
         </div>
       </Reveal>
-      <Reveal y={24} className={styles.lukasDemo}>
+      <Reveal y={24} className={`portfolio-demo ${styles.lukasDemo}`}>
         <figure className={styles.mobileRecording}>
           <div className={styles.phoneScreen}><PortfolioVideo src="/videos/lukas-interface.mp4" poster="/videos/lukas-interface.jpg" width={640} height={1318} label={t.videoTitle} /></div>
           <figcaption>{t.videoCaption}</figcaption>
