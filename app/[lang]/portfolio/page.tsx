@@ -8,6 +8,7 @@ import { LukasVoiceWidget } from '@/components/lukas-voice-widget'
 import { PerfProbe } from '@/components/perf-probe'
 import { AmbientBackground } from '@/components/ambient-background'
 import { AboutIntro } from '@/components/about-intro'
+import { Benchmarks } from '@/components/lukas-benchmarks'
 import { LukasPreview } from '@/components/lukas-preview'
 import { LukasOverview } from '@/components/lukas-overview'
 import { BrainDataProvider } from '@/components/lukas-memory/provider'
@@ -80,6 +81,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <TopScrim />
         <AboutIntro hero />
         <LukasPreview lang={lang} />
+        <Benchmarks lang={lang} />
         <Projects />
         <BrainDataProvider>
           <LukasOverview />
