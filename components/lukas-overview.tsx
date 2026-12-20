@@ -52,7 +52,8 @@ export function LukasOverview() {
           <p className={styles.brainPrivacy} style={{ marginInline: 'auto' }}>{t.privacy}</p>
         </div>
       </Reveal>
-      <Reveal y={24} className={`portfolio-demo ${styles.lukasDemo}`}>
+      {/* Keep the anchor at the same height while the recording fades in. */}
+      <Reveal y={0} className={`portfolio-demo ${styles.lukasDemo}`}>
         <figure className={styles.mobileRecording} id="lukas-dashboard">
           <div className={styles.phoneScreen}><PortfolioVideo src="/videos/lukas-overview-v2.mp4" poster="/videos/lukas-overview-v2.webp" width={780} height={1624} controlsBelow label={t.videoTitle} /></div>
           <figcaption>{t.videoCaption}</figcaption>
