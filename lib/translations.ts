@@ -808,13 +808,13 @@ export const EN: Dictionary = {
     copyright: 'Directed, written & built by Issa Hareb.',
     imprint: 'Imprint',
     privacy: 'Privacy Policy',
-    affiliateLabel: 'Partner programme',
+    affiliateLabel: 'Refer clients',
     affiliateHeadline: 'Know someone who needs a website?',
     affiliateBody:
       'You make the introduction. I handle the quote, the build and the support. You get paid once the project is done.',
     affiliateAmount: '660 €+',
     affiliateAmountNote: 'commission per completed client project',
-    affiliateCta: 'See the partner programme',
+    affiliateCta: 'How referrals work',
   },
   legal: {
     back: 'Back to home',
@@ -1334,13 +1334,13 @@ export const DE: Dictionary = {
     copyright: 'Konzipiert, geschrieben & gebaut von Issa Hareb.',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
-    affiliateLabel: 'Partnerprogramm',
+    affiliateLabel: 'Kunden empfehlen',
     affiliateHeadline: 'Kennst du jemanden, der eine Website braucht?',
     affiliateBody:
       'Du stellst den Kontakt her. Ich übernehme Angebot, Umsetzung und Betreuung. Bezahlt wirst du, sobald das Projekt abgeschlossen ist.',
     affiliateAmount: '660 €+',
     affiliateAmountNote: 'Provision pro abgeschlossenem Kundenprojekt',
-    affiliateCta: 'Partnerprogramm ansehen',
+    affiliateCta: 'So funktioniert die Empfehlung',
   },
   legal: {
     back: 'Zurück zur Startseite',

@@ -47,7 +47,10 @@ export function LukasOverview() {
         <div className={styles.brainLegend} aria-label={t.hint}>
           {REGION_NAMES[lang].map((name, i) => <button key={name} type="button" aria-pressed={index === i} disabled={status !== 'ready' || !representatives[i]} onClick={() => setSelected(index === i ? null : representatives[i])}><span style={{ background: BEREICHE[i].farbe }} aria-hidden />{name}</button>)}
         </div>
-        <p className={styles.brainContext} aria-live="polite">{index < 0 ? t.hint : t.regions[index]}</p>
+        <div className={styles.brainContext}>
+          <p aria-live="polite">{index < 0 ? t.hint : t.regions[index]}</p>
+          <p className={styles.brainPrivacy} style={{ marginInline: 'auto' }}>{t.privacy}</p>
+        </div>
       </Reveal>
       <Reveal y={24} className={styles.lukasDemo}>
         <figure className={styles.mobileRecording}>
@@ -56,7 +59,6 @@ export function LukasOverview() {
         </figure>
         <div className={styles.demoCopy}><p className={styles.eyebrow}>{t.videoLabel}</p><h3>{t.videoTitle}</h3><p>{t.videoBody}</p></div>
       </Reveal>
-      <p className={styles.brainPrivacy}>{t.privacy}</p>
       <a className={styles.textLink} href="#lukas-story" onClick={e => handleAnchorClick(e, '#lukas-story', -90)}>{t.storyLink}<ArrowDown size={17} aria-hidden /></a>
     </section>
   )

@@ -11,7 +11,7 @@ export const PORTFOLIO_COPY = {
     nav: { about: 'Profil', work: 'Projekte', stack: 'Kenntnisse' },
     projects: { kicker: 'Portfolio', heading: 'Ausgewählte Projekte.', subtitle: 'Was ich gebaut habe, welche Technik dahintersteckt und wo die Projekte heute stehen.' },
     contact: { heading: 'Kontakt aufnehmen.', subtitle: 'Für berufliche Möglichkeiten, fachlichen Austausch und gemeinsame Projekte erreichst du mich direkt.', cta: 'E-Mail schreiben', ctaSubject: 'Kontakt über das Portfolio' },
-    footerTagline: 'Webdesigner & Full-Stack-Entwickler',
+    footerTagline: 'Entwickler von L.U.K.A.S. und Gründer von Hareb Digital',
     resume: {
       kicker: 'Werdegang', heading: 'Beruf & Ausbildung.', intro: 'Berufliche Stationen und Ausbildung ergänzen meine Projektarbeit.', notice: 'Zeiträume und Arbeitgeber werden nachgereicht. Markierte Angaben sind Platzhalter.', placeholder: 'Platzhalter', experience: 'Berufserfahrung', education: 'Ausbildung', development: 'Softwareentwicklung', datePlaceholder: '[MM/JJJJ – MM/JJJJ]', rolePlaceholder: '[Position / Tätigkeit]', employerPlaceholder: '[Arbeitgeber · Ort]', experienceBody: '[Aufgaben, Verantwortungsbereiche und Ergebnisse werden ergänzt.]', educationTitle: 'Fachabitur · Wirtschaft und Verwaltung', schoolPlaceholder: '[Schule · Ort · Abschlussjahr]', educationBody: 'Abschluss vorhanden. Schule und Zeitraum werden mit dem Lebenslauf ergänzt.', developmentTitle: 'Autodidaktische Entwicklung', developmentContext: 'Eigene Produkte & Kundensysteme', developmentDate: 'Fortlaufend', developmentBody: 'Webanwendungen, KI-Agenten und Automatisierungen. Lernen durch Umsetzung, Tests und den Betrieb echter Projekte.', location: 'Standort', learning: 'Hintergrund', learningValue: 'Autodidakt', focus: 'Schwerpunkt', focusValue: 'Webdesign, Motion & Entwicklung', projectRole: 'Mein Beitrag', projectRoleValue: 'Konzeption, Design & Entwicklung', galleryLabel: 'Interaktive Projektgalerie', more: 'Weitere Projekte', github: 'GitHub-Profil',
     },
@@ -23,7 +23,7 @@ export const PORTFOLIO_COPY = {
     nav: { about: 'Profile', work: 'Projects', stack: 'Skills' },
     projects: { kicker: 'Portfolio', heading: 'Selected projects.', subtitle: 'What I built, the technology behind it and the current status of each project.' },
     contact: { heading: 'Get in touch.', subtitle: 'Contact me directly about professional opportunities, technical conversations and projects together.', cta: 'Write an email', ctaSubject: 'Portfolio contact' },
-    footerTagline: 'Web Designer & Full-Stack Developer',
+    footerTagline: 'Developer of L.U.K.A.S. and founder of Hareb Digital',
     resume: {
       kicker: 'Background', heading: 'Experience & education.', intro: 'Professional experience and education add context to my project work.', notice: 'Dates and employers will be added from my CV. Marked fields are placeholders.', placeholder: 'Placeholder', experience: 'Professional experience', education: 'Education', development: 'Software development', datePlaceholder: '[MM/YYYY – MM/YYYY]', rolePlaceholder: '[Role / position]', employerPlaceholder: '[Employer · location]', experienceBody: '[Responsibilities, tasks and outcomes to be added.]', educationTitle: 'Fachabitur · Business & Administration', schoolPlaceholder: '[School · location · graduation year]', educationBody: 'Qualification completed. School and dates will be added from the CV.', developmentTitle: 'Self-taught development', developmentContext: 'Own products & client systems', developmentDate: 'Ongoing', developmentBody: 'Web applications, AI agents and automations. Learning through implementation, testing and running real projects.', location: 'Location', learning: 'Background', learningValue: 'Self-taught', focus: 'Focus', focusValue: 'Web design, motion & development', projectRole: 'My contribution', projectRoleValue: 'Concept & development', galleryLabel: 'Interactive project gallery', more: 'Further projects', github: 'GitHub profile',
     },
@@ -35,7 +35,7 @@ export const PORTFOLIO_COPY = {
     nav: { about: 'Perfil', work: 'Proyectos', stack: 'Conocimientos' },
     projects: { kicker: 'Portfolio', heading: 'Proyectos seleccionados.', subtitle: 'Qué he desarrollado, qué tecnología utiliza y cuál es su estado actual.' },
     contact: { heading: 'Ponte en contacto.', subtitle: 'Puedes escribirme directamente sobre oportunidades profesionales, intercambio técnico y proyectos conjuntos.', cta: 'Escribir un correo', ctaSubject: 'Contacto desde el portfolio' },
-    footerTagline: 'Diseñador web y desarrollador Full-Stack',
+    footerTagline: 'Creador de L.U.K.A.S. y fundador de Hareb Digital',
     resume: {
       kicker: 'Trayectoria', heading: 'Experiencia y formación.', intro: 'La experiencia profesional y la formación complementan mis proyectos.', notice: 'Las fechas y empresas se añadirán con mi currículum. Los campos marcados son provisionales.', placeholder: 'Provisional', experience: 'Experiencia profesional', education: 'Formación', development: 'Desarrollo de software', datePlaceholder: '[MM/AAAA – MM/AAAA]', rolePlaceholder: '[Puesto / actividad]', employerPlaceholder: '[Empresa · ubicación]', experienceBody: '[Se añadirán tareas, responsabilidades y resultados.]', educationTitle: 'Fachabitur · Economía y Administración', schoolPlaceholder: '[Centro · ubicación · año de titulación]', educationBody: 'Titulación completada. El centro y las fechas se añadirán con el currículum.', developmentTitle: 'Desarrollo autodidacta', developmentContext: 'Productos propios y sistemas para clientes', developmentDate: 'Continuo', developmentBody: 'Aplicaciones web, agentes de IA y automatizaciones. Aprendizaje mediante implementación, pruebas y operación de proyectos reales.', location: 'Ubicación', learning: 'Formación', learningValue: 'Autodidacta', focus: 'Especialidad', focusValue: 'Diseño web, motion y desarrollo', projectRole: 'Mi contribución', projectRoleValue: 'Concepto y desarrollo', galleryLabel: 'Galería interactiva de proyectos', more: 'Más proyectos', github: 'Perfil de GitHub',
     },
@@ -54,26 +54,44 @@ export const PORTFOLIO_COPY = {
 /** Project copy is based on the existing Hareb Digital repository and screenshot. */
 const PORTFOLIO_PROJECTS = {
   de: {
+    'TaxiBB Essen': {
+      category: 'Kundenprojekt · Mobilität',
+      tagline: 'Online-Fahrtanfrage',
+      description: 'Für Taxi B&B Essen habe ich das Anfrageformular, die E-Mail-Benachrichtigung und den internen Bereich mit PostgreSQL entwickelt. Das Absenden übermittelt den Fahrtwunsch. Die Bestätigung erfolgt gesondert durch das Unternehmen.',
+      status: 'Online',
+    },
     'Hareb Digital': {
-      category: 'Eigenes Digitalstudio',
+      category: 'Eigene Webagentur',
       tagline: 'Webdesign, Entwicklung & Automatisierung',
-      description: 'Der Webauftritt meines Digitalstudios: Konzeption, Gestaltung und Umsetzung mit Next.js. Drei Sprachfassungen, scrollgesteuerte Kamerafahrt, Leistungsseiten und ein Anfrageformular, das eine E-Mail vorbereitet. Technische SEO und strukturierte Daten gehören zum Aufbau. Die Vorschau stammt aus dem Repository von Hareb Digital.',
+      description: 'Ich habe die Website meiner Agentur in Next.js gestaltet und entwickelt. Der Kameraflug reagiert auf die Scrollbewegung. Die Seiten sind auf Deutsch, Englisch und Spanisch verfügbar. Bei einem Fehler im Versand bleibt die Anfrage im Formular erhalten.',
       status: 'Eigener Webauftritt',
     },
   },
   en: {
+    'TaxiBB Essen': {
+      category: 'Client project · Transport',
+      tagline: 'Ride requests',
+      description: 'I developed the request form, email notification and PostgreSQL dashboard for Taxi B&B Essen. Customers submit a ride request. The company confirms the ride separately.',
+      status: 'Live',
+    },
     'Hareb Digital': {
-      category: 'Independent digital studio',
+      category: 'My web agency',
       tagline: 'Web design, development & automation',
-      description: 'The website of my digital studio: concept, design and implementation with Next.js. Three languages, a scroll-controlled camera flight, service pages and an enquiry form that prepares an email. Technical SEO and structured data are part of the implementation. The preview comes from the Hareb Digital repository.',
+      description: 'I designed and built my agency website in Next.js. The camera moves as you scroll. The site supports German, English and Spanish. If delivery fails, the form retains the enquiry.',
       status: 'Own studio website',
     },
   },
   es: {
+    'TaxiBB Essen': {
+      category: 'Proyecto de cliente · Transporte',
+      tagline: 'Solicitudes de viaje',
+      description: 'Desarrollé el formulario, el aviso por correo y el panel con PostgreSQL para Taxi B&B Essen. El envío registra una solicitud y la empresa confirma el viaje por separado.',
+      status: 'En línea',
+    },
     'Hareb Digital': {
-      category: 'Estudio digital propio',
+      category: 'Agencia web propia',
       tagline: 'Diseño web, desarrollo y automatización',
-      description: 'La web de mi estudio digital: concepto, diseño e implementación con Next.js. Tres idiomas, recorrido de cámara controlado por el scroll, páginas de servicios y un formulario que prepara un correo. SEO técnico y datos estructurados forman parte de la implementación. La vista previa procede del repositorio de Hareb Digital.',
+      description: 'Diseñé y desarrollé la web de mi agencia en Next.js. La cámara responde al desplazamiento. La web está disponible en alemán, inglés y español. Si el envío falla, el formulario conserva los datos.',
       status: 'Web del estudio propio',
     },
   },
@@ -84,9 +102,9 @@ export function withPortfolioCopy(base: Dictionary, lang: Lang): Dictionary {
   const editorial = EDITORIAL[lang]
   return {
     ...base,
-    hero: { ...base.hero, ...copy.hero, lead: editorial.heroLead, body: editorial.heroBody },
+    hero: { ...base.hero, ...copy.hero, headingLine2: editorial.heroLead, lead: editorial.heroLead, body: editorial.heroBody },
     nav: { ...base.nav, ...copy.nav },
-    about: { ...base.about, ...copy.profile, heading: editorial.aboutTitle, intro: editorial.aboutIntro, pillars: editorial.pillars, introTitle: lang === 'de' ? 'Lass mich dir zeigen, wer ich bin.' : lang === 'en' ? 'Let me show you who I am.' : 'Déjame mostrarte quién soy.' },
+    about: { ...base.about, ...copy.profile, heading: editorial.aboutTitle, intro: editorial.aboutIntro, pillars: editorial.pillars, introTitle: lang === 'de' ? 'Wie entscheidet ein KI-Assistent?' : lang === 'en' ? 'How does an AI assistant decide?' : '¿Cómo decide un asistente de IA?' },
     techStack: { ...base.techStack, heading: editorial.skillsTitle, subtitle: editorial.skillsIntro },
     projects: {
       ...base.projects,

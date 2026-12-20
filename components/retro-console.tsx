@@ -20,9 +20,12 @@ type Phase = 'standby' | 'booting' | 'ready'
 type Panel = 'projects' | 'contact' | null
 const COPY = {
   de: {
-    hello: 'Ich bin Issa.',
-    intro:
-      'Ich bin Full-Stack-Entwickler aus Essen und Gründer von Hareb Digital. Hier zeige ich dir meine Projekte.',
+    role: 'Full-Stack-Entwickler · Gründer',
+    hello: 'Ich bin Issa Hareb.',
+    intro: 'Ich entwickle L.U.K.A.S. und leite Hareb Digital.',
+    focus: 'Ich zeige dir, was sich mein KI-Assistent merkt und wann er deine Freigabe braucht.',
+    lukas: 'L.U.K.A.S. erkunden',
+    more: 'Weitere Projekte',
     hint: 'Drück auf Start.',
     power: 'Konsole einschalten',
     off: 'Konsole ausschalten',
@@ -44,8 +47,12 @@ const COPY = {
     cookies: 'Cookie-Einstellungen',
   },
   en: {
-    hello: 'I’m Issa.',
-    intro: 'I’m a full-stack developer from Essen and the founder of Hareb Digital. Explore the projects I’ve built.',
+    role: 'Full-stack developer · Founder',
+    hello: 'I’m Issa Hareb.',
+    intro: 'I build L.U.K.A.S. and run Hareb Digital.',
+    focus: 'I’ll show you what my AI assistant remembers and when it needs your approval.',
+    lukas: 'Explore L.U.K.A.S.',
+    more: 'More projects',
     hint: 'Press Start.',
     power: 'Turn on console',
     off: 'Turn off console',
@@ -67,8 +74,12 @@ const COPY = {
     cookies: 'Cookie settings',
   },
   es: {
-    hello: 'Soy Issa.',
-    intro: 'Soy desarrollador full-stack en Essen y fundador de Hareb Digital. Aquí puedes explorar mis proyectos.',
+    role: 'Desarrollador full stack · Fundador',
+    hello: 'Soy Issa Hareb.',
+    intro: 'Desarrollo L.U.K.A.S. y dirijo Hareb Digital.',
+    focus: 'Te muestro qué recuerda mi asistente de IA y cuándo necesita tu permiso.',
+    lukas: 'Explorar L.U.K.A.S.',
+    more: 'Más proyectos',
     hint: 'Pulsa Start.',
     power: 'Encender la consola',
     off: 'Apagar la consola',
@@ -138,15 +149,15 @@ export function RetroConsole() {
   // Preserve existing section deep links after adding the entrance.
   useEffect(() => {
     const hash = window.location.hash
-    if (hash === '#contact') {
-      setPhase('ready')
-      setPanel('contact')
-    } else if (hash === '#work') {
-      setPhase('ready')
-      setPanel('projects')
-    } else if (
-      ['#lukas', '#about', '#stack', '#creative-skills'].includes(hash)
-    )
+    if (hash === '#contact' || hash === '#work') {
+      // Wait until the console has mounted before moving focus to its dialog.
+      const frame = requestAnimationFrame(() => {
+        setPhase('ready')
+        setPanel(hash === '#work' ? 'projects' : 'contact')
+      })
+      return () => cancelAnimationFrame(frame)
+    }
+    if (['#lukas', '#about', '#stack', '#creative-skills'].includes(hash))
       window.location.replace(`${langPath(lang, '/portfolio')}${hash}`)
   }, [lang])
   function openPanel(value: Panel, opener: HTMLElement) {
@@ -156,6 +167,7 @@ export function RetroConsole() {
   return (
     <main
       id="main-content"
+      tabIndex={-1}
       className={styles.entrance}
       data-console-phase={phase}
     >
@@ -185,7 +197,7 @@ export function RetroConsole() {
             <div className={styles.monitor} aria-busy={phase === 'booting'}>
               <div className={styles.screen}>
                 <div className={styles.screenRail}>
-                  <span>DESIGN · MOTION · DEVELOPMENT</span>
+                  <span>{t.role}</span>
                   <span aria-hidden="true">IH / 01</span>
                 </div>
                 {ready ? (
@@ -201,9 +213,13 @@ export function RetroConsole() {
                 ) : (
                   <div className={styles.intro}>
                     <h1>{t.hello}</h1>
-                    <p>
-                      {phase === 'booting' ? t.boot : t.intro}
-                      <span className={styles.cursor} aria-hidden="true" />
+                    <p>{t.intro}</p>
+                    <p className={styles.focus}>
+                      <span aria-hidden={phase === 'booting'}>
+                        {t.focus}
+                        <span className={styles.cursor} aria-hidden="true" />
+                      </span>
+                      {phase === 'booting' && <span>{t.boot}</span>}
                     </p>
                   </div>
                 )}
@@ -246,6 +262,21 @@ export function RetroConsole() {
               </span>
             </div>
           </div>
+          {!ready && (
+            <nav className={styles.shortcuts} aria-label={t.projects}>
+              <Link
+                href={langPath(lang, '/portfolio#lukas')}
+                className={`${styles.key} ${styles.primaryKey}`}
+              >
+                <strong>{t.lukas}</strong>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <Link href={langPath(lang, '/portfolio#work')} className={styles.key}>
+                <strong>{t.more}</strong>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </nav>
+          )}
           {ready && (
             <>
               <Speaker className={styles.centerSpeaker} />

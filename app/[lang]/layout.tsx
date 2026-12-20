@@ -11,6 +11,7 @@ import {
   LANGS,
   langUrl,
   OG_LOCALE,
+  SITE_URL,
   type Lang,
 } from '@/lib/i18n'
 
@@ -23,36 +24,17 @@ import '../elegant-headings.css'
 // One shared font configuration prevents conflicting @font-face rules from
 // the other root layout. The four existing typographic roles are unchanged.
 
-const SITE_URL = 'https://issahareb.me'
-// Personal portfolio metadata; local commercial landing pages live at hareb.digital.
-const SITE_TITLE = 'Issa Hareb | Portfolio: Webdesign & Entwicklung aus Essen'
-/* 156 characters. It was 206, which Bing's own URL inspection flags and
-   which both engines cut off around 160 anyway — the tail was being
-   written for nobody. The name leads, because that is the query this page
-   is trying to answer. */
-const SITE_DESCRIPTION =
-  'Issa Hareb, Webdesigner und Entwickler aus Essen: persönliche Projekte, Webdesign, Motion Design und eigene Anwendungen. Gründer von Hareb Digital.'
-const SITE_DESCRIPTION_EN =
-  'Issa Hareb’s personal portfolio: web design, visual design, motion, 3D and independent applications. Founder of Hareb Digital.'
-const SITE_DESCRIPTION_ES =
-  'Portfolio personal de Issa Hareb: diseño web, diseño visual, motion, 3D y aplicaciones propias. Fundador de Hareb Digital.'
-
-/* Ein Satz pro Sprache, nicht eine Übersetzung des deutschen.
-   Der Name steht in allen dreien vorn, weil das die Suchanfrage ist, die
-   diese Seite beantworten soll — der Rest darf sich lesen, als wäre er in
-   der jeweiligen Sprache geschrieben worden. */
 const TITLES: Record<Lang, string> = {
-  de: SITE_TITLE,
-  en: 'Issa Hareb | Portfolio · Design, Motion & Development',
-  es: 'Issa Hareb | Portfolio · Diseño, Motion y Desarrollo',
+  de: 'Issa Hareb | Entwickler von L.U.K.A.S. · Hareb Digital',
+  en: 'Issa Hareb | L.U.K.A.S. developer · Hareb Digital',
+  es: 'Issa Hareb | Desarrollador de L.U.K.A.S. · Hareb Digital',
 }
 
 const DESCRIPTIONS: Record<Lang, string> = {
-  de: SITE_DESCRIPTION,
-  en: SITE_DESCRIPTION_EN,
-  es: SITE_DESCRIPTION_ES,
+  de: 'Ich bin Issa Hareb, Entwickler aus Essen und Gründer von Hareb Digital. Hier zeige ich, wie ich L.U.K.A.S. ein Gedächtnis gebe und Freigaben einbaue.',
+  en: 'I’m Issa Hareb, a developer based in Essen and founder of Hareb Digital. Explore my projects and see how I built memory and approvals into L.U.K.A.S.',
+  es: 'Soy Issa Hareb, desarrollador en Essen y fundador de Hareb Digital. Descubre mis proyectos y cómo diseñé la memoria y los permisos de L.U.K.A.S.',
 }
-
 
 /**
  * Titel, Beschreibung und vor allem die Sprachverweise.

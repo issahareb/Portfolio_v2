@@ -377,3 +377,8 @@
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
+
+/* Keep the role below both lines of the name in the static version. */
+@media (prefers-reduced-motion: reduce) {
+  .personalName > .personalRole { grid-area: auto; margin-top: 0; }
+}
