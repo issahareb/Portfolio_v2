@@ -1,5 +1,6 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import Link from 'next/link'
+import { HREFLANG, langUrl } from '@/lib/i18n'
 import { EnquiryForm } from '@/components/enquiry-form'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -7,17 +8,28 @@ const title = 'Projekt anfragen'
 const description =
   'Anfrage an Issa Hareb: Website, Webanwendung, KI-Agent oder Automatisierung. Kurz beschreiben, Antwort innerhalb von 24 Stunden.'
 
-export const metadata: Metadata = {
-  title,
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: title,
   description,
-  alternates: { canonical: '/anfrage' },
-  openGraph: {
-    title: `${title} | Issa Hareb`,
+  url: langUrl('de', '/anfrage'),
+  inLanguage: HREFLANG.de,
+}
+
+export async function generateMetadata(_: object, parent: ResolvingMetadata): Promise<Metadata> {
+  const inherited = await parent
+  const fullTitle = `${title} | Issa Hareb`
+  return {
+    title,
     description,
-    url: '/anfrage',
-    type: 'website',
-  },
-  twitter: { card: 'summary', title: `${title} | Issa Hareb`, description },
+    alternates: { canonical: page.url },
+    openGraph: {
+      ...inherited.openGraph, title: fullTitle, description, url: page.url, type: 'website',
+      alternateLocale: [],
+    },
+    twitter: { ...inherited.twitter, card: 'summary_large_image', title: fullTitle, description },
+  }
 }
 
 /**
@@ -44,6 +56,7 @@ const PROMISES = [
 export default function AnfrageRoute() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page).replace(/</g, '\\u003c') }} />
       {/* Ambient light. `pointer-events-none` so it can never intercept a
           click meant for the form underneath it. */}
       <div

@@ -57,9 +57,8 @@
     "commit": "e2a0a716397af07cdff123623262aea1d7774025",
     "source": "artifacts/lukas-ui/src/components/gehirn",
     "target": "components/lukas-memory",
-    "note": "Original dashboard renderer and layout, with real graph topology obtained through the server-side anonymous projection. Only regions are labelled. No private contents, names, original identifiers, paths or credentials.",
-    "topologyEndpoint": "https://lukas.issahareb.me/api/public/lukas-brain",
-    "projectionCommit": "0014a68f8dedcf73029635b01a2ffb314836befa"
+    "note": "Original dashboard renderer and layout with a deterministic synthetic graph. No private memory or production topology is loaded.",
+    "demoSource": "lib/public-brain.ts"
   },
   "mobileRecording": {
     "source": "ScreenRecording_10-13-2026 11-00-13_1.mov",

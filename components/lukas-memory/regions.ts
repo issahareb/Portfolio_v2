@@ -12,7 +12,7 @@ export function brainGraph(data: PublicBrain, lang: Lang): Gehirn {
     kanten: data.edges.map(edge => ({ von: `node-${edge.source}`, nach: `node-${edge.target}`, art: 'connection', gewicht: edge.weight })),
   })
 }
-/** Choose real region representatives, without adding invented hub nodes or edges. */
+/** Use the most connected node in each region for the legend and camera. */
 export function regionIds(graph: Gehirn): (string | null)[] {
   const degree = new Map<string, number>()
   for (const edge of graph.kanten) for (const id of [edge.von, edge.nach]) degree.set(id, (degree.get(id) ?? 0) + 1)

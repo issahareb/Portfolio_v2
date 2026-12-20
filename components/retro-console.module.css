@@ -133,6 +133,9 @@
   letter-spacing: 0.1em;
   color: #b9c4a4;
 }
+.screenRail {
+  text-transform: uppercase;
+}
 .screenBottom {
   font-size: 7px;
 }
@@ -146,13 +149,31 @@
   letter-spacing: -0.06em;
   line-height: 1;
   margin: 0 0 15px;
+  text-wrap: balance;
 }
 .intro p {
-  max-width: 36ch;
+  max-width: 54ch;
+  text-wrap: pretty;
   font-size: clamp(15px, 1.8vw, 20px);
   color: #c4cbb9;
   line-height: 1.5;
   margin: 0;
+}
+.intro p:first-of-type {
+  color: var(--accent);
+  font-weight: 600;
+}
+/* Keep the power button still while the short boot message replaces the copy. */
+.intro .focus {
+  display: grid;
+  margin-top: 8px;
+  max-width: 48ch;
+}
+.focus > span {
+  grid-area: 1 / 1;
+}
+.focus > span[aria-hidden='true'] {
+  visibility: hidden;
 }
 .cursor {
   display: inline-block;
@@ -527,6 +548,42 @@
     inset 0 2px 0 #687058,
     0 4px 0 #151a12;
 }
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: clamp(16px, 2vw, 24px);
+}
+.shortcuts .key {
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 6px;
+  padding: 14px clamp(8px, 2.4vw, 24px) 16px;
+  border-width: 4px;
+  border-radius: 10px;
+}
+.shortcuts .key strong {
+  max-width: none;
+  font-size: clamp(17px, 2.3vw, 24px);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.shortcuts .key > svg {
+  position: static;
+  flex: none;
+  opacity: 0.8;
+  transition: transform 0.18s ease-out;
+}
+.shortcuts .key:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .shortcuts .key:hover > svg {
+    transform: translate(2px, -2px);
+  }
+}
 .caseFooter {
   display: flex;
   justify-content: space-between;
@@ -756,22 +813,22 @@
   .screenRail,
   .screenBottom {
     padding: 12px;
-    font-size: 5px;
+    font-size: 7px;
     letter-spacing: 0.05em;
   }
   .screenRail > span:last-child {
     display: none;
   }
   .intro {
-    padding: 20px 12px;
+    padding: 12px;
   }
   .intro h1 {
     font-size: clamp(29px, 8vw, 43px);
     margin-bottom: 14px;
   }
   .intro p {
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.4;
   }
   .hardware {
     gap: 17px;
@@ -786,10 +843,18 @@
     height: 31px;
   }
   .clickHint {
-    padding: 10px 12px;
-    top: -50px;
-    right: -7px;
+    width: 90px;
+    padding: 9px;
+    top: -58px;
+    right: -5px;
     font-size: 14px;
+    line-height: 1.1;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .clickHint::after {
+    left: 30px;
   }
   .speaker {
     width: 60px;

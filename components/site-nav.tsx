@@ -9,8 +9,8 @@ export function SiteNav() {
   const t = useT()
   const { lang } = useLanguage()
   const items: BubbleItem[] = [
-    { label: t.nav.work, href: '#work' },
     { label: t.nav.lukas, href: '#lukas' },
+    { label: t.nav.work, href: '#work' },
     { label: t.nav.about, href: '#about' },
     { label: t.nav.stack, href: '#stack' },
     { label: t.nav.contact, href: '#contact' },

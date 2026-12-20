@@ -17,22 +17,24 @@ const LANGUAGE_LABELS: Record<Lang, string> = {
 
 const COPY = {
   de: {
-    label: 'Partnerprogramm',
+    label: 'Kunden empfehlen',
+    language: 'Sprache',
+    legal: 'Rechtliches',
     benefits: 'Vorteile',
     process: 'Ablauf',
     portfolio: 'Zum Portfolio',
     portfolioAria: 'Zum Portfolio von Issa Hareb',
     headline: ['Gute Kontakte.', 'Gutes Geschäft.'],
     eyebrow: 'Dein Netzwerk. Dein Vorteil.',
-    pass: 'Dein Partner-Vorteil',
+    pass: 'Deine Provision',
     together: 'Du empfiehlst. Ich setze um.',
     benefitTitle: 'Dein Kontakt macht den Unterschied.',
     processTitle: 'Ein Kontakt. Drei Schritte.',
     start: 'Lass uns zusammenarbeiten.',
     skip: 'Zum Inhalt',
     intro: 'Du stellst den Kontakt her. Ich übernehme Beratung, Umsetzung und Betreuung.',
-    cta: 'Partnerprogramm anfragen',
-    subject: 'Anfrage zum Affiliate-Partnerprogramm',
+    cta: 'Kunden empfehlen',
+    subject: 'Kundenempfehlung für Hareb Digital',
     minimum: 'Mindestens',
     amount: '660,00 €+',
     amountNote: 'Provision pro erfolgreichem Kundenprojekt.',
@@ -53,22 +55,24 @@ const COPY = {
     privacy: 'Datenschutz',
   },
   en: {
-    label: 'Partner programme',
+    label: 'Refer clients',
+    language: 'Language',
+    legal: 'Legal',
     benefits: 'Benefits',
     process: 'Process',
     portfolio: 'View portfolio',
     portfolioAria: "View Issa Hareb’s portfolio",
     headline: ['Good connections.', 'Great potential.'],
     eyebrow: 'Your network. Your opportunity.',
-    pass: 'Your partner advantage',
+    pass: 'Your commission',
     together: 'You refer. I deliver.',
     benefitTitle: 'Your introduction makes a difference.',
     processTitle: 'One introduction. Three steps.',
     start: 'Let’s work together.',
     skip: 'Skip to content',
     intro: 'You make the introduction. I handle consulting, delivery and support.',
-    cta: 'Ask about the partner programme',
-    subject: 'Affiliate partner programme inquiry',
+    cta: 'Refer a client',
+    subject: 'Client referral for Hareb Digital',
     minimum: 'At least',
     amount: '€660.00+',
     amountNote: 'Commission per successful client project.',
@@ -89,22 +93,24 @@ const COPY = {
     privacy: 'Privacy',
   },
   es: {
-    label: 'Programa de socios',
+    label: 'Recomendar clientes',
+    language: 'Idioma',
+    legal: 'Información legal',
     benefits: 'Ventajas',
     process: 'Proceso',
     portfolio: 'Ver portfolio',
     portfolioAria: 'Ver el portfolio de Issa Hareb',
     headline: ['Buenos contactos.', 'Grandes oportunidades.'],
     eyebrow: 'Tu red. Tu oportunidad.',
-    pass: 'Tu ventaja como socio',
+    pass: 'Tu comisión',
     together: 'Tú recomiendas. Yo lo hago realidad.',
     benefitTitle: 'Tu recomendación marca la diferencia.',
     processTitle: 'Un contacto. Tres pasos.',
     start: 'Trabajemos juntos.',
     skip: 'Ir al contenido',
     intro: 'Tú haces la presentación. Yo me encargo de la consultoría, el desarrollo y el soporte.',
-    cta: 'Consultar el programa',
-    subject: 'Consulta sobre el programa de socios',
+    cta: 'Recomendar un cliente',
+    subject: 'Recomendación de un cliente para Hareb Digital',
     minimum: 'Como mínimo',
     amount: '660,00 €+',
     amountNote: 'Comisión por cada proyecto de cliente completado.',
@@ -153,15 +159,15 @@ export function AffiliatePage() {
       <a className={styles.skipLink} href="#main-content">{t.skip}</a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link className={styles.brand} href={langPath(lang, '/')} aria-label={t.portfolioAria}>
+          <Link className={styles.brand} href={langPath(lang, '/portfolio')} aria-label={t.portfolioAria}>
             Hareb Digital<span>.</span>
           </Link>
           <nav className={styles.nav} aria-label={t.label}>
             <a href="#benefits">{t.benefits}</a>
             <a href="#process">{t.process}</a>
-            <Link href={langPath(lang, '/')}>{t.portfolio}<ArrowUpRight size={15} aria-hidden /></Link>
+            <Link href={langPath(lang, '/portfolio')}>{t.portfolio}<ArrowUpRight size={15} aria-hidden /></Link>
           </nav>
-          <div className={styles.languages} role="group" aria-label="Language">
+          <div className={styles.languages} role="group" aria-label={t.language}>
             {(['de', 'en', 'es'] as const).map((language) => (
               <button key={language} type="button" onClick={() => setLang(language)}
                 aria-pressed={lang === language} aria-label={LANGUAGE_LABELS[language]}>
@@ -206,7 +212,7 @@ export function AffiliatePage() {
                     <div><strong>{t.together}</strong><span>{t.step3Body}</span></div>
                   </div>
                 </motion.aside>
-                <span className={styles.sceneCaption} aria-hidden>HAREB DIGITAL / PARTNER PROGRAMME</span>
+                <span className={styles.sceneCaption} aria-hidden>HAREB DIGITAL / {t.label.toUpperCase()}</span>
               </div>
             </div>
             <div className={styles.earningStrip} data-affiliate-reveal>
@@ -261,13 +267,13 @@ export function AffiliatePage() {
       <footer className={styles.footer}>
         <div className={styles.container}>
           <div className={styles.footerTop}>
-            <Link className={styles.brand} href={langPath(lang, '/')} aria-label={t.portfolioAria}>Hareb Digital<span>.</span></Link>
+            <Link className={styles.brand} href={langPath(lang, '/portfolio')} aria-label={t.portfolioAria}>Hareb Digital<span>.</span></Link>
             <span>{t.label}</span>
-            <Link className={styles.footerPortfolio} href={langPath(lang, '/')}>{t.portfolio}<ArrowUpRight size={16} aria-hidden /></Link>
+            <Link className={styles.footerPortfolio} href={langPath(lang, '/portfolio')}>{t.portfolio}<ArrowUpRight size={16} aria-hidden /></Link>
           </div>
           <div className={styles.footerBottom}>
             <p>© {new Date().getFullYear()} Hareb Digital</p>
-            <nav aria-label="Legal"><Link href={langPath(lang, '/impressum')}>{t.imprint}</Link><Link href={langPath(lang, '/datenschutz')}>{t.privacy}</Link></nav>
+            <nav aria-label={t.legal}><Link href={langPath(lang, '/impressum')}>{t.imprint}</Link><Link href={langPath(lang, '/datenschutz')}>{t.privacy}</Link></nav>
           </div>
         </div>
       </footer>

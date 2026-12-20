@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useLanguage } from '../language-context'
 import { useNearViewport } from '../use-near-viewport'
-import { parsePublicBrain, type PublicBrain } from '@/lib/public-brain'
+import { createDemoBrain } from '@/lib/public-brain'
 import { brainGraph } from './regions'
 import type { Gehirn, Raum } from './modell'
 
@@ -11,28 +11,25 @@ const BrainContext = createContext<BrainData>({ graph: null, room: null, status:
 export function BrainDataProvider({ children }: { children: ReactNode }) {
   const { lang } = useLanguage()
   const { ref, near } = useNearViewport<HTMLDivElement>('400px')
-  const [data, setData] = useState<PublicBrain | null>(null)
-  const [room, setRoom] = useState<Raum | null>(null)
-  const [failed, setFailed] = useState(false)
-  const graph = useMemo(() => data ? brainGraph(data, lang) : null, [data, lang])
-  useEffect(() => {
-    if (!near) return
-    const controller = new AbortController()
-    fetch('/api/brain', { signal: controller.signal }).then(response => {
-      if (!response.ok) throw new Error('Unavailable')
-      return response.json()
-    }).then(value => setData(parsePublicBrain(value))).catch(error => { if (error.name !== 'AbortError') setFailed(true) })
-    return () => controller.abort()
-  }, [near])
+  const graph = useMemo(() => near ? brainGraph(createDemoBrain(), lang) : null, [near, lang])
+  // A new language or a new graph invalidates the previous layout immediately.
+  const [layout, setLayout] = useState<BrainData | null>(null)
   useEffect(() => {
     if (!graph) return
-    setRoom(null)
     const worker = new Worker(new URL('./layout.worker.ts', import.meta.url), { type: 'module' })
-    worker.onmessage = event => { if (event.data.room) setRoom(event.data.room); else setFailed(true); worker.terminate() }
-    worker.onerror = () => { setFailed(true); worker.terminate() }
+    let active = true
+    const finish = (room: Raum | null) => {
+      if (!active) return
+      active = false
+      setLayout({ graph, room, status: room ? 'ready' : 'unavailable' })
+      worker.terminate()
+    }
+    worker.onmessage = event => finish(event.data.room ?? null)
+    worker.onerror = () => finish(null)
     worker.postMessage(graph)
-    return () => worker.terminate()
+    return () => { active = false; worker.terminate() }
   }, [graph])
-  return <BrainContext.Provider value={{ graph, room, status: failed ? 'unavailable' : room ? 'ready' : 'loading' }}><div ref={ref}>{children}</div></BrainContext.Provider>
+  const data: BrainData = layout?.graph === graph ? layout : { graph, room: null, status: 'loading' }
+  return <BrainContext.Provider value={data}><div ref={ref}>{children}</div></BrainContext.Provider>
 }
 export const useBrainData = () => useContext(BrainContext)

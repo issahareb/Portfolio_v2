@@ -8,6 +8,7 @@ import { LukasVoiceWidget } from '@/components/lukas-voice-widget'
 import { PerfProbe } from '@/components/perf-probe'
 import { AmbientBackground } from '@/components/ambient-background'
 import { AboutIntro } from '@/components/about-intro'
+import { LukasPreview } from '@/components/lukas-preview'
 import { LukasOverview } from '@/components/lukas-overview'
 import { BrainDataProvider } from '@/components/lukas-memory/provider'
 import styles from '@/components/portfolio.module.css'
@@ -21,9 +22,9 @@ import { SiteFooter } from '@/components/site-footer'
 import { EntityBridge } from '@/components/entity-bridge'
 
 const copy = {
-  de: { title: 'Portfolio: Taxi B&B, TENSA und L.U.K.A.S.', description: 'Kundenprojekte von Issa Hareb: Taxi B&B mit Online-Fahrtanfrage und TENSA mit animierter Gate-Seite und Onlineshop im Aufbau. Dazu Hareb Digital und L.U.K.A.S.' },
-  en: { title: 'Developer portfolio: Taxi B&B, TENSA and L.U.K.A.S.', description: 'Client work by Issa Hareb: the Taxi B&B booking website and the TENSA launch page, with its online shop in development. Also featuring Hareb Digital and L.U.K.A.S.' },
-  es: { title: 'Proyectos de desarrollo: Taxi B&B, TENSA y L.U.K.A.S.', description: 'Proyectos de clientes de Issa Hareb: la web de reservas de Taxi B&B y el prelanzamiento de TENSA, cuya tienda está en desarrollo. También Hareb Digital y L.U.K.A.S.' },
+  de: { title: 'L.U.K.A.S. und meine Projekte', description: 'Ich bin Issa Hareb, Entwickler von L.U.K.A.S. und Gründer von Hareb Digital. Erkunde das Gedächtnis meines KI-Assistenten und meine Projekte für Taxi B&B und TENSA.' },
+  en: { title: 'L.U.K.A.S. and my projects', description: 'I’m Issa Hareb, developer of L.U.K.A.S. and founder of Hareb Digital. Explore how the assistant remembers information and see my work for Taxi B&B and TENSA.' },
+  es: { title: 'L.U.K.A.S. y mis proyectos', description: 'Soy Issa Hareb, creador de L.U.K.A.S. y fundador de Hareb Digital. Explora la memoria de mi asistente de IA y mis proyectos para Taxi B&B y TENSA.' },
 }
 
 export async function generateMetadata(
@@ -78,6 +79,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         </noscript>
         <TopScrim />
         <AboutIntro hero />
+        <LukasPreview lang={lang} />
         <Projects />
         <BrainDataProvider>
           <LukasOverview />
@@ -87,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <About />
         <TechStack />
         <Contact />
-        <EntityBridge />
+        <EntityBridge lang={lang} />
         <SiteFooter portfolio />
       </main>
     </>

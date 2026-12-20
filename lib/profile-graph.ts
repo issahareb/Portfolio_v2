@@ -18,7 +18,7 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         familyName: 'Hareb',
         alternateName: ['Hareb, Issa'],
         url: `${SITE_URL}/`,
-        jobTitle: 'Web Designer & Full-Stack Developer',
+        jobTitle: { de: 'Entwickler von L.U.K.A.S. und Gründer von Hareb Digital', en: 'Developer of L.U.K.A.S. and founder of Hareb Digital', es: 'Creador de L.U.K.A.S. y fundador de Hareb Digital' }[lang],
         disambiguatingDescription:
           'Issa Hareb entwickelt Webanwendungen und KI-Systeme in Essen und ist Gründer von Hareb Digital.',
         hasOccupation: {
@@ -105,6 +105,7 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         '@type': 'SoftwareSourceCode',
         '@id': `${SITE_URL}/#lukas-quelltext`,
         name: 'L.U.K.A.S.',
+        url: url + '#lukas',
         description:
           'Autonomer KI-Agent mit dauerhaftem Gedächtnis in Form eines Wissensgraphen, eigenen Werkzeugen und einem Freigabesystem im Code.',
         codeRepository: 'https://github.com/issahareb/Lukas_autonom',

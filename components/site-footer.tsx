@@ -49,10 +49,10 @@ const SOCIALS = [
   {
     type: "text" as const,
     href: "https://share.google/EUZlSQOOkoXIK0AMM",
-    label: "Google-Unternehmensprofil",
+    label: { de: "Google-Unternehmensprofil", en: "Google Business Profile", es: "Perfil de Empresa de Google" },
     mark: "G",
   },
-  { type: "icon" as const, href: "mailto:kontakt@hareb.digital", label: "Email" },
+  { type: "icon" as const, href: "mailto:kontakt@hareb.digital", label: { de: "E-Mail", en: "Email", es: "Correo electrónico" } },
 ];
 
 export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
@@ -62,6 +62,11 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
      und wer von der englischen Seite auf das Partnerprogramm ging, landete
      im Deutschen und blieb dort. */
   const { lang } = useLanguage();
+  const socialPrefix = { de: "Issa Hareb auf", en: "Issa Hareb on", es: "Issa Hareb en" }[lang];
+  const socials = SOCIALS.map((social) => ({
+    ...social,
+    label: typeof social.label === "string" ? social.label : social.label[lang],
+  }));
   return (
     <>
       {/* Das Wellenfeld am Fuss der Seite. Unterhalb des Kontaktteils war der
@@ -160,7 +165,7 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
             </div>
 
             <div className="flex items-center gap-3">
-              {SOCIALS.map((s) => (
+              {socials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -194,7 +199,7 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
 
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-medium tracking-tight text-foreground/65 sm:justify-end">
               {portfolio && <Link href={langPath(lang, "/affiliate")} className="inline-flex min-h-[44px] items-center py-1.5 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
-                {lang === 'de' ? 'Partnerprogramm' : lang === 'es' ? 'Programa de socios' : 'Partner programme'}
+                {t.footer.affiliateLabel}
               </Link>}
               <Link
                 href={langPath(lang, "/impressum")}
@@ -243,10 +248,10 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
           Person ist — dieselbe Angabe, die auch in `sameAs` der
           strukturierten Daten steht. */}
           <p className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 border-t border-white/5 pt-6 text-[13px] tracking-tight text-foreground/55">
-            {SOCIALS.filter((s) => s.href.startsWith("http")).map((s, i) => (
+            {socials.filter((s) => s.href.startsWith("http")).map((s, i) => (
               <span
                 key={`text-${s.label}`}
-                className="inline-flex items-center gap-2.5"
+                className="inline-flex min-w-0 items-center gap-2.5"
               >
                 {i > 0 && (
                   <span
@@ -258,7 +263,7 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
                   href={s.href}
                   target="_blank"
                   rel="me noreferrer"
-                  className="inline-flex min-h-[24px] items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-foreground hover:decoration-white/50"
+                  className="inline-block min-h-[24px] [overflow-wrap:anywhere] underline decoration-white/20 underline-offset-4 transition-colors hover:text-foreground hover:decoration-white/50"
                 >
                   {/* Der Name steht im Verweistext, nicht nur die Adresse.
                       Grund: eine Suchmaschine verbindet eine Zielseite mit
@@ -270,7 +275,7 @@ export function SiteFooter({ portfolio = false }: { portfolio?: boolean }) {
                       umbenannt; die Repo-Adressen leitet GitHub weiter, die
                       Profiladresse nicht, und deren elf Vorkommen in diesem
                       Projekt sind mitgezogen. */}
-                  Issa Hareb auf {s.label}: {s.href.replace(/^https?:\/\/(www\.)?/, "")}
+                  {socialPrefix} {s.label} · {s.href.replace(/^https?:\/\/(www\.)?/, "")}
                 </a>
               </span>
             ))}
