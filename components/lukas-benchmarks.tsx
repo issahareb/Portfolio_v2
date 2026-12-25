@@ -1,3 +1,4 @@
+import { langUrl, SITE_URL } from '@/lib/i18n'
 import { ArrowUpRight, Clock3, Plus } from 'lucide-react'
 import s from './lukas-benchmarks.module.css'
 
@@ -13,6 +14,8 @@ const tests = [
 
 const copy = {
   de: {
+    credit: 'Entwicklung und redaktionelle Verantwortung',
+    note: 'Die Messwerte stammen aus eigenen Testläufen von Hareb Digital. KI half dabei, die verlinkten Berichte zusammenzufassen und zu übersetzen.',
     date: 'Dezember 2026',
     of: 'von',
     report: 'Testbericht lesen',
@@ -44,6 +47,8 @@ const copy = {
     },
   },
   en: {
+    credit: 'Development and editorial responsibility',
+    note: 'Hareb Digital ran these tests. AI helped summarize and translate the linked reports.',
     date: 'December 2026',
     of: 'out of',
     report: 'Read the report',
@@ -75,6 +80,8 @@ const copy = {
     },
   },
   es: {
+    credit: 'Desarrollo y responsabilidad editorial',
+    note: 'Hareb Digital realizó estas pruebas. La IA ayudó a resumir y traducir los informes enlazados.',
     date: 'Diciembre de 2026',
     of: 'de',
     report: 'Leer el informe',
@@ -219,7 +226,12 @@ const reports = [
   'https://arxiv.org/html/2606.12344v2',
 ]
 
-function Comparison({ lang }: { lang: keyof typeof evidence }) {
+function reportUrl(lang: keyof typeof copy, test: typeof tests[number]) {
+  const german = lang === 'de' && test.id === 'cases'
+  return `${source}${test.path}/${german ? 'README.de.md' : 'README.md'}`
+}
+
+function Comparison({ lang, author }: { lang: keyof typeof evidence; author: { name: string; url: string } }) {
   const t = evidence[lang]
   const local = (value: number) => (lang === 'en' ? String(value) : String(value).replace('.', ','))
   return (
@@ -229,7 +241,15 @@ function Comparison({ lang }: { lang: keyof typeof evidence }) {
           <p className={s.label}>Claw-SWE-Bench · {copy[lang].date}</p>
           <h2 id="benchmarks-heading">{t.headline}</h2>
         </div>
-        <p className={s.context}>{t.intro}</p>
+        <div className={s.context}>
+          <p>{t.intro}</p>
+          <p className={s.credit}>
+            {copy[lang].credit}{' '}
+            <a href={author.url} rel="author">{author.name}</a>
+            <br />
+            {copy[lang].note}
+          </p>
+        </div>
       </div>
       <div className={s.panel}>
         <div className={s.leader}>
@@ -327,11 +347,26 @@ function Comparison({ lang }: { lang: keyof typeof evidence }) {
 
 export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
   const t = copy[lang]
+  const author = { '@id': `${SITE_URL}/#issa-hareb`, '@type': 'Person', name: 'Issa Hareb', url: langUrl(lang, '/portfolio') + '#about' }
+  const url = langUrl(lang, '/portfolio') + '#benchmarks'
+  const summary = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': url,
+    url,
+    name: evidence[lang].headline,
+    inLanguage: lang,
+    author,
+    about: { '@type': 'SoftwareApplication', '@id': 'https://hareb.digital/lukas/#software', name: 'L.U.K.A.S.' },
+    citation: [...reports, ...tests.map(test => reportUrl(lang, test))],
+  }
 
   return (
     <section id="benchmarks" aria-labelledby="benchmarks-heading" className={s.section}>
-      <Comparison lang={lang} />
-      {tests.map(({ id, path, value, total }) => {
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(summary).replace(/</g, '\\u003c') }} />
+      <Comparison lang={lang} author={author} />
+      {tests.map((entry) => {
+        const { id, value, total } = entry
         const test = t[id]
         const german = lang === 'de' && id === 'cases'
         return (
@@ -356,7 +391,7 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
             <div className={s.method}>
               <p>{test.method}</p>
               <a
-                href={`${source}${path}/${german ? 'README.de.md' : 'README.md'}`}
+                href={reportUrl(lang, entry)}
                 hrefLang={german ? 'de' : 'en'}
                 target="_blank"
                 rel="noopener noreferrer"

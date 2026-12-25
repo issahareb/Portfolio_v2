@@ -16,19 +16,19 @@ for (const lang of ['de', 'en', 'es']) {
     `${lang}: only reading and heading fonts should be preloaded`,
   )
   assert.ok(
-    !preloads.some((link) => link.includes('hero-robot-poster')),
-    `${lang}: the below-the-fold robot must not compete with the intro`,
+    !preloads.some((link) => link.includes('lukas-overview-v2.webp')),
+    `${lang}: the below-the-fold L.U.K.A.S. preview must not compete with the intro`,
   )
-  const robot = [...html.matchAll(/<img\b[^>]*>/g)]
+  const preview = [...html.matchAll(/<img\b[^>]*>/g)]
     .map((match) => match[0])
-    .find((tag) => tag.includes('hero-robot-poster'))
+    .find((tag) => tag.includes('lukas-overview-v2.webp'))
   assert.ok(
-    robot?.includes('loading="lazy"'),
-    `${lang}: robot poster must load lazily`,
+    preview?.includes('loading="lazy"'),
+    `${lang}: preview poster must load lazily`,
   )
   assert.ok(
-    robot?.includes('srcSet="/_next/image?'),
-    `${lang}: robot uses responsive optimized images`,
+    preview?.includes('srcSet="/_next/image?'),
+    `${lang}: preview uses responsive optimized images`,
   )
   const cssPaths = [
     ...new Set(

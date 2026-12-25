@@ -11,6 +11,7 @@ import { useLanguage, useT } from './language-context'
 import { EDITORIAL } from '@/lib/portfolio-editorial'
 import styles from './portfolio.module.css'
 import { PortfolioVideo } from './portfolio-video'
+import { taxiProject } from '@/lib/taxi-project'
 import { tensaProject } from '@/lib/tensa-project'
 import { CreativeSkills } from './creative-skills'
 
@@ -160,7 +161,7 @@ const PROJECT_META: ProjectMeta[] = [
     video: '/videos/taxibb.mp4',
     videoPlaybackRate: 1.6,
     stack: ['React', 'PostgreSQL', 'Drizzle ORM', 'Resend', 'JSON-LD'],
-    liveUrl: 'https://taxibbessen.de',
+    liveUrl: taxiProject.url,
     githubUrl: 'https://github.com/issahareb/Taxibbessen',
     audit: {
       onpage: 99,
@@ -255,6 +256,7 @@ export function Projects() {
     es: { studio: 'Visitar el estudio', website: 'Ver la web', code: 'Ver código' },
   }[lang]
   const links = (project: Project) => <div className={styles.projectLinks}>
+    {project.name === taxiProject.name && <a className={styles.projectAction} href={taxiProject.caseStudyUrl} hrefLang="de"><span>{taxiProject.caseStudyLink[lang]}</span><ArrowUpRight size={20} aria-hidden /></a>}
     {project.name === tensaProject.name && <a className={styles.projectAction} href={tensaProject.caseStudyUrl}><span>{tensa.caseStudyLink}</span><ArrowUpRight size={20} aria-hidden /></a>}
     {project.liveUrl && <a className={styles.projectAction} href={project.liveUrl} target="_blank" rel="noreferrer"><span>{project.name === 'Hareb Digital' ? actionCopy.studio : project.name === tensaProject.name ? tensa.link : actionCopy.website}</span><ArrowUpRight size={20} aria-hidden /></a>}
     {project.githubUrl && <a className={styles.codeAction} href={project.githubUrl} target="_blank" rel="noreferrer"><CodeXml size={16} aria-hidden />{actionCopy.code}</a>}
@@ -267,7 +269,7 @@ export function Projects() {
       </Reveal>
       <div className={`portfolio-projects ${styles.featuredWork}`}>
         {featured.map(project => <Fragment key={project.name}><Reveal y={24}>
-          <article className={styles.projectFeature} data-project={project.name} id={project.name === tensaProject.name ? 'tensa' : undefined}>
+          <article className={styles.projectFeature} data-project={project.name} id={project.name === tensaProject.name ? 'tensa' : project.name === taxiProject.name ? 'taxi-bb-essen' : undefined}>
             <div className={`portfolio-project-header ${styles.projectHeading}`}>
               <div><p className={styles.projectCategory}>{project.category}</p><h3>{project.name}</h3></div>
               <p className={styles.projectStatus}>{project.status}</p>
