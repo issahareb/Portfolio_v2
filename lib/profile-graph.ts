@@ -1,4 +1,6 @@
 import { HREFLANG, langUrl, SITE_URL, type Lang } from './i18n'
+import { profiles } from './profiles'
+import { taxiProject } from './taxi-project'
 import { tensaProject } from './tensa-project'
 
 const PERSON_ID = `${SITE_URL}/#issa-hareb`
@@ -17,7 +19,7 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         givenName: 'Issa',
         familyName: 'Hareb',
         alternateName: ['Hareb, Issa'],
-        url: `${SITE_URL}/`,
+        url,
         jobTitle: { de: 'Entwickler von L.U.K.A.S. und Gründer von Hareb Digital', en: 'Developer of L.U.K.A.S. and founder of Hareb Digital', es: 'Creador de L.U.K.A.S. y fundador de Hareb Digital' }[lang],
         disambiguatingDescription:
           'Issa Hareb entwickelt Webanwendungen und KI-Systeme in Essen und ist Gründer von Hareb Digital.',
@@ -64,11 +66,7 @@ export function profileGraph(lang: Lang, name: string, description: string) {
           'Generative Engine Optimization',
           '3D im Web',
         ],
-        sameAs: [
-          'https://github.com/issahareb',
-          'https://www.linkedin.com/in/issa-hareb-10a61642b',
-          'https://www.xing.com/profile/Issa_Hareb02082',
-        ],
+        sameAs: Object.values(profiles),
       },
       {
         '@type': 'ProfessionalService',
@@ -114,8 +112,19 @@ export function profileGraph(lang: Lang, name: string, description: string) {
       },
       {
         '@type': 'CreativeWork',
+        '@id': `${taxiProject.caseStudyUrl}#project`,
+        url: taxiProject.caseStudyUrl,
+        name: 'Taxi B&B Essen: Website und Buchungsanfragen',
+        inLanguage: 'de',
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        about: { '@type': 'WebSite', name: 'Taxi B&B Essen', url: taxiProject.url },
+      },
+      {
+        '@type': 'CreativeWork',
         '@id': `${tensaProject.caseStudyUrl}#projektbericht`,
         url: tensaProject.caseStudyUrl,
+        inLanguage: 'de',
         name: 'TENSA',
         description: tensaProject.copy[lang].description,
         author: { '@id': PERSON_ID },
@@ -141,11 +150,12 @@ export function profileGraph(lang: Lang, name: string, description: string) {
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': PERSON_ID },
         mainEntity: { '@id': PERSON_ID },
+        author: { '@id': PERSON_ID },
         mentions: [
           { '@id': `${tensaProject.caseStudyUrl}#projektbericht` },
           { '@id': `${SITE_URL}/#lukas-quelltext` },
           { '@id': ORGANIZATION_ID },
-          { '@type': 'WebSite', name: 'Taxi B&B Essen', url: 'https://www.taxibbessen.de/' },
+          { '@id': `${taxiProject.caseStudyUrl}#project` },
         ],
       },
     ],

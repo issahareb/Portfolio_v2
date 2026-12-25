@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage, useT } from './language-context'
 import { PortfolioVideo } from './portfolio-video'
+import { taxiProject } from '@/lib/taxi-project'
 import { tensaProject } from '@/lib/tensa-project'
 import { langPath } from '@/lib/i18n'
 import styles from './console-projects.module.css'
@@ -140,10 +141,10 @@ export function ConsoleProjects() {
               url: 'https://hareb.digital/',
             },
             {
-              name: 'TaxiBB Essen',
+              name: taxiProject.name,
               image: '/projects/taxibb.png',
               video: '/videos/taxibb.mp4',
-              url: 'https://taxibbessen.de/',
+              url: taxiProject.url,
             },
             tensaProject,
           ].map((project) => (
@@ -159,6 +160,9 @@ export function ConsoleProjects() {
               <div className={styles.caption}>
                 <span>{project === tensaProject ? tensa.status : t.web}</span>
                 <h3>{project.name}</h3>
+                {project.name === taxiProject.name && (
+                  <div><a href={taxiProject.caseStudyUrl} hrefLang="de">{taxiProject.caseStudyLink[lang]}<ArrowUpRight size={16} aria-hidden /></a></div>
+                )}
                 {project === tensaProject && <>
                   <p>{tensa.description}</p>
                   <div><a href={tensaProject.caseStudyUrl}>{tensa.caseStudyLink}<ArrowUpRight size={16} aria-hidden /></a></div>

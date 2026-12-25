@@ -10,7 +10,7 @@ const source = ts.transpileModule(fs.readFileSync('components/about-intro.tsx', 
 }).outputText
 const root = { offsetHeight: 2100 }, stage = { offsetHeight: 700 }
 const seeks = [], effects = [], tickers = new Set()
-const refs = [{ current: root }, { current: stage }, { current: .6 },
+const refs = [{ current: root }, { current: stage }, { current: { style: {} } }, { current: .6 },
   { current: { seek: p => seeks.push(p) } }, { current: { setProgress() {} } }]
 let refIndex = 0, config, progress = .65, killed = false
 const trigger = { progress, isActive: true, kill() { killed = true } }
@@ -24,6 +24,8 @@ vm.runInNewContext(source, { module, exports: module.exports, document: { hidden
     if (name === 'react/jsx-runtime') return { jsx: () => null, jsxs: () => null }
     if (name === 'gsap') return { gsap: { registerPlugin() {}, ticker: { add: fn => tickers.add(fn), remove: fn => tickers.delete(fn) } } }
     if (name === 'gsap/ScrollTrigger') return { ScrollTrigger: scroll }
+    if (name === './language-context') return { useLanguage: () => ({ lang: 'de' }) }
+    if (name.endsWith('.module.css')) return { default: {} }
     if (name === './use-near-viewport') return { useNearViewport: () => ({ ref: { current: null }, near: true }) }
     if (name === '@/lib/lukas-motion') return { followProgress: (a,b) => a + (b-a)*.5 }
     return {}
