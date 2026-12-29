@@ -422,9 +422,9 @@ export const ES: Dictionary = {
     kicker: 'Cookies',
     bannerAria: 'Preferencias de cookies',
     bannerBody:
-      "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway (EE. UU.) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
+      "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway en la UE (Ámsterdam) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
     bannerShort:
-      'Solo con tu permiso, la analítica propia mide cómo se usa el sitio: secciones, clics, vídeos y pasos de formularios. Nunca recoge textos introducidos ni chats. Los datos se guardan en Railway (EE. UU.) y se eliminan tras 90 días. Rechazar no cambia nada.',
+      'Solo con tu permiso, la analítica propia mide cómo se usa el sitio: secciones, clics, vídeos y pasos de formularios. Nunca recoge textos introducidos ni chats. Los datos se guardan en Railway en la UE (Ámsterdam) y se eliminan tras 90 días. Rechazar no cambia nada.',
     privacyLink: 'Política de privacidad',
     acceptAll: 'Permitir',
     rejectAll: 'Rechazar',
@@ -438,7 +438,7 @@ export const ES: Dictionary = {
     alwaysOn: 'Siempre activo',
     analyticsTitle: 'Analítica',
     analyticsBody:
-      "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway (EE. UU.) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
+      "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway en la UE (Ámsterdam) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
     analyticsToggleAria: 'Permitir analítica',
     askKicker: 'Permiso',
     askTitle: '¿Hablar con L.U.K.A.S.?',
@@ -544,7 +544,7 @@ export const ES: Dictionary = {
       {
         heading: 'Analítica, solo con consentimiento',
         body: [
-          "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway (EE. UU.) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
+          "Solo con tu permiso, la analítica propia mide tiempo activo, secciones, pausas de desplazamiento, clics, vídeos y pasos de formularios, incluido el abandono. Nunca recoge textos introducidos ni chats. Un ID aleatorio en sessionStorage caduca tras 30 minutos de inactividad; no se vinculan sitios. Los datos se guardan en el panel privado LUKAS en Railway en la UE (Ámsterdam) y se eliminan tras 90 días en la siguiente recepción. Rechazar no cambia las funciones. Puedes retirar el permiso en Preferencias de cookies. DNT y Global Privacy Control impiden la recogida.",
           'La base jurídica es tu consentimiento conforme al art. 6.1.a del RGPD y al § 25.1 TDDDG. Puedes retirarlo en cualquier momento desde las preferencias de cookies.',
         ],
       },

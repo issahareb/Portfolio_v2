@@ -770,9 +770,9 @@ export const EN: Dictionary = {
     kicker: 'Cookies',
     bannerAria: 'Cookie preferences',
     bannerBody:
-      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the EU (Amsterdam) and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
     bannerShort:
-      'With your permission, first-party analytics measures how the site is used: sections, clicks, videos and form steps. Field values and chats are never collected. Data is stored with Railway in the USA and deleted after 90 days. Declining changes nothing.',
+      'With your permission, first-party analytics measures how the site is used: sections, clicks, videos and form steps. Field values and chats are never collected. Data is stored with Railway in the EU (Amsterdam) and deleted after 90 days. Declining changes nothing.',
     privacyLink: 'Privacy policy',
     acceptAll: 
       'Allow',
@@ -788,7 +788,7 @@ export const EN: Dictionary = {
     alwaysOn: 'Always active',
     analyticsTitle: 'Analytics',
     analyticsBody:
-      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the EU (Amsterdam) and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
     analyticsToggleAria: 'Allow analytics',
     askKicker: 'Permission',
     askTitle: 'Talk to L.U.K.A.S.?',
@@ -894,7 +894,7 @@ export const EN: Dictionary = {
       {
         heading: 'Analytics (only with your consent)',
         body: [
-          "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+          "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the EU (Amsterdam) and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
           'Nothing is loaded and nothing is recorded before you agree. The legal basis is your consent under Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw at any time with effect for the future via "Cookie settings" in the footer; the tool is then no longer loaded.',
         ],
       },
@@ -1296,9 +1296,9 @@ export const DE: Dictionary = {
     kicker: 'Cookies',
     bannerAria: 'Cookie-Einstellungen',
     bannerBody:
-      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in der EU (Amsterdam) und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
     bannerShort:
-      'Nur mit Ihrer Zustimmung misst die eigene Website-Analyse, wie die Seite genutzt wird: Abschnitte, Klicks, Videos und Formularschritte. Eingaben und Chats werden nie erfasst. Die Daten liegen bei Railway in den USA und werden nach 90 Tagen gelöscht. Ablehnen ändert keine Funktionen.',
+      'Nur mit Ihrer Zustimmung misst die eigene Website-Analyse, wie die Seite genutzt wird: Abschnitte, Klicks, Videos und Formularschritte. Eingaben und Chats werden nie erfasst. Die Daten liegen bei Railway in der EU (Amsterdam) und werden nach 90 Tagen gelöscht. Ablehnen ändert keine Funktionen.',
     privacyLink: 'Datenschutzhinweise',
     acceptAll: 
       'Erlauben',
@@ -1314,7 +1314,7 @@ export const DE: Dictionary = {
     alwaysOn: 'Immer aktiv',
     analyticsTitle: 'Analyse',
     analyticsBody:
-      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in der EU (Amsterdam) und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
     analyticsToggleAria: 'Analyse erlauben',
     askKicker: 'Erlaubnis',
     askTitle: 'Mit L.U.K.A.S. sprechen?',
@@ -1420,7 +1420,7 @@ export const DE: Dictionary = {
       {
         heading: 'Reichweitenmessung (nur mit Ihrer Zustimmung)',
         body: [
-          "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+          "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in der EU (Amsterdam) und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
           'Vor Ihrer Zustimmung wird nichts geladen und nichts erfasst. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen" im Fußbereich widerrufen; das Werkzeug wird dann nicht mehr geladen.',
         ],
       },
