@@ -1,71 +1,36 @@
 'use client'
 
-import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { SceneBackdrop, type BackdropVariant } from './scene-backdrop'
-import { useT } from './language-context'
-
-const easeOut = [0.22, 1, 0.36, 1] as const
+import { CursorGrid } from './cursor-grid'
+import type { Dictionary } from '@/lib/translations'
 
 /**
- * Film-chapter wrapper. Every major section opens with an editorial slate
- * line, flanked by a rule that draws outward, while thin letterbox bars
- * retract as the section scrolls into view. Purely presentational —
- * anchors/ids stay on the wrapped section components.
+ * Lightweight wrapper for ambient section backdrops. The previous chapter
+ * pills and cinematic slate labels added visual noise and unnecessary empty
+ * space, so major sections now flow directly into one another.
  */
 export function Scene({
-  labelKey,
   backdrop,
   children,
 }: {
-  labelKey: keyof ReturnType<typeof useT>['scene']
-  backdrop?: BackdropVariant
+  labelKey: keyof Dictionary['scene']
+  /** 'cursor-grid' is not a SceneBackdrop variant: those are sticky
+   *  viewport canvases that drift on scroll, while the grid is bound to the
+   *  section box and driven by the pointer instead. */
+  backdrop?: BackdropVariant | 'cursor-grid'
   children: ReactNode
 }) {
-  const t = useT()
-  const label = t.scene[labelKey]
   return (
     <div className="relative">
-      {backdrop && <SceneBackdrop variant={backdrop} />}
-      {/* letterbox bars — pinch the frame shut, then release */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 origin-top bg-black"
-        initial={{ height: 56 }}
-        whileInView={{ height: 0 }}
-        viewport={{ once: true, margin: '-8% 0px' }}
-        transition={{ duration: 1.1, ease: easeOut }}
-      />
-
-      {/* slate */}
-      <div className="pointer-events-none relative z-10 mx-auto flex max-w-7xl items-center gap-4 px-6 pt-20">
-        <motion.span
-          aria-hidden
-          className="h-px flex-1 origin-left bg-gradient-to-r from-transparent via-purple/50 to-purple/10"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.2, ease: easeOut }}
-        />
-        <motion.span
-          className="max-w-[78vw] text-center font-mono text-[11px] uppercase tracking-[0.3em] text-purple/80 sm:max-w-none sm:whitespace-nowrap sm:tracking-[0.4em]"
-          initial={{ opacity: 0, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1, ease: easeOut }}
-        >
-          {label}
-        </motion.span>
-        <motion.span
-          aria-hidden
-          className="h-px flex-1 origin-right bg-gradient-to-l from-transparent via-purple/50 to-purple/10"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.2, ease: easeOut }}
-        />
-      </div>
-
+      {backdrop === 'cursor-grid' ? (
+        // The wrapper is the positioned ancestor the grid fills, and also the
+        // element whose pointer events drive it — so the lattice keeps
+        // responding over the section's own text, not just around it.
+        <CursorGrid />
+      ) : (
+        backdrop && <SceneBackdrop variant={backdrop} />
+      )}
       {children}
     </div>
   )
@@ -77,6 +42,7 @@ export function FilmGrain() {
   return (
     <div
       aria-hidden
+      data-film-grain
       className="pointer-events-none fixed inset-0 z-[60] opacity-[0.05] mix-blend-overlay motion-safe:animate-[grain_1.2s_steps(4)_infinite]"
       style={{
         backgroundImage:

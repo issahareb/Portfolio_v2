@@ -1,12 +1,26 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@source './';
+@source '../components';
+@source '../lib';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './lukas-panel.css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Four typographic roles, loudest first (see app/layout.tsx).
+       font-poster  Anton          hero headline, full-bleed wordmarks
+       font-display League Spartan section headings
+       font-sans    Source Sans 3  body, lead, interface (the default)
+       font-label   Oswald         kickers, metadata, signposts
+     `font-mono` is left as a real monospace and is now used for nothing but
+     genuine code, so a label can never quietly become a terminal prop. */
+  --font-poster: var(--font-poster-face), 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-display: var(--font-heading-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-label-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -20,6 +34,24 @@
 
   --color-blue: var(--blue);
   --color-purple: var(--purple);
+  /* Steps of the accent ramp, usable as `text-accent-soft`,
+     `border-accent-deep`, `bg-accent-tint/10` and so on. */
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+
+  /* Die sechs Farben der neuen Hareb-Digital-Seite (Vorschau unter /start).
+     Im Ursprungsprojekt stehen sie in einer `tailwind.config.ts` nach Art von
+     Tailwind 3; hier muessen sie an dieser Stelle stehen, weil Tailwind 4
+     seine Klassen aus dem `@theme`-Block erzeugt und nicht aus einer
+     Konfigurationsdatei. Sie werden ausschliesslich unter `.hd2` benutzt und
+     kollidieren mit nichts, was das Portfolio kennt. */
+  --color-tinte: #07090d;
+  --color-kohle: #0d1117;
+  --color-nebel: #98a2b3;
+  --color-kreide: #e7ecf3;
+  --color-signal: #4f7dff;
+  --color-leuchten: #3dd8c4;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -31,19 +63,36 @@
 
 :root {
   color-scheme: dark;
-  --background: #20211e;
-  --foreground: #f3f1eb;
-  --card: #292c24;
-  --card-foreground: #f3f1eb;
-  --muted: #383c31;
-  --muted-foreground: #b0b5a5;
+  --background: #050505;
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.16 0.008 265);
+  --card-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.22 0.006 265);
+  --muted-foreground: oklch(0.62 0.01 265);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.6 0.12 265);
 
-  /* Hareb Digital cream, ink and lime. Legacy token names serve existing sections. */
-  --blue: #d4ed8a;
-  --purple: #afc777;
+  /* ── Accent: one hue family, ranked ──────────────────────────────────────
+     Violet leads and blue supports. They used to be 50° apart at identical
+     lightness and chroma, which is the specific failure the reference
+     palettes avoid: two colours too similar to read as a deliberate pair and
+     too different to read as one family, so nothing on the page could be
+     "the accent". Blue is now pulled toward violet (250° → 262°) and held a
+     step below it in chroma, so the two read as neighbours on the wheel and
+     violet is unambiguously the brand colour.
+
+     The ramp is the other half. A single value per hue meant borders, fills,
+     glows and type all sat at exactly one tone; these four steps give depth
+     inside one colour instead of reaching for a second one. */
+  --blue: oklch(0.72 0.1 262);
+  --purple: oklch(0.68 0.13 300);
+  --accent-tint: oklch(0.86 0.06 300);
+  --accent-soft: oklch(0.76 0.1 300);
+  --accent-deep: oklch(0.42 0.16 300);
+  /* Same hue, taken down far enough to pass 4.5:1 as body copy on white.
+     `--purple` itself lands at ~2.4:1 there. */
+  --accent-on-light: oklch(0.45 0.19 300);
 
   --radius: 0.75rem;
 }
@@ -70,6 +119,22 @@
   /* Vertical panning + pinch only: kills sideways screen dragging on touch */
   body {
     touch-action: pan-y pinch-zoom;
+  }
+  /* Controls opt out of the ~300ms double-tap-zoom wait, and set their own
+     tap highlight rather than inheriting the OS default blue-grey box, which
+     reads as a rendering glitch on a black canvas. */
+  a,
+  button,
+  [role='button'],
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklch, var(--blue) 18%, transparent);
+  }
+  /* Anchor targets clear the fixed nav pill when the browser does the jump
+     itself — nav clicks go through Lenis with its own offset, but a pasted
+     #contact link, a bookmark or a no-JS load does not. */
+  section[id] {
+    scroll-margin-top: 6rem;
   }
   ::selection {
     background: color-mix(in oklch, var(--blue) 40%, transparent);
@@ -109,175 +174,15 @@ html.lenis body {
   }
 }
 
-html.preloading {
-  overflow: hidden;
-}
-
-/* preloader role marquee — continuous leftward drift, seamless (tripled list) */
-@keyframes preloader-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-33.3334%);
-  }
-}
-.preloader-marquee {
-  animation: preloader-marquee 22s linear infinite;
-}
-
-/* cinematic-intro hidden terminal layer — sealed behind the flythrough
-   footage, revealed only through a cursor-following window cut into it.
-   Tiles downward continuously so the code reads as "flowing", not static. */
-@keyframes terminal-rain-flow {
-  from {
-    background-position-y: 0;
-  }
-  to {
-    background-position-y: 1433px;
-  }
-}
-
-/* preloader insertion caret — blinks like a real text cursor */
-@keyframes caret-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  50%,
-  95% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.caret-blink {
-  animation: caret-blink 1s step-end infinite;
-}
-
-/* ─── Shimmer title: "I AM" / "ISSA HAREB" in cinematic-intro ───────────────
- *
- * Two layered effects:
- *
- * 1. GRADIENT SWEEP (.shimmer-text)
- *    The text is rendered as a vivid blue→purple gradient via background-clip:
- *    text. A bright white/purple band sweeps left→right across it on a 4.5 s
- *    loop — the text changes hue as the band passes, from blue to purple.
- *    background-clip: text works correctly across the inline letter <span>s
- *    because they stay `display: inline` (the CSS default for <span>).
- *
- * 2. PER-LETTER GLOW WAVE (.shimmer-letter)
- *    Each letter has a pulsing text-shadow keyed to `--i` (its index in the
- *    word). The animation-delay staggers the glow across the letters, left →
- *    right, creating a ripple of luminance — like electricity running through
- *    the characters.
- *    text-shadow renders relative to the letter outline and IS visible even
- *    when -webkit-text-fill-color is transparent (the shadow is drawn first,
- *    below the text fill layer).
- *
- * ─────────────────────────────────────────────────────────────────────────── */
-
-/* Base gradient + sweep band ------------------------------------------------ */
-.shimmer-text {
-  /* Vivid blue→white-purple→purple gradient fills the text glyphs. The bright
-     band in the middle sweeps across via background-position animation. */
-  background-image: linear-gradient(
-    100deg,
-    /* far-left anchor: cool blue */
-    color-mix(in oklch, var(--blue) 85%, white) 0%,
-    color-mix(in oklch, var(--blue) 55%, white) 22%,
-    /* sweep band: white flare with a purple center */
-    rgba(255, 255, 255, 0.0) 36%,
-    rgba(255, 255, 255, 0.95) 44%,
-    color-mix(in oklch, var(--purple) 88%, white) 50%,
-    rgba(255, 255, 255, 0.95) 56%,
-    rgba(255, 255, 255, 0.0) 64%,
-    /* far-right anchor: rich purple */
-    color-mix(in oklch, var(--purple) 65%, white) 78%,
-    var(--purple) 100%
-  );
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* transparent fill lets the gradient show through fully */
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: title-shimmer 4.5s ease-in-out infinite;
-}
-
-@keyframes title-shimmer {
-  0%,
-  40% {
-    /* band starts off-screen right → text is blue */
-    background-position: 200% 0;
-  }
-  70% {
-    /* band has swept off-screen left → text is purple */
-    background-position: -70% 0;
-  }
-  100% {
-    background-position: -70% 0;
-  }
-}
-
-/* Per-letter glow wave ------------------------------------------------------- */
-.shimmer-letter {
-  /* display: inline (CSS default for <span>) — required so background-clip:text
-     on the parent spans all letters correctly. Do NOT add display: inline-block
-     here; it would break the gradient clipping. */
-
-  /* Staggered glow pulse: each letter lights up slightly after the previous
-     one, creating a left→right energy ripple. The cycle is long (3.8 s) to
-     stay subtle rather than distracting. */
-  animation: shimmer-letter-glow 3.8s ease-in-out infinite;
-  animation-delay: calc(var(--i, 0) * 0.13s);
-}
-
-/* Non-breaking space between words — no animation, no glow. */
-.shimmer-letter-space {
-  display: inline;
-}
-
-@keyframes shimmer-letter-glow {
-  0%, 100% {
-    /* rest state: faint blue haze */
-    text-shadow:
-      0 0 35px color-mix(in oklch, var(--blue) 22%, transparent);
-  }
-  42%, 58% {
-    /* peak: vivid purple-blue burst with white core */
-    text-shadow:
-      0 0 20px rgba(255, 255, 255, 0.55),
-      0 0 50px color-mix(in oklch, var(--purple) 80%, var(--blue)),
-      0 0 90px color-mix(in oklch, var(--blue) 55%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shimmer-text {
-    animation: none;
-    /* static center position: text renders mid-gradient (neither all-blue
-       nor all-purple — a balanced blended tone) */
-    background-position: 50% 0;
-  }
-  .shimmer-letter {
-    animation: none;
-    /* keep a gentle always-on glow so the text still reads as alive */
-    text-shadow: 0 0 30px color-mix(in oklch, var(--purple) 40%, var(--blue));
-  }
-}
-
 /* slow breathing for the corner edge glows */
 @keyframes edge-glow-pulse {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.7;
     transform: scale(1);
   }
   50% {
-    opacity: 0.75;
+    opacity: 1;
     transform: scale(1.1);
   }
 }
@@ -304,6 +209,114 @@ html.preloading {
   }
 }
 
+/* ─── The one light surface ──────────────────────────────────────────────────
+ * The statement section is white. Everything fixed on top of the page is
+ * styled for a black canvas: a near-white wordmark, glass mixed from a very
+ * dark card colour, and a scrim that fades to #050505. Over white, all three
+ * become either invisible or muddy.
+ *
+ * components/statement.tsx sets `data-surface="light"` on <html> for exactly
+ * the stretch where the white stage is under the chrome band, and clears it
+ * again on the way out. These rules are the other half of that switch.
+ *
+ * Scoped to the chrome (`[data-page-chrome]`, `[data-top-scrim]`) rather than
+ * to `.glass` in general: for a few hundred pixels at the end of the section
+ * the next (dark) section is already visible below the white block, and a
+ * blanket `.glass` override would light up its cards too.
+ * ─────────────────────────────────────────────────────────────────────────── */
+/* Hold full opacity through the whole chrome band (the pill sits ~16–60px)
+   and only start fading below it, otherwise copy is still legible right
+   where the nav overlaps it. A plain two-stop gradient fades too early and
+   leaves exactly that mush. */
+[data-top-scrim] {
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--background) 46%,
+    color-mix(in oklch, var(--background) 78%, transparent) 68%,
+    transparent 100%
+  );
+}
+[data-page-chrome],
+[data-top-scrim] {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    background-image 0.3s ease;
+}
+html[data-surface='light'] [data-top-scrim] {
+  background: linear-gradient(
+    to bottom,
+    #fff 0%,
+    #fff 46%,
+    rgb(255 255 255 / 0.78) 68%,
+    transparent 100%
+  );
+}
+html[data-surface='light'] [data-page-chrome] {
+  color: oklch(0.32 0.01 265);
+}
+html[data-surface='light'] a[data-page-chrome]:hover {
+  color: #000;
+}
+/* Glass chrome: same construction, mixed from white instead of the dark
+   card, so it still reads as floating rather than as a painted slab. */
+html[data-surface='light'] [data-page-chrome].glass,
+html[data-surface='light'] [data-page-chrome] {
+  border-color: rgb(0 0 0 / 0.1);
+}
+html[data-surface='light'] [data-page-chrome].glass {
+  background: rgb(255 255 255 / 0.72);
+}
+html[data-surface='light'] [data-page-chrome] button,
+html[data-surface='light'] [data-page-chrome] a {
+  color: oklch(0.45 0.01 265);
+}
+html[data-surface='light'] [data-page-chrome] button:hover,
+html[data-surface='light'] [data-page-chrome] a:hover {
+  color: #000;
+}
+html[data-surface='light'] [data-page-chrome] button[aria-pressed='true'] {
+  background: rgb(0 0 0 / 0.08);
+  color: #000;
+}
+/* The language toggle carries its dark pill on the element itself. */
+html[data-surface='light'] [data-page-chrome][data-language-toggle] {
+  background: rgb(255 255 255 / 0.72);
+}
+
+/* The site accent, remixed for a white background. `--purple` is tuned for
+   near-black and lands at ~2.4:1 on white, which fails body copy outright. */
+.accent-on-light {
+  color: var(--accent-on-light);
+}
+
+/* ─── Weak-device degradations ───────────────────────────────────────────────
+ * lib/perf-tier.ts measures real frame times for the first ~1.5s and sets
+ * `data-perf="low"` on <html> when the page cannot hold its frame budget
+ * (an iPhone X is the reference case: A11 GPU, 3× pixel ratio).
+ *
+ * What is cut here is what costs a full-screen pass every frame: backdrop
+ * blur behind floating chrome, the animated grain overlay, and the very
+ * large blurred glows. The layout, the copy and the scroll choreography are
+ * untouched, so the page is the same page, just cheaper to paint.
+ * ─────────────────────────────────────────────────────────────────────────── */
+html[data-perf='low'] .glass {
+  /* An opaque-enough panel instead of a live blur of everything behind it. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: color-mix(in oklch, var(--card) 92%, transparent);
+}
+html[data-perf='low'] [data-film-grain] {
+  display: none;
+}
+html[data-perf='low'] .edge-glow-pulse {
+  animation: none;
+  filter: blur(48px);
+  opacity: 0.55;
+}
+
 /* thin custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -316,165 +329,731 @@ html.preloading {
   border-radius: 99px;
 }
 
-/* ─── Preloader wipe stage (Phase 1: Loading → Willkommen) ─────────────────
+/* ─── L.U.K.A.S. chat panel re-skin ──────────────────────────────────────────
+ * The panel is built by the backend's widget.js (not in this repo). It ships
+ * deliberately without a shadow DOM so the host page can restyle it, and its
+ * defaults are generic-chatbot: system-ui type, a saturated violet→blue
+ * gradient on every user bubble, a red record button, a green status dot,
+ * emoji glyphs, opaque slab backgrounds.
  *
- * The stage fills the oval pill. Two layers stack absolutely at the exact
- * same inset-0 position and center their content identically via
- * `display: grid; place-items: center`, so both texts are at the same
- * pixel-perfect center — no centering recalculation ever occurs.
+ * Everything below re-states it in the site's own language: one accent
+ * (violet — L.U.K.A.S. is MIND, DESIGN.md §3), glass over the black canvas
+ * because it is floating chrome that overlaps content (§5), the two sanctioned
+ * radii, and instrument type for every label and status line (§2).
  *
- * layer 1  loader-welcome   "Willkommen" — static, z-1, revealed by wipe
- * layer 2  loader-mask      "Loading XX %" — z-2, solid black bg, clips away
- * layer 3  loader-cursor-track  mirrors clip boundary with translateX
+ * widget.js appends its stylesheet at runtime, i.e. *after* this file, so
+ * equal-specificity rules would lose. Every selector here is therefore scoped
+ * with `.lukas-w` to outrank the widget's own single-class rules; where the
+ * widget already uses two classes (`.lukas-m.u`, `.lukas-ic.rec`) the scope
+ * puts us one step ahead again. No `!important` is needed anywhere.
  *
- * Nothing that affects text position (width, height, padding, margin,
- * justify-content, align-items, letter-spacing, font-size, line-height)
- * is ever animated. Only clip-path and transform are transitioned.
+ * Structural fixes that CSS cannot make — restoring scroll past Lenis, and
+ * swapping the emoji for real icons — live in lib/lukas-panel-skin.ts.
  * ─────────────────────────────────────────────────────────────────────────── */
 
-.loader-stage {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  overflow: hidden; /* clips cursor-track at pill boundary */
+/* Doubled class (0,2,0) so these beat widget.js's own `.lukas-w { … }`
+   variable block, which is injected later in the document. */
+.lukas-w.lukas-w {
+  /* Body face, not system-ui: the panel is part of the site, not a guest. */
+  --lukas-font: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  --lukas-accent: var(--purple);
+  --lukas-text: var(--foreground);
+  --lukas-muted: var(--muted-foreground);
+  --lukas-border: var(--border);
+  --lukas-radius: calc(var(--radius) * 1.8); /* rounded-2xl — a real surface */
 }
 
-.loader-welcome,
-.loader-mask {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  white-space: nowrap;
-}
-
-/* Willkommen: always at center, never animated, never moved */
-.loader-welcome {
-  z-index: 1;
-}
-
-/* Loading XX %: solid black bg covers Willkommen while loading.
-   clip-path wipes the mask away from right to left on activation.
-   Only clip-path is transitioned — no layout property changes. */
-.loader-mask {
-  z-index: 2;
-  background-color: #000000; /* matches oval bg-black */
-  clip-path: inset(0 0% 0 0);
-  transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.loader-wipe-active .loader-mask {
-  clip-path: inset(0 100% 0 0);
-}
-
-/* Cursor track: same absolute inset-0 dimensions as the stage.
- *
- * Sync proof:
- *   clip-path inset-right goes from 0% → 100% (mask visible [0,W] → [0,0])
- *   translateX goes from   0   → -100%  (= -W px, the track's own width)
- *
- *   At any progress p ∈ [0,1]:
- *     mask right-edge  = W × (1 − p)
- *     cursor position  = W − W×p = W × (1 − p)   ✓ exact match
- *
- * Both transitions share the same duration and easing curve — started
- * by the same CSS class toggle — so they are always in sync.
- *
- * opacity transition (1.1 s delay) fades the cursor after the wipe ends.
- */
-.loader-cursor-track {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  transform: translateX(0);
-  transition:
-    transform 1s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0.3s 1.1s ease-out;
-}
-
-.loader-wipe-active .loader-cursor-track {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-/* The cursor — vertical bar pinned to the right edge of the track.
-   translate(-50%, -50%) centers it vertically; the 2 px right offset
-   keeps it just inside the pill boundary when at rest. */
-.loader-cursor {
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  width: 3px;
-  height: 0.85em;
-  background: white;
-  transform: translateY(-50%);
-}
-
-@media (min-width: 640px) {
-  .loader-cursor {
-    width: 4px;
-  }
-}
-
-/* ─── Preloader expansion (Phase 2: Willkommen → fullscreen) ───────────────
- *
- * A dark circle positioned at the oval's center. When .loader-exit is added,
- * transform: scale(var(--exit-scale)) expands it to cover the full viewport.
- * Scale value is computed from viewport diagonal / circle size × 1.1.
- *
- * Only `transform` is transitioned — GPU-composited, zero layout reflow.
- * The UI text (oval, caption) is a sibling of this layer, never a child,
- * so it is never scaled or distorted.
- * ─────────────────────────────────────────────────────────────────────────── */
-
-.loader-expansion {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 132px;
-  height: 132px;
-  border-radius: 9999px;
+/* Panel. Opaque by default: below 640px widget.js makes it `inset:0`, a
+   full-screen sheet, and glass there means reading the page through the
+   conversation. Glass is for chrome that *floats over* content (DESIGN.md
+   §5) — which is only true of the desktop card, handled below. */
+.lukas-w .lukas-panel {
   background: var(--background);
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center;
-  will-change: transform;
-  backface-visibility: hidden;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0;
-  /* opacity switches instantly (0s) so the circle appears the moment exit
-     starts — no fade-in that would reveal it before the expansion is underway */
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 50px -16px rgb(0 0 0 / 0.85);
+}
+
+@media (min-width: 641px) {
+  .lukas-w .lukas-panel {
+    /* Kept high enough (88%) that the panel stays readable even where the
+       blur is unavailable — backdrop-filter is an enhancement, not the
+       thing legibility depends on. */
+    background: color-mix(in oklch, var(--background) 88%, transparent);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  }
+}
+
+/* Header — a hairline, not a second filled bar stacked on the first */
+.lukas-w .lukas-head {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 12px 16px 16px;
+  gap: 12px;
+}
+.lukas-w .lukas-head b {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+/* Subtitle becomes an instrument label: uppercase, tracked, small (§2) */
+.lukas-w .lukas-head span {
+  font-family: var(--font-label-face), ui-sans-serif, sans-serif;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: color-mix(in oklch, var(--purple) 65%, var(--muted-foreground));
+  margin-top: 3px;
+}
+
+/* Status dot — the launcher's lit neuron, not a green "online" LED */
+.lukas-w .lukas-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  background: color-mix(in oklch, var(--purple) 60%, white);
+  box-shadow: 0 0 12px 2px color-mix(in oklch, var(--purple) 70%, transparent);
+}
+
+.lukas-w .lukas-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
+}
+.lukas-w .lukas-close:hover {
+  background: color-mix(in oklch, white 6%, transparent);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+/* Message list */
+.lukas-w .lukas-msgs {
+  padding: 18px 16px;
+  gap: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, white 14%, transparent) transparent;
+}
+.lukas-w .lukas-msgs::-webkit-scrollbar {
+  width: 6px;
+}
+.lukas-w .lukas-msgs::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, white 14%, transparent);
+  border-radius: 999px;
+}
+
+.lukas-w .lukas-m {
+  max-width: 88%;
+  padding: 11px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 18px;
+}
+/* His voice: a quiet field, no border box (§5 — fields over cards) */
+.lukas-w .lukas-m.a {
+  background: color-mix(in oklch, white 5%, transparent);
+  border: none;
+  border-bottom-left-radius: 6px;
+  color: var(--foreground);
+}
+/* The visitor's voice: one flat violet tint. The stock gradient fill put two
+   accents at equal prominence in a 380px box — exactly the "generic gradient
+   site" read DESIGN.md §3 rules out. */
+.lukas-w .lukas-m.u {
+  background: color-mix(in oklch, var(--purple) 26%, transparent);
+  border: 1px solid color-mix(in oklch, var(--purple) 34%, transparent);
+  border-bottom-right-radius: 6px;
+  color: var(--foreground);
+}
+
+/* Starter questions — site pills */
+.lukas-w .lukas-suggest {
+  padding: 0 16px 14px;
+  gap: 8px;
+}
+.lukas-w .lukas-chip {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  padding: 8px 14px;
   transition:
-    transform 0.8s cubic-bezier(0.33, 0.11, 1, 0.72),
-    opacity 0s;
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.lukas-w .lukas-chip:hover {
+  background: transparent;
+  border-color: color-mix(in oklch, var(--purple) 55%, transparent);
+  color: var(--foreground);
 }
 
-.loader-expansion.loader-exit {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(var(--exit-scale, 100));
+/* "Lukas hört zu…" — status is instrument text (§2) */
+.lukas-w .lukas-status {
+  font-family: var(--font-label-face), ui-sans-serif, sans-serif;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted-foreground);
+  padding: 2px 16px 12px;
 }
 
-/* Root fades out after expansion has covered the screen
-   (0.65 s delay lets expansion finish first, 0.25 s fade). */
-.loader-root-exit {
+/* Composer */
+.lukas-w .lukas-form {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  gap: 10px;
+  padding: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.lukas-w .lukas-in {
+  background: color-mix(in oklch, white 5%, transparent);
+  border: 1px solid transparent;
+  color: var(--foreground);
+  padding: 12px 16px;
+}
+.lukas-w .lukas-in::placeholder {
+  color: var(--muted-foreground);
+}
+/* The widget autofocuses the input on open, so this state is what the panel
+   looks like the moment it appears — a hairline lift, not a lit ring. */
+.lukas-w .lukas-in:focus {
+  border-color: color-mix(in oklch, var(--purple) 30%, transparent);
+  background: color-mix(in oklch, white 7%, transparent);
+}
+
+.lukas-w .lukas-ic {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+.lukas-w .lukas-ic:hover {
+  border-color: color-mix(in oklch, var(--purple) 55%, transparent);
+  color: var(--foreground);
+}
+/* Send is the one filled control in the panel — it earns the fill (§3) */
+.lukas-w .lukas-send {
+  background: color-mix(in oklch, var(--purple) 82%, black);
+  border-color: transparent;
+  color: white;
+}
+.lukas-w .lukas-send:hover {
+  background: var(--purple);
+  border-color: transparent;
+  color: white;
+}
+/* Recording: violet, breathing — the section's own colour, not a red
+   record light borrowed from a tape deck */
+.lukas-w .lukas-ic.rec {
+  background: color-mix(in oklch, var(--purple) 30%, transparent);
+  border-color: color-mix(in oklch, var(--purple) 70%, transparent);
+  color: color-mix(in oklch, var(--purple) 45%, white);
+  animation: lukas-listen 1.8s ease-in-out infinite;
+}
+@keyframes lukas-listen {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--purple) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+/* Focus visibility — the widget ships none (DESIGN.md §10).
+   The text input is deliberately not in this list: widget.js focuses it
+   programmatically on open, and a browser always treats a focused text field
+   as focus-visible, so an outline here would fire as decoration every single
+   time the panel appears. Its own `:focus` border above carries the state. */
+.lukas-w .lukas-ic:focus-visible,
+.lukas-w .lukas-chip:focus-visible,
+.lukas-w .lukas-close:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* While the conversation is open, our launcher is stale chrome — it still
+   invites the visitor to start the thing already in front of them.
+   `!important` is load-bearing here, not laziness: the launcher is a
+   motion/react element whose entry animation writes `opacity` as an inline
+   style, which a stylesheet rule cannot outrank on its own. */
+body:has(.lukas-panel.open) [data-lukas-launcher] {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Fixed chrome yields to anything covering the page. The language toggle
+   lives at top-right and was drawing straight over the project modal's own
+   close button and over the L.U.K.A.S. panel header — two controls stacked
+   in the same 44px corner, one of them belonging to a surface the visitor
+   is not currently looking at. */
+body:has(.lukas-panel.open) [data-page-chrome],
+body:has([role='dialog'][aria-modal='true']) [data-page-chrome] {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s 0.65s ease-out;
+}
+[data-page-chrome] {
+  transition: opacity 0.2s ease;
 }
 
-/* ─── Reduced motion ────────────────────────────────────────────────────────
-   All transitions collapse to near-instant; functional sequence preserved. */
 @media (prefers-reduced-motion: reduce) {
-  .loader-mask,
-  .loader-cursor-track,
-  .loader-expansion,
-  .loader-root-exit {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+  .lukas-w .lukas-ic.rec {
+    animation: none;
   }
-  .loader-cursor {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+}
+
+/* ─── Specular button (components/specular-button.tsx) ───────────────────────
+ * The upstream React Bits CSS is reworked here rather than copied: its
+ * `box-shadow: 0 8px 24px rgba(0,0,0,.25)` is a decorative shadow, which
+ * DESIGN.md §5 does not allow (glow-as-light-source and floating-chrome depth
+ * are the only two sanctioned uses), and its 18px radius is not one of the
+ * site's three radii. The shape is a pill, and the only light on it is the
+ * one the shader draws.
+ *
+ * The visible ring is a real CSS border, so the control still reads as a
+ * button with WebGL unavailable, with reduced motion requested, or before
+ * the canvas has mounted — the shader adds the specular travel on top.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+.specular-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* --border is white at 8%, which on #050505 is a 1.16:1 edge — WCAG 1.4.11
+     wants 3:1 for a control's boundary, and the shader's rim only lights
+     within 250px of a pointer, so on touch, under reduced motion, or without
+     WebGL2 that edge was the ONLY thing defining the button. blue/60 measures
+     3.46:1 and the tint gives the shape a surface of its own; the shader now
+     adds travel on top of a legible control instead of being what makes it
+     legible. */
+  border: 1px solid color-mix(in oklch, var(--blue) 60%, transparent);
+  background: color-mix(in oklch, var(--blue) 10%, transparent);
+  border-radius: 9999px;
+  margin: 0;
+  padding: 14px 30px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--foreground);
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+/* Larger variant — the hero's single call to action. One button on a screen
+   this big needs the presence of one, not the size of a toolbar control. */
+.specular-btn--lg {
+  padding: 19px 44px;
+  font-size: 1.0625rem;
+}
+
+.specular-btn:hover {
+  border-color: color-mix(in oklch, var(--blue) 85%, transparent);
+  background: color-mix(in oklch, var(--blue) 16%, transparent);
+}
+
+.specular-btn:active {
+  transform: scale(0.97);
+}
+
+.specular-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Violet variant for the L.U.K.A.S. chapter — one accent per section (§3) */
+.specular-btn--mind:hover {
+  border-color: color-mix(in oklch, var(--purple) 45%, transparent);
+}
+.specular-btn--mind:focus-visible {
+  outline-color: var(--purple);
+}
+
+/* The canvas overhangs the button so the rim light can bleed past the edge */
+/* Der wandernde Glanz am Rand.
+ *
+ * Hier lag bis zum 30.08. eine WebGL-Leinwand mit eigenem Shader, fuer
+ * einen Knopf von 249 x 97 Pixeln. Sie war einer von sieben
+ * WebGL-Zustaenden auf der Startseite, und sieben ist ungefaehr die Zahl,
+ * ab der Safari auf einem aelteren iPhone anfaengt, den aeltesten
+ * wegzuwerfen.
+ *
+ * Der Ersatz ist ein Kegelverlauf, der sich dreht, per Maske auf einen
+ * Ring von einem Pixel beschnitten. `mask-composite: exclude` stanzt die
+ * Innenflaeche wieder heraus: uebrig bleibt genau der Rand.
+ *
+ * Ohne die `@property`-Anmeldung ginge das nicht. Ein Winkel ist fuer den
+ * Browser sonst eine Zeichenkette, und Zeichenketten werden nicht
+ * interpoliert — der Verlauf spraenge zwischen Anfang und Ende, statt zu
+ * laufen. Browser ohne Unterstuetzung zeigen den Glanz still stehend, und
+ * der Knopf sieht auch dann vollstaendig aus: Rahmen, Flaeche und
+ * Beschriftung stehen oben und haengen an nichts davon. */
+@property --spekular-winkel {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.specular-btn__fx {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--spekular-winkel),
+    transparent 0deg,
+    transparent 24deg,
+    color-mix(in oklch, var(--blue) 55%, white) 46deg,
+    color-mix(in oklch, var(--blue) 90%, white) 52deg,
+    color-mix(in oklch, var(--blue) 55%, white) 58deg,
+    transparent 80deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  opacity: 0.75;
+  animation: spekular-lauf 5.5s linear infinite;
+  transition: opacity 0.2s ease;
+}
+
+.specular-btn:hover .specular-btn__fx {
+  opacity: 1;
+}
+
+@keyframes spekular-lauf {
+  to {
+    --spekular-winkel: 360deg;
   }
+}
+
+/* Der Glanz laeuft, das ist Bewegung ohne Anlass. Wer weniger davon
+   moechte, bekommt ihn still und schwaecher, aber nicht weg: er ist an
+   dieser Stelle auch ein Stueck Rahmen. */
+@media (prefers-reduced-motion: reduce) {
+  .specular-btn__fx {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* Dieselbe Ueberlegung wie bei Weichzeichner und Filmkorn: was gemessen
+   zu langsam ist, bekommt die ruhige Fassung (siehe lib/perf-tier.ts). */
+html[data-perf='low'] .specular-btn__fx {
+  animation: none;
+  opacity: 0.5;
+}
+
+.specular-btn__label {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-btn:active {
+    transform: none;
+  }
+}
+
+/* ─── Mobile chrome: the menu button steps above the L.U.K.A.S. launcher ─────
+ * Measured at 390x844: the launcher is 220x58 at bottom-6/z-95, the mobile
+ * menu button 48x48 at bottom-5/z-50 — the launcher covered 92% of it, and
+ * it appears about 40% into the page, so for most of the scroll a phone
+ * visitor's only navigation control was hidden underneath an unrelated pill.
+ *
+ * Keyed on the launcher actually being in the DOM (it mounts only after the
+ * L.U.K.A.S. chapter), so the button keeps its natural position until there
+ * is something to avoid.
+ * ─────────────────────────────────────────────────────────────────────────── */
+body:has([data-lukas-launcher]) [data-mobile-menu] {
+  bottom: 6rem;
+}
+[data-mobile-menu] {
+  transition: bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The launcher floats over the end of the page; without this the footer's
+   copyright line sits underneath it (verified clipped mid-word at 1440). */
+body:has([data-lukas-launcher]) footer {
+  padding-bottom: 6rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Dekorative Buchstaben.
+
+   Die animierten Schlagzeilen zeichnen jeden Buchstaben einzeln, damit sie
+   nacheinander aufleuchten können. Solange dabei echte Textknoten entstehen,
+   steht der Satz ein zweites Mal im Dokument — und beim dreilagigen
+   Namenszug stand dort IIICCCHHH statt ICH. `aria-hidden` verhindert das
+   nicht: es gilt für Screenreader, nicht für Crawler.
+
+   Erzeugter Inhalt löst das. Er wird gerendert, er wird gemessen, er erbt
+   Schrift, Farbe und Laufweite — aber er ist kein DOM-Text. Die lesbare
+   Fassung steht daneben genau einmal als sr-only, und damit sieht ein
+   Crawler dasselbe wie ein Mensch: einen Satz, nicht drei.
+   ───────────────────────────────────────────────────────────────────────── */
+.lit-char::before {
+  content: attr(data-ch);
+}
+
+.lit-line::before {
+  content: attr(data-text);
+}
+
+/* ---------------------------------------------------------------------
+   Kurze Telefondisplays
+
+   Die Heldenbühne ist genau eine Bildschirmhöhe hoch und schneidet ab, was
+   nicht hineinpasst — zuletzt war das der Knopf "Projekt anfragen". Statt
+   eines einzelnen Umbruchpunkts staffeln diese Regeln den senkrechten
+   Rhythmus: je kürzer das Display, desto enger sitzt die Kopie. Der
+   Roboterkopf bekommt in hero.tsx nur, was danach übrig bleibt, deshalb
+   muss der Text nachgeben und nicht der Knopf.
+
+   Die Regeln stehen bewusst ausserhalb jeder @layer, damit sie die
+   Tailwind-Klassen an denselben Elementen schlagen.
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) and (max-height: 800px) {
+  [data-hero='stage'] {
+    padding-top: 4rem;
+    padding-bottom: 1rem;
+  }
+  [data-hero='grid'] {
+    row-gap: 0.875rem;
+  }
+  [data-hero='kicker'] {
+    margin-bottom: 0.625rem;
+  }
+  [data-hero='head'] {
+    margin-top: 0.625rem;
+  }
+  [data-hero='lead'] {
+    margin-top: 1rem;
+  }
+  [data-hero='proof'] {
+    margin-top: 0.75rem;
+  }
+  [data-hero='cta'] {
+    margin-top: 1.125rem;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 700px) {
+  /* Die Belegzeile und der zweite Absatz sagen noch einmal, was Schlagzeile
+     und Vorspann schon gesagt haben. Auf einem so kurzen Display wiegt der
+     sichtbare Knopf mehr als die Wiederholung. */
+  [data-hero='proof'],
+  [data-hero='body'] {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 600px) {
+  /* Quer gehaltene Telefone und sehr kleine Geraete: es bleiben Schlagzeile,
+     Kopf und Knopf. */
+  [data-hero='lead'] {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 500px) {
+  /* Der obere Abstand bleibt bei 4rem: darunter liegt die feste Navigation,
+     und der Text darf nicht unter ihr verschwinden. Enger wird alles andere. */
+  [data-hero='stage'] {
+    padding-bottom: 0.5rem;
+  }
+  [data-hero='grid'] {
+    row-gap: 0.5rem;
+  }
+  [data-hero='kicker'] {
+    margin-bottom: 0.25rem;
+  }
+  [data-hero='head'] {
+    margin-top: 0.25rem;
+  }
+  [data-hero='cta'] {
+    margin-top: 0.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Abgeschaltete Bewegung: der Ruhezustand als Regel, nicht als Absicht
+
+   Ein Element, dessen Anfangszustand aus einer Variante kommt, hat ein
+   Loch in genau dieser Kombination: der Server kennt die Systemeinstellung
+   des Besuchers nicht und rendert deshalb immer den Anfangszustand, also
+   verborgen. Im Browser wird die Bewegung dann uebersprungen, und weil sie
+   uebersprungen wird, animiert niemand mehr auf sichtbar. Ergebnis:
+   ausgerechnet wer ruhige Seiten bestellt hat, bekommt gar keine
+   Ueberschriften zu sehen. Nachgemessen auf der Portfolio-Startseite: 52
+   von 52 Wortmasken standen auf Deckkraft 0.
+
+   Die Korrektur gehoert nach CSS und nicht nach JavaScript. CSS kennt die
+   Einstellung schon vor der ersten Zeile Skript, und Server und Browser
+   rendern weiterhin dasselbe Markup, es gibt also nichts, was beim
+   Einhaengen auseinanderlaufen koennte.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-wortmaske] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-lesesatz] > span {
+    opacity: 1 !important;
+  }
+}
+
+/* The native modal navigation lives in site-navigation.module.css. */
+[data-brand-hero] .brand-hero-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 52px; padding: 14px 24px; border-radius: 100px;
+  border: 1px solid #b89adc80; background: #1b1725; color: #f0e6ff;
+  box-shadow: none; font-family: var(--font-body-face), sans-serif;
+  font-size: 16px; font-weight: 500; line-height: 1.4;
+}
+[data-brand-hero] .brand-hero-action:focus-visible { outline: 2px solid #cbb0e7; outline-offset: 4px; }
+@media (hover:hover) { [data-brand-hero] .brand-hero-action:hover { background: #30243e; } }
+
+/* ─── Wellenfeld am Seitenfuss ───────────────────────────────────────────────
+ *
+ * Ersetzt die WebGL-Fassung (components/gradient-waves.tsx, am 30.08.
+ * entfernt). Die Vorlage rechnete ein Hoehenfeld mit Nebel und Korn in
+ * einem Shader; sichtbar war davon durch die Maske hindurch ein Schimmer
+ * am unteren Rand und ein paar weiche diagonale Baender. Genau das steht
+ * hier, als zwei Verlaufsebenen.
+ *
+ * Bewegt wird ausschliesslich `transform`. Das ist der einzige
+ * Animationsweg, den der Browser auf dem Compositor erledigt, ohne pro
+ * Bild neu zu zeichnen — und damit der einzige, der auf der Seite mit
+ * einer Hoehe von sechsundzwanzigtausend Pixeln vertretbar ist.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+.wellenfeld {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Der Schimmer, aus dem die Baender herauswachsen. Er sitzt unten und
+     traegt die Farbe des Abschnitts. */
+  background:
+    radial-gradient(
+      120% 70% at 50% 118%,
+      color-mix(in oklch, var(--purple) 26%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 60% at 12% 100%,
+      color-mix(in oklch, var(--blue) 14%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.wellenfeld::before,
+.wellenfeld::after {
+  content: '';
+  position: absolute;
+  /* Weit ueber den Rand hinaus: die Ebene wird geschoben, und ohne
+     Ueberstand liefe eine Kante durchs Bild. */
+  inset: -60% -40%;
+  will-change: transform;
+}
+
+/* Einzelne Haltepunkte statt Bereichen: dazwischen blendet der Browser
+   ueber, und aus einem Streifen mit Kante wird ein Schimmer. Mit
+   `transparent 0 14rem, farbe 14rem 17rem` standen hier vorher harte
+   Baender, und die Vorlage war ein Hoehenfeld mit Nebel — weich ist hier
+   also nicht Geschmack, sondern das, was ersetzt werden sollte. */
+.wellenfeld::before {
+  background: repeating-linear-gradient(
+    109deg,
+    transparent 0rem,
+    color-mix(in oklch, var(--purple) 13%, transparent) 16rem,
+    transparent 32rem,
+    transparent 38rem
+  );
+  animation: wellen-zug 64s linear infinite;
+}
+
+.wellenfeld::after {
+  background: repeating-linear-gradient(
+    97deg,
+    transparent 0rem,
+    color-mix(in oklch, var(--blue) 9%, transparent) 23rem,
+    transparent 46rem,
+    transparent 54rem
+  );
+  animation: wellen-zug 97s linear infinite reverse;
+}
+
+@keyframes wellen-zug {
+  to {
+    transform: translate3d(34rem, 0, 0);
+  }
+}
+
+/* Still, wo Bewegung nicht erwuenscht oder nicht bezahlbar ist. Die
+   Baender bleiben stehen, der Fuss sieht unveraendert aus. */
+@media (prefers-reduced-motion: reduce) {
+  .wellenfeld::before,
+  .wellenfeld::after {
+    animation: none;
+  }
+}
+
+html[data-perf='low'] .wellenfeld::before,
+html[data-perf='low'] .wellenfeld::after {
+  animation: none;
+}
+
+/* Fixed header and hero share the same safe-area-aware clearance, even on short displays. */
+:root { --site-header-height: calc(84px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 600px) { :root { --site-header-height: calc(76px + env(safe-area-inset-top, 0px)); } }
+[data-hero="stage"] { padding-top: calc(var(--site-header-height) + 24px); }
+
+/* Liquid Glass (components/glass). Until the WebGL glass has drawn, and wherever
+   it is not loaded (no WebGL2, Save-Data, data-perf=low), these hosts keep a
+   plain surface in the same shape. Once ready the glass layer makes their own
+   background and border transparent. */
+[data-glass-host] { -webkit-tap-highlight-color: transparent; }
+.lg-button { color: #f0f0f2; }
+.lg-button:not([data-glass-ready]) {
+  background: #14151acc;
+  border: 1px solid #ffffff22;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.lg-button[data-glass-tone='light'] { color: #101115; }
+.lg-press { outline: none; cursor: pointer; }
+.lg-press:not([data-glass-ready]) { transition: transform .18s ease, border-color .2s ease; }
+.lg-press:not([data-glass-ready]):active { transform: scale(.96); }
+.lg-press:focus-visible { outline: 2px solid #c1a1e2; outline-offset: 3px; }
+.lg-popup:not([data-glass-ready]) {
+  background: #101115f0;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 22px 55px #0008;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-press:not([data-glass-ready]) { transition: none; }
 }

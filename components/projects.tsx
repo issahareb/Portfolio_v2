@@ -1,33 +1,78 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+
+
+
+import { Fragment } from 'react'
+import { ArrowUpRight, CodeXml, Plus } from 'lucide-react'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
-import { motion } from 'motion/react'
-import { Reveal, WordReveal } from './anim'
-import { useT } from './language-context'
-import { useNearViewport } from './use-near-viewport'
-import type { OrbProject } from './project-orbs'
+import { Reveal } from './anim'
+import { useLanguage, useT } from './language-context'
+import { EDITORIAL } from '@/lib/portfolio-editorial'
+import styles from './portfolio.module.css'
+import { PortfolioVideo } from './portfolio-video'
+import { taxiProject } from '@/lib/taxi-project'
+import { tensaProject } from '@/lib/tensa-project'
+import { CreativeSkills } from './creative-skills'
 
-const easeOut = [0.22, 1, 0.36, 1] as const
-
-const loadingFallback = (
-  <div className="absolute inset-0 grid place-items-center">
-    <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-      Loading constellation…
-    </span>
-  </div>
-)
-
-const ProjectOrbs = dynamic(() => import('./project-orbs'), {
-  ssr: false,
-  loading: () => loadingFallback,
-})
-
-const ProjectConstellationMobile = dynamic(() => import('./project-constellation-mobile'), {
-  ssr: false,
-  loading: () => loadingFallback,
-})
+/** Measured third-party audit of a deployed project, rendered as a spec
+ *  readout rather than a badge: the numbers are the point, and a badge would
+ *  read as a sticker the site awarded itself. The headline score is the one
+ *  large figure; the three sub-scores sit under it at label scale. Source and
+ *  crawl date are shown, not hidden — an unattributed number is a claim. */
+function ProjectAudit({ audit }: { audit: NonNullable<Project['audit']> }) {
+  const t = useT()
+  const { lang } = useLanguage()
+  const subScores = [
+    { label: t.projects.auditTech, value: audit.tech },
+    { label: t.projects.auditStructure, value: audit.structure },
+    { label: t.projects.auditContent, value: audit.content },
+  ]
+  return (
+    <div className="mt-6 border-t border-white/10 pt-5">
+      <div className="flex items-baseline gap-3">
+        <span className="text-4xl font-semibold tabular-nums tracking-tight text-blue">
+          {audit.onpage}%
+        </span>
+        <span className="font-label text-[12px] uppercase tracking-[0.18em] text-foreground/72">
+          {t.projects.auditOnpage}
+        </span>
+      </div>
+      <dl className="mt-4 grid grid-cols-3 gap-x-4 gap-y-1">
+        {subScores.map((s) => (
+          <div key={s.label}>
+            <dd className="text-lg font-semibold tabular-nums tracking-tight">
+              {s.value}%
+            </dd>
+            <dt className="font-label text-[13px] uppercase tracking-[0.14em] text-foreground/72">
+              {s.label}
+            </dt>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 font-label text-[12px] uppercase tracking-[0.16em] text-foreground/62">
+        {t.projects.auditSource}{' '}
+        <a
+          href={audit.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+        >
+          {audit.sourceName}
+        </a>{' '}
+        · {lang === 'de' ? 'Onpage: Stand 14.10.2026. Teilwerte:' : lang === 'es' ? 'On-page: actualizado el 14/10/2026. Otros valores:' : 'On-page: updated 14 October 2026. Other scores:'}{' '}
+        <time dateTime={audit.crawledOn}>
+          {new Date(audit.crawledOn).toLocaleDateString(lang ?? 'en', {
+            timeZone: 'UTC',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+          })}
+        </time>
+      </p>
+    </div>
+  )
+}
 
 type Project = {
   name: string
@@ -45,6 +90,8 @@ type Project = {
   video?: string
   /** Playback speed multiplier for `video` — defaults to 1 (normal speed). */
   videoPlaybackRate?: number
+  /** Seconds the muted preview skips (see PortfolioVideo). */
+  videoPreviewFrom?: number
   stack: string[]
   status: string
   featured?: boolean
@@ -52,6 +99,20 @@ type Project = {
   hobby?: boolean
   liveUrl?: string
   githubUrl?: string
+  /** Third-party audit of the *deployed* site. Only ever set from a real
+   *  report — the point of showing figures at all is that they are measured
+   *  rather than claimed (DESIGN.md §1), so the source and crawl date are
+   *  part of the data, not decoration. */
+  audit?: {
+    onpage: number
+    tech: number
+    structure: number
+    content: number
+    /** ISO date of the crawl the figures come from. */
+    crawledOn: string
+    sourceName: string
+    sourceUrl: string
+  }
 }
 
 /** Structural fields only — name, media, stack, links. The translatable
@@ -65,11 +126,13 @@ type ProjectMeta = Pick<
   | 'orbImage'
   | 'video'
   | 'videoPlaybackRate'
+  | 'videoPreviewFrom'
   | 'stack'
   | 'featured'
   | 'hobby'
   | 'liveUrl'
   | 'githubUrl'
+  | 'audit'
 >
 
 const PROJECT_META: ProjectMeta[] = [
@@ -79,409 +142,157 @@ const PROJECT_META: ProjectMeta[] = [
     video: '/videos/guardiangrid.mp4',
     stack: ['React', 'Bungie API', 'OAuth2', 'Node.js', 'Cloudflare'],
     featured: true,
-    liveUrl: 'https://guardiangrid.io',
+  },
+  {
+    name: 'Hareb Digital',
+    image: '/videos/hareb-digital-final.jpg',
+    video: '/videos/hareb-digital-final.mp4',
+    // The recording opens on white "Welcome to my Portfolio" title cards, which in
+    // the card read as an empty white box. 4.23 s is the first keyframe after them.
+    videoPreviewFrom: 4.23,
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SEO / AEO'],
+    featured: true,
+    liveUrl: 'https://hareb.digital/',
   },
   {
     name: 'TaxiBB Essen',
     image: '/projects/taxibb.png',
+    orbImage: '/projects/orb-textures/taxibb.webp',
     video: '/videos/taxibb.mp4',
     videoPlaybackRate: 1.6,
     stack: ['React', 'PostgreSQL', 'Drizzle ORM', 'Resend', 'JSON-LD'],
-    liveUrl: 'https://taxibbessen.de',
+    liveUrl: taxiProject.url,
+    githubUrl: 'https://github.com/issahareb/Taxibbessen',
+    audit: {
+      onpage: 99,
+      tech: 99,
+      structure: 97,
+      content: 80,
+      crawledOn: '2026-07-28',
+      sourceName: 'seobility.net',
+      sourceUrl: 'https://www.seobility.net',
+    },
+  },
+  {
+    name: tensaProject.name,
+    image: tensaProject.image,
+    video: tensaProject.video,
+    stack: ['WebGL', 'JavaScript', 'Node.js'],
+    liveUrl: tensaProject.url,
   },
   {
     name: 'StudyForge',
-    orbImage: '/projects/studyforge.png',
+    orbImage: '/projects/orb-textures/studyforge.webp',
     stack: ['React', 'Tailwind CSS', 'TypeScript', 'AI Pipelines'],
     hobby: true,
   },
   {
     name: 'Team Operations Suite',
-    orbImage: '/projects/teamops.png',
+    orbImage: '/projects/orb-textures/teamops.webp',
     stack: ['React', 'Node.js', 'PostgreSQL', 'Zod'],
     hobby: true,
   },
   {
     name: 'Automation Systems',
-    orbImage: '/projects/automation.png',
+    orbImage: '/projects/orb-textures/automation.webp',
     stack: ['Python', 'Node.js', 'Telegram API', 'Webhooks', 'VPS'],
   },
   {
     name: 'Bewerbungsbot',
-    orbImage: '/projects/bewerbungsbot.png',
+    orbImage: '/projects/orb-textures/bewerbungsbot.webp',
     stack: ['React', 'Express', 'PostgreSQL', 'Drizzle ORM', 'OpenAI', 'Zod'],
     hobby: true,
+    githubUrl: 'https://github.com/issahareb/Bewerbungsbot',
   },
 ]
 
-/** Shared inner content for the project detail view — media, name,
- *  tagline/status, description, stack, and live/GitHub links where they
- *  exist. Used by both the docked side panel (desktop/tablet) and the
- *  full-screen modal (mobile). */
-function ProjectDetailContent({ project }: { project: Project }) {
+/** The written substance of a project — description, stack and status.
+ *  Rendered inside the gallery's detail card under the screenshot, so
+ *  nothing that the old docked panel carried is lost in the move. */
+function ProjectExtras({ project }: { project: Project }) {
   const t = useT()
   return (
     <>
-      {project.image || project.video ? (
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          {project.video ? (
-            <video
-              key={project.video}
-              ref={(el) => {
-                if (el) el.playbackRate = project.videoPlaybackRate ?? 1
-              }}
-              src={project.video}
-              poster={project.image}
-              muted
-              loop
-              autoPlay
-              playsInline
-              aria-label={`${project.name}: ${project.tagline}`}
-              className="absolute inset-0 h-full w-full object-cover object-top"
-            />
-          ) : (
-            <Image
-              src={project.image || '/placeholder.svg'}
-              alt={`${project.name}: ${project.tagline}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 42rem"
-              className="object-cover"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-          <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
-            <span className="min-w-0 truncate text-white/70">{project.tagline}</span>
-            <span className="shrink-0 text-blue">{project.status}</span>
-          </div>
-        </div>
-      ) : (
-        <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] px-5 py-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-purple">
-            {project.hobby ? t.projects.hobbyProject : project.status}
-          </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            {project.tagline}
-          </span>
-        </div>
-      )}
-
-      <div className="px-5 pb-6 pt-5 sm:px-7">
-        <h3 className="text-3xl font-semibold tracking-tight">{project.name}</h3>
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-          {project.description}
-        </p>
-        <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground/80">
-          {project.stack.join(' · ')}
-        </p>
-        {(project.liveUrl || project.githubUrl) && (
-          <div className="mt-5 flex flex-wrap gap-3">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-blue/15 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-blue transition-colors hover:bg-blue/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-              >
-                {t.projects.liveProject}
-              </a>
-            )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-white/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {t.projects.github}
-              </a>
-            )}
-          </div>
-        )}
-      </div>
+      <p className="mt-3 max-w-[52ch] text-pretty text-[17px] leading-[1.6] text-foreground/80">
+        {project.description}
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {project.stack.map((tech) => (
+          <li
+            key={tech}
+            className="rounded-full border border-white/10 px-3 py-1 font-label text-[12px] uppercase tracking-[0.13em] text-foreground/72"
+          >
+            {tech}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 font-label text-[12px] uppercase tracking-[0.2em] text-purple/80">
+        {project.hobby ? t.projects.hobbyProject : project.status}
+      </p>
+      {project.audit && <ProjectAudit audit={project.audit} />}
     </>
   )
 }
 
-/** Escape closes, scroll locks, and — while the dialog is open — focus is
- *  trapped inside it (Tab/Shift+Tab cycle through its own focusable
- *  elements only) and moved onto its first focusable element. On close,
- *  focus returns to whatever had it before the dialog opened (the orb or
- *  card that triggered it), instead of being lost to the document body. */
-function useModalA11y(containerRef: React.RefObject<HTMLElement | null>, onClose: () => void) {
-  useEffect(() => {
-    const lenisWin = window as unknown as { __lenis?: { stop: () => void; start: () => void } }
-    lenisWin.__lenis?.stop()
-    const previouslyFocused = document.activeElement as HTMLElement | null
-
-    const focusableSelector =
-      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-    const getFocusable = () =>
-      containerRef.current
-        ? Array.from(containerRef.current.querySelectorAll<HTMLElement>(focusableSelector))
-        : []
-
-    const raf = requestAnimationFrame(() => {
-      const focusables = getFocusable()
-      ;(focusables[0] ?? containerRef.current)?.focus()
-    })
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-        return
-      }
-      if (e.key !== 'Tab') return
-      const items = getFocusable()
-      if (items.length === 0) return
-      const first = items[0]
-      const last = items[items.length - 1]
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      cancelAnimationFrame(raf)
-      lenisWin.__lenis?.start()
-      window.removeEventListener('keydown', onKey)
-      previouslyFocused?.focus()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-}
-
-/** Full-screen modal — used on mobile, where a docked side panel wouldn't
- *  leave enough room to be useful. Clicking the backdrop or Escape closes. */
-function ProjectDetailModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  const t = useT()
-  const containerRef = useRef<HTMLDivElement>(null)
-  useModalA11y(containerRef, onClose)
-  return (
-    <div
-      className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-black/70 p-6 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        ref={containerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={project.name}
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-        className="glass relative w-full max-w-2xl overflow-hidden rounded-3xl p-2 focus:outline-none"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t.projects.close}
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white/80 transition-colors hover:bg-black/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          &times;
-        </button>
-        <ProjectDetailContent project={project} />
-      </div>
-    </div>
-  )
-}
-
-/** Docked side panel — used on desktop/tablet, where the constellation
- *  stays visible (dimmed) to its left instead of being fully hidden behind
- *  a detached popup. Lives inside the gallery's own relatively-positioned
- *  container, not a page-level fixed overlay. */
-function ProjectDetailPanel({ project, onClose }: { project: Project; onClose: () => void }) {
-  const t = useT()
-  const containerRef = useRef<HTMLDivElement>(null)
-  useModalA11y(containerRef, onClose)
-  return (
-    <motion.div
-      ref={containerRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={project.name}
-      tabIndex={-1}
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.55, ease: easeOut }}
-      className="glass absolute inset-y-3 right-3 z-30 w-[min(26rem,44%)] overflow-y-auto rounded-2xl focus:outline-none"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label={t.projects.close}
-        className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white/80 transition-colors hover:bg-black/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        &times;
-      </button>
-      <ProjectDetailContent project={project} />
-    </motion.div>
-  )
-}
-
-type Tier = 'mobile' | 'tablet' | 'desktop'
-
-function useTier(): Tier {
-  const [tier, setTier] = useState<Tier>('desktop')
-  useEffect(() => {
-    const mobileQ = window.matchMedia('(max-width: 767px)')
-    const tabletQ = window.matchMedia('(min-width: 768px) and (max-width: 1023px)')
-    const update = () => setTier(mobileQ.matches ? 'mobile' : tabletQ.matches ? 'tablet' : 'desktop')
-    update()
-    mobileQ.addEventListener('change', update)
-    tabletQ.addEventListener('change', update)
-    return () => {
-      mobileQ.removeEventListener('change', update)
-      tabletQ.removeEventListener('change', update)
-    }
-  }, [])
-  return tier
-}
-
 export function Projects() {
   const t = useT()
+  const { lang } = useLanguage()
+  const editorial = EDITORIAL[lang]
+  const tensa = tensaProject.copy[lang]
+  const summaries: Record<string, string> = editorial.summaries
   const PROJECTS: Project[] = PROJECT_META.map((m) => ({
     ...m,
-    ...(t.projects.projects[m.name] ?? {
+    ...(m.name === tensaProject.name ? { ...tensa, tagline: tensa.status } : t.projects.projects[m.name] ?? {
       category: '',
       tagline: '',
       description: '',
       status: '',
     }),
   }))
-  const [expanded, setExpanded] = useState<string | null>(null)
-  const expandedProject = PROJECTS.find((p) => p.name === expanded) ?? null
-  const tier = useTier()
-  // The 3D constellation is the heaviest thing on the page after Lukas —
-  // don't create its WebGL context until the gallery is actually close to
-  // scrolling into view, rather than the moment the page hydrates.
-  const { ref: constellationRef, near: constellationNear } = useNearViewport<HTMLDivElement>()
-
-  const orbProjects: OrbProject[] = PROJECTS.map((p) => ({
-    name: p.name,
-    category: p.category,
-    tagline: p.tagline,
-    status: p.status,
-    stack: p.stack,
-    hobby: p.hobby,
-    image: p.orbImage ?? p.image,
-  }))
-
+  const featured = ['TaxiBB Essen', 'Hareb Digital', 'GuardianGrid', tensaProject.name].map(name => PROJECTS.find(p => p.name === name)!)
+  const actionCopy = {
+    de: { studio: 'Studio besuchen', website: 'Website ansehen', code: 'Code ansehen' },
+    en: { studio: 'Visit the studio', website: 'View website', code: 'View code' },
+    es: { studio: 'Visitar el estudio', website: 'Ver la web', code: 'Ver código' },
+  }[lang]
+  const links = (project: Project) => <div className={styles.projectLinks}>
+    {project.name === taxiProject.name && <a className={styles.projectAction} href={taxiProject.caseStudyUrl} hrefLang="de"><span>{taxiProject.caseStudyLink[lang]}</span><ArrowUpRight size={20} aria-hidden /></a>}
+    {project.name === tensaProject.name && <a className={styles.projectAction} href={tensaProject.caseStudyUrl}><span>{tensa.caseStudyLink}</span><ArrowUpRight size={20} aria-hidden /></a>}
+    {project.liveUrl && <a className={styles.projectAction} href={project.liveUrl} target="_blank" rel="noreferrer"><span>{project.name === 'Hareb Digital' ? actionCopy.studio : project.name === tensaProject.name ? tensa.link : actionCopy.website}</span><ArrowUpRight size={20} aria-hidden /></a>}
+    {project.githubUrl && <a className={styles.codeAction} href={project.githubUrl} target="_blank" rel="noreferrer"><CodeXml size={16} aria-hidden />{actionCopy.code}</a>}
+  </div>
   return (
-    <section id="work" className="relative mx-auto max-w-7xl px-6 py-32">
-      <div className="mb-16 flex flex-col gap-4">
-        <Reveal>
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-blue">
-            {t.projects.kicker}
-          </span>
-        </Reveal>
-        <WordReveal
-          as="h2"
-          text={t.projects.heading}
-          className="max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl"
-        />
-        <Reveal delay={0.1}>
-          <p className="max-w-xl text-pretty text-muted-foreground">
-            {t.projects.subtitle}
-          </p>
-        </Reveal>
+    <section id="work" className={styles.work} aria-labelledby="work-heading">
+      <Reveal className={`portfolio-intro ${styles.sectionIntro}`}>
+        <p className={styles.eyebrow}>{t.projects.kicker}</p>
+        <h2 id="work-heading">{t.projects.heading}</h2><p>{t.projects.subtitle}</p>
+      </Reveal>
+      <div className={`portfolio-projects ${styles.featuredWork}`}>
+        {featured.map(project => <Fragment key={project.name}><Reveal y={24}>
+          <article className={styles.projectFeature} data-project={project.name} id={project.name === tensaProject.name ? 'tensa' : project.name === taxiProject.name ? 'taxi-bb-essen' : undefined}>
+            <div className={`portfolio-project-header ${styles.projectHeading}`}>
+              <div><p className={styles.projectCategory}>{project.category}</p><h3>{project.name}</h3></div>
+              <p className={styles.projectStatus}>{project.status}</p>
+            </div>
+            <div className={styles.projectPreview}>
+              <div className={styles.mediaSurface}>
+                {project.video ? <PortfolioVideo src={project.video} poster={project.image} label={`${project.name} — ${project.tagline}`} playbackRate={project.videoPlaybackRate} previewFrom={project.videoPreviewFrom} /> :
+                  <Image src={project.image!} alt={`${project.name} — ${project.tagline}`} width={1200} height={800} sizes="(min-width: 1024px) 1100px, 100vw" />}
+              </div>
+            </div>
+            <div className={`portfolio-project-info ${styles.projectContent}`}>
+              <div><p className={styles.projectSummary}>{summaries[project.name] ?? project.description}</p>{links(project)}</div>
+              <details className={styles.projectDetails}>
+                <summary>{editorial.details}<Plus size={18} aria-hidden /></summary>
+                <ProjectExtras project={project} />
+                {project.name === 'Hareb Digital' && <Image src="/projects/hareb-digital.png" alt="Hareb Digital — Desktop" width={1440} height={960} sizes="(min-width: 1024px) 440px, 100vw" className="mt-6 rounded-xl" />}
+              </details>
+            </div>
+          </article>
+          </Reveal>
+        </Fragment>)}
       </div>
-
-      {/* Interactive constellation on desktop/tablet; a horizontal
-          scroll-snap card row on mobile (no free-floating physics there —
-          see project-constellation-mobile.tsx). A soft ambient glow +
-          stronger border give the section presence of its own so it
-          doesn't blend into the surrounding page. */}
-      <div
-        ref={constellationRef}
-        className="relative h-[560px] w-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] shadow-[0_0_140px_-40px_rgba(167,139,250,0.4)] sm:h-[640px]"
-      >
-        {tier !== 'mobile' && !expandedProject && (
-          <span className="pointer-events-none absolute right-4 top-4 z-10 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
-            {t.projects.dragHint}
-          </span>
-        )}
-        {/* radial light behind the GuardianGrid hub, a barely-visible
-            technical grid, and an inset vignette — spatial depth without
-            competing with the nodes themselves */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(45% 50% at 50% 42%, color-mix(in oklch, var(--purple) 18%, transparent), transparent 70%)',
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,0.5) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,0.5) 39px 40px)',
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 [box-shadow:inset_0_0_120px_30px_rgba(0,0,0,0.55)]"
-        />
-        <div className="absolute inset-0 touch-pan-y md:touch-none">
-          {!constellationNear
-            ? loadingFallback
-            : tier === 'mobile'
-              ? <ProjectConstellationMobile projects={orbProjects} onExpand={setExpanded} />
-              : <ProjectOrbs projects={orbProjects} expandedName={expanded} onExpand={setExpanded} />}
-        </div>
-        {expandedProject && tier !== 'mobile' && (
-          <>
-            <div
-              className="absolute inset-0 z-20"
-              onClick={() => setExpanded(null)}
-            />
-            <ProjectDetailPanel project={expandedProject} onClose={() => setExpanded(null)} />
-          </>
-        )}
-      </div>
-
-      {expandedProject && tier === 'mobile' && (
-        <ProjectDetailModal project={expandedProject} onClose={() => setExpanded(null)} />
-      )}
-
-      {/* Full register — the credits roll */}
-      <div className="mt-24">
-        <Reveal>
-          <div className="mb-8 flex items-center gap-4">
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-purple">
-              {t.projects.registerLabel}
-            </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-purple/30 to-transparent" />
-          </div>
-        </Reveal>
-        <ul className="divide-y divide-white/5">
-          {t.projects.register.map((r, i) => (
-            <motion.li
-              key={r.name}
-              className="group grid gap-1 py-4 transition-colors hover:bg-white/[0.02] sm:grid-cols-[1.4fr_1fr_1fr] sm:items-baseline sm:gap-6 sm:px-3"
-              initial={{ opacity: 0, y: 16, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
-              transition={{ duration: 0.9, delay: i * 0.03, ease: easeOut }}
-            >
-              <span className="font-medium tracking-tight text-foreground">
-                {r.name}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                {r.category}
-              </span>
-              <span className="font-mono text-xs text-purple/80">
-                {r.status}
-              </span>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
+      <CreativeSkills />
     </section>
   )
 }

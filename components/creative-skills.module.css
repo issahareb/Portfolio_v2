@@ -1,0 +1,122 @@
+.section {
+  padding-top: clamp(88px, 10vw, 150px);
+  scroll-margin-top: 110px;
+}
+.intro {
+  max-width: 850px;
+  margin-bottom: 44px;
+}
+.label,
+.caption {
+  color: #bda9ec;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.label {
+  margin-bottom: 22px;
+}
+.intro h2 {
+  font-family: var(--font-heading-face), sans-serif;
+  color: #f1eee9;
+  font-size: clamp(40px, 5.4vw, 76px);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.intro > p:last-child {
+  color: #b6bdcb;
+  font-size: 20px;
+  line-height: 1.7;
+  max-width: 58ch;
+  margin-top: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  perspective: 1200px;
+}
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff09, #ffffff02);
+  box-shadow: inset 0 1px 0 #ffffff18;
+}
+.cardCopy {
+  padding: 0 clamp(24px, 3vw, 40px) 36px;
+}
+.card h3 {
+  margin-top: 14px;
+  font-family: var(--font-heading-face), sans-serif;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.12;
+  font-weight: 500;
+  color: #edeaf5;
+}
+.card p {
+  color: #b4bdcd;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 43ch;
+}
+.tools {
+  color: #cbc2dc;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: 32px;
+  max-width: 65ch;
+}
+.closing {
+  color: #959eaf;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.visual {
+  position: relative;
+  height: clamp(240px, 23vw, 310px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #805dd942, transparent 70%);
+}
+.visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#bdc7fc40 0.75px, transparent 0.9px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse, black 15%, transparent 76%);
+}
+.visual canvas {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+}
+.number {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  font-size: 12px;
+  color: #bfb3d5;
+  letter-spacing: 0.16em;
+}
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .intro > p:last-child {
+    font-size: 19px;
+  }
+  .visual {
+    height: clamp(204px, 58vw, 280px);
+  }
+  .number {
+    top: 16px;
+    right: 18px;
+  }
+}

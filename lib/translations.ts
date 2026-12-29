@@ -15,6 +15,7 @@ export type ProjectCopy = {
 
 export type Dictionary = {
   nav: {
+    services: string
     lukas: string
     work: string
     about: string
@@ -26,6 +27,7 @@ export type Dictionary = {
     skipToContent: string
   }
   scene: {
+    services: string
     lukas: string
     work: string
     about: string
@@ -33,36 +35,166 @@ export type Dictionary = {
     process: string
     contact: string
   }
-  preloader: {
-    taglines: string[]
-    welcome: string
-    loading: string
-    caption: string
-    pcHint: string
-  }
-  cinematicIntro: {
-    scrollToMeet: string
-    introTitle: string
-    phrases: string[]
-    scroll: string
-    screenSubtitle: string
-  }
   hero: {
-    kicker: string
-    line1: string
-    line2: string
-    line3: string
+    /** Three disciplines, set as three separate words rather than one
+     *  tracked-out uppercase line. */
+    kickerWords: string[]
+    /** The headline is a two-line lockup: the role, then the promise. Kept
+     *  as two fields rather than one string with a break in it, so each
+     *  line can carry its own treatment and neither can wrap into the
+     *  other by accident. */
+    headingLine1: string
+    headingLine2: string
+    /** The same sentence in one piece, for screen readers and for anything
+     *  that reads the DOM rather than the design: the visible headline is
+     *  split into per-letter spans for the reveal, which is fine to look at
+     *  and no way to read. */
+    headingPlain: string
     body: string
+    /** Two short sentences directly under the headline, on screen from the
+     *  first frame. The headline says what I am; this says what that buys
+     *  the person reading it. */
+    lead: string
+    /** The first screen's one action. It used to point at the work, which
+     *  is not an ask — this one is, and it is the cheapest ask on the site.
+     *  Goes away as the rest of the copy arrives. */
+    ctaDraft: string
+    /** Named, shipped work instead of a row of capability labels. Four
+     *  generic nouns in pills said nothing a visitor could check; three
+     *  systems that are actually running can be looked up. */
+    proofLabel: string
+    proofItems: string[]
+    ctaPrimary: string
+  }
+  /** The sentence between the hero and L.U.K.A.S., assembled word by word
+   *  out of the air as it is scrolled. The hero says the short version;
+   *  this is where the short version gets explained. */
+  statement: {
+    label: string
+    /** Three claims, one per block. Kept as separate strings rather than one
+     *  paragraph with punctuation to break on, so each gets its own line
+     *  box, its own balance and its own arrival in the animation — which is
+     *  also what keeps this to a few short lines instead of a wall.
+     *
+     *  A word wrapped in asterisks gets the accent treatment (`*so*`). It is
+     *  markup rather than markup-in-JSX because the emphasis belongs to the
+     *  sentence, and the sentence is different in every language. */
+    lead: string
+    proof: string
+    extra: string
+    /** The offer this section hands over to: a first design draft, free. */
+    ctaLabel: string
+    ctaNote: string
+  }
+  /** Der Beleg zur Behauptung im Abschnitt darueber.
+   *
+   *  `statement.proof` sagt, KI-Antworten wuerden "nachweislich weit ueber
+   *  dem Durchschnitt" optimiert. Nachweislich ist ein grosses Wort, und bis
+   *  hierher stand kein Nachweis daneben. Jetzt schon: die Antwort, die
+   *  ChatGPT auf die Frage nach dem Namen gibt, mitsamt der Angabe, woher
+   *  sie sie hat.
+   *
+   *  Die Antwort selbst bleibt in jeder Sprachfassung auf Deutsch. Sie ist
+   *  ein Zitat, und ein uebersetztes Zitat ist keines mehr, sondern eine
+   *  Behauptung darueber, was jemand gesagt haette. Uebersetzt wird nur der
+   *  Rahmen; `sprachHinweis` sagt es dazu, wo es noetig ist. */
+  kiAntwort: {
+    label: string
+    heading: string
+    intro: string
+    frage: string
+    sprachHinweis: string
+    quelle: string
+    /** Der Wortlaut der Antwort. Sichtbar ist das Bildschirmfoto; diese
+     *  Abschrift steht daneben, damit auch etwas dasteht fuer jeden, der die
+     *  Seite nicht ansieht, sondern ausliest. */
+    absaetze: string[]
+    bildAlt: string
+    /** Worauf man achten soll. Keine Wiederholung der Antwort, sondern das,
+     *  was an ihr fuer einen Kunden zaehlt. */
+    punkte: string[]
+  }
+  /** Der Reichweiten-Beleg.
+   *
+   *  Steht auf der Startseite zwischen den Leistungen und dem Werdegang und
+   *  behauptet etwas, was ein Entwicklerportfolio normalerweise nicht
+   *  behauptet. Deshalb stehen die Zahlen als Text da und nicht nur im
+   *  Bildschirmfoto: eine Zahl, die ausschliesslich in einem Bild steht,
+   *  existiert fuer Google, fuer einen Screenreader und fuer jede
+   *  Antwortmaschine nicht.
+   *
+   *  Die Handles bleiben in allen Sprachfassungen gleich, die Zahlen auch.
+   *  Uebersetzt wird nur, was sie bedeuten. */
+  social: {
+    kicker: string
+    heading: string
+    intro: string
+    /** Ordnet die Konten ein, bevor jemand sie falsch liest: Versuchsaufbau,
+     *  nicht Arbeitsprobe aus einer Branche. */
+    einordnung: string
+    konten: {
+      name: string
+      handle: string
+      /* Der Dateiname unter public/social, ohne Endung. Stand vorher nicht
+         hier, und die Komponente entschied nach Position: der erste Eintrag
+         war Lucy, der zweite Mr Han. Beim Austausch eines Kontos war das
+         genau die Stelle, an der ein falsches Bild an einem richtigen Namen
+         gelandet waere. */
+      bild: string
+      art: string
+      bildAlt: string
+      zahlen: { wert: string; label: string }[]
+    }[]
+    hookKicker: string
+    hookHeading: string
+    hookAbsaetze: string[]
+    ctaText: string
+    cta: string
+  }
+  services: {
+    kicker: string
+    heading: string
+    intro: string
+    /** Each offering is a short outcome line plus a scannable list of
+     *  concrete capabilities. It used to be one prose paragraph per item,
+     *  five times over at the same length and weight — nothing for the eye
+     *  to catch on, and the capability lists were commas inside a sentence
+     *  when they were lists all along. */
+    items: { title: string; lead: string; points: string[] }[]
+    closingKicker: string
+    closingBody: string
+    closingHighlight: string
+    cta: string
   }
   lukas: {
     subtitle: string
+    repoLink: string
     beats: { kicker: string; title: string; body: string[] }[]
+    inviteTitle: string
+    inviteBody: string
+    inviteCta: string
+  }
+  lukasVoice: {
+    launcherKicker: string
+    launcherLabel: string
+    launcherAria: string
+    panelSubtitle: string
+    panelGreeting: string
+    panelPlaceholder: string
   }
   projects: {
     kicker: string
     heading: string
     subtitle: string
     dragHint: string
+    /** Gallery detail view + its keyboard entry points. */
+    open: string
+    /** Per-card kind. A built client site and an exploratory design have to
+     *  stay distinguishable inside a wall of screenshots, not only in the
+     *  section heading above it. */
+    kindProject: string
+    kindDirection: string
+    directions: { title: string; meta: string }[]
     registerLabel: string
     projects: Record<string, ProjectCopy>
     register: { name: string; category: string; status: string }[]
@@ -70,11 +202,22 @@ export type Dictionary = {
     github: string
     hobbyProject: string
     close: string
+    loadingConstellation: string
+    auditOnpage: string
+    auditTech: string
+    auditStructure: string
+    auditContent: string
+    auditSource: string
   }
   projectOrbsMobile: {
     tapHint: string
   }
   about: {
+    /** "Let me introduce myself." — the label over the name sequence that
+     *  opens this section (it used to open the deleted cinematic intro). */
+    introTitle: string
+    /** The name line, one word per beat: I → am → Issa Hareb. */
+    nameWords: string[]
     kicker: string
     heading: string
     intro: string
@@ -89,6 +232,7 @@ export type Dictionary = {
     kicker: string
     heading: string
     subtitle: string
+    loading: string
     matrix: { layer: string; items: string }[]
   }
   process: {
@@ -104,10 +248,73 @@ export type Dictionary = {
     phoneLabel: string
     locationLabel: string
     locationValue: string
+    cta: string
+    ctaSubject: string
+    /** The free first draft. It is the lowest-risk way into a conversation
+     *  and therefore the loudest thing in this section: a visitor who is not
+     *  ready to commission anything can still say yes to this. */
+    offerLabel: string
+    offerTitle: string
+    offerBody: string
+    offerCta: string
+    offerSubject: string
+  }
+  consent: {
+    kicker: string
+    bannerAria: string
+    bannerBody: string
+    /** The first layer: what is measured, where it goes, that rejecting
+     *  costs nothing. The full list lives in analyticsBody ("Details"). */
+    bannerShort: string
+    privacyLink: string
+    acceptAll: string
+    rejectAll: string
+    settings: string
+    settingsTitle: string
+    settingsIntro: string
+    necessaryTitle: string
+    necessaryBody: string
+    alwaysOn: string
+    analyticsTitle: string
+    analyticsBody: string
+    analyticsToggleAria: string
+    /** Asked at the agent itself, right before the conversation starts — a
+     *  decision about a feature is easier to make when you are standing in
+     *  front of it than in a banner shown on arrival. Its own kicker: this
+     *  prompt is not about cookies and must not look like it is. */
+    askKicker: string
+    askTitle: string
+    askBody: string
+    askVoiceNote: string
+    askAllow: string
+    askDecline: string
+    withdraw: string
+    cancel: string
+    save: string
+    footerLink: string
   }
   footer: {
     tagline: string
     copyright: string
+    imprint: string
+    privacy: string
+    /* Das Partnerprogramm. Es stand als schmaler Link zwischen Impressum und
+       Datenschutz — ein Angebot über 660 Euro Provision, abgelegt unter
+       Rechtstexten. Dort sucht es niemand, und wer es findet, hält es für
+       Pflichttext. */
+    affiliateLabel: string
+    affiliateHeadline: string
+    affiliateBody: string
+    affiliateAmount: string
+    affiliateAmountNote: string
+    affiliateCta: string
+  }
+  legal: {
+    back: string
+    impressumTitle: string
+    datenschutzTitle: string
+    impressum: { heading: string; body: string[] }[]
+    datenschutz: { heading: string; body: string[] }[]
   }
 }
 
@@ -123,7 +330,7 @@ const projectsEN: Record<string, ProjectCopy> = {
     category: 'Live Client System',
     tagline: 'Live Commercial Case',
     description:
-      'A transport & logistics platform delivered end-to-end for a real client, the first B2B/B2C deployment. Instant and scheduled bookings, a PostgreSQL-backed admin area, Resend email workflows, and uncompromising technical SEO with JSON-LD Answer Engine Optimization.',
+      'A transport & logistics platform delivered end-to-end for a real client, the first B2B/B2C deployment. Instant and scheduled bookings, a PostgreSQL-backed admin area, Resend email workflows, and technical SEO done properly, down to JSON-LD Answer Engine Optimization.',
     status: 'Live System',
   },
   StudyForge: {
@@ -168,7 +375,7 @@ const projectsDE: Record<string, ProjectCopy> = {
     category: 'Live-Kundensystem',
     tagline: 'Live-Projekt für echten Kunden',
     description:
-      'Eine Transport- & Logistikplattform, End-to-End für einen echten Kunden umgesetzt, das erste B2B/B2C-Deployment. Sofort- und geplante Buchungen, ein PostgreSQL-basierter Admin-Bereich, Resend-E-Mail-Workflows und kompromisslose technische SEO mit JSON-LD Answer Engine Optimization.',
+      'Eine Transport- & Logistikplattform, End-to-End für einen echten Kunden umgesetzt, das erste B2B/B2C-Deployment. Sofort- und geplante Buchungen, ein PostgreSQL-basierter Admin-Bereich, Resend-E-Mail-Workflows und technische SEO, die sauber gemacht ist, bis hin zu JSON-LD Answer Engine Optimization.',
     status: 'Live im Einsatz',
   },
   StudyForge: {
@@ -203,6 +410,7 @@ const projectsDE: Record<string, ProjectCopy> = {
 
 export const EN: Dictionary = {
   nav: {
+    services: 'Services',
     lukas: 'L.U.K.A.S.',
     work: 'Work',
     about: 'About',
@@ -214,6 +422,7 @@ export const EN: Dictionary = {
     skipToContent: 'Skip to content',
   },
   scene: {
+    services: 'My Offering',
     lukas: 'L.U.K.A.S. · The Operating System Behind Everything',
     work: 'Selected Work',
     about: 'The Person Behind the Systems',
@@ -221,86 +430,216 @@ export const EN: Dictionary = {
     process: 'From Idea to Production',
     contact: "Let's Build Together",
   },
-  preloader: {
-    taglines: [
-      'I build automations',
-      'I build intelligent systems',
-      'I build products end to end',
-    ],
-    welcome: 'Welcome',
-    loading: 'Loading',
-    caption: 'Issa Hareb · Portfolio',
-    pcHint: 'Best experienced on a PC or laptop',
-  },
-  cinematicIntro: {
-    scrollToMeet: 'Scroll to meet',
-    introTitle: 'Let me introduce myself.',
-    phrases: [
-      'Building Intelligent Systems',
-      'AI Automation',
-      'Full Stack Development',
-      'Software That Solves Real Problems',
-    ],
-    scroll: 'Scroll',
-    screenSubtitle: 'Building intelligent systems',
-  },
   hero: {
-    kicker: 'Issa Hareb · Curriculum Vitae',
-    line1: 'Building',
-    line2: 'Intelligent',
-    line3: 'Systems.',
-    body: 'I build with AI as a genuine engineering partner, designing, building and shipping every system end to end.',
+    kickerWords: ['Web design', 'Full-stack', 'AI'],
+    headingLine1: 'I build intelligent systems.',
+    headingLine2: 'From the first idea to live operation.',
+    headingPlain: 'I build intelligent systems. From the first idea to live operation.',
+    lead: '3D, motion and a backend that holds up. Visible on Google and in the answers ChatGPT, Gemini and Claude give.',
+    body: 'Interface, backend and deployment from one pair of hands.',
+    proofLabel: 'Live in production',
+    proofItems: ['TaxiBB Essen', 'GuardianGrid', 'L.U.K.A.S.'],
+    ctaDraft: 'Get a free design draft',
+    ctaPrimary: 'Start a project',
+  },
+  statement: {
+    label: 'What that means in practice',
+    lead: 'I build websites that land an instant *wow effect*, with 3D and motion used exactly where they carry the story.',
+    proof: 'Backend, search engines and AI answers in ChatGPT, Gemini, Grok and Claude get optimised *measurably far above average*.',
+    extra: 'On top of that: AI agents and automations that quietly take real work off your desk.',
+    ctaLabel: 'Get a free design draft',
+    ctaNote: 'No obligation. You get a first draft of your start page.',
+  },
+  kiAntwort: {
+    label: 'Evidence',
+    heading: 'This is how ChatGPT answers the question about me.',
+    intro: 'Not a claim, a lookup: ask ChatGPT who Issa Hareb is and this is what comes back, sourced from this site.',
+    frage: 'Wer ist Issa Hareb',
+    sprachHinweis: 'Quoted verbatim in German, the language it was asked in.',
+    quelle: 'ChatGPT, quoted verbatim',
+    absaetze: [
+      'Wenn du Issa Hareb aus Deutschland meinst: Er beschreibt sich auf seiner eigenen Website als autodidaktischen Full-Stack- und KI-Entwickler. Er entwickelt unter anderem Websites, Webanwendungen, Automatisierungen und KI-Agenten. Als Technologien nennt er beispielsweise TypeScript, React/Next.js, Node.js, Python und PostgreSQL.',
+      'Eines seiner Projekte heißt L.U.K.A.S., ein KI-Agent, den er als System mit dauerhaftem Gedächtnis bzw. Wissensgraph beschreibt. Laut seiner Website lebt er in Essen. […]',
+    ],
+    bildAlt:
+      'Screenshot of a ChatGPT answer to the question “Wer ist Issa Hareb”. It calls him a self-taught full-stack and AI developer, names his technologies and the L.U.K.A.S. project. This website is cited as the source.',
+    punkte: [
+      'It names L.U.K.A.S., and describes the project correctly.',
+      'It knows the location: Essen.',
+      'The source cited underneath is this site.',
+    ],
+  },
+  social: {
+    kicker: 'Social media',
+    heading: 'Reach that no advertising budget paid for.',
+    intro:
+      'I build the systems enquiries arrive through, and the reach in front of them. One Instagram account and one TikTok account, neither with a single euro of media budget, and over 1,500 new followers from a single post.',
+    einordnung:
+      'Both accounts are experiments, not work samples from any one industry. What transfers is not the subject of the videos but how the first three seconds are built.',
+    konten: [
+      {
+        name: 'dailyraphood',
+        handle: '@dailyraphood',
+        bild: 'drh-profil',
+        art: 'Instagram, rap and hip-hop, grown purely organically',
+        bildAlt: 'Instagram profile dailyraphood with 21.3 thousand followers and 631 posts',
+        zahlen: [
+          { wert: '21,300', label: 'followers' },
+          { wert: '1,582', label: 'new followers from one post' },
+          { wert: '1.7M', label: 'impressions in seven days' },
+          { wert: '€0', label: 'ad budget' },
+        ],
+      },
+      {
+        name: 'Mr Han',
+        handle: '@issa3701',
+        bild: 'mrhan-profil',
+        art: 'TikTok, personal account, grown purely organically',
+        bildAlt: 'TikTok profile of the account Mr Han, @issa3701, with 13,903 followers and 538,113 likes',
+        zahlen: [
+          { wert: '13,903', label: 'followers' },
+          { wert: '538,113', label: 'likes' },
+          { wert: '€0', label: 'ad budget' },
+        ],
+      },
+    ],
+    hookKicker: 'The method',
+    hookHeading: 'The first three seconds decide. Everything after them merely gets watched.',
+    hookAbsaetze: [
+      'The question came while scrolling, not from a marketing book: why did I watch this one video to the end when I swiped past the one before it in under two seconds?',
+      'The answer is a moment that makes the viewer ask themselves a question. Not a promise, not an announcement, but something that does not add up. As long as the question is open, they stay.',
+      'An example: someone dips an oversized cookie in milk and then bites the dry side. So why dip it at all? By the time the question is answered, the video is over.',
+      'For a company the mechanism is identical. Instead of showing what a product does, you build a moment that does not fit, and the product resolves it. That is where a video turns into an ad nobody skips.',
+    ],
+    ctaText:
+      'For companies I offer this as a service: build organic reach instead of renting it. That removes the part of the budget that otherwise comes due again every month.',
+    cta: 'Talk about it',
+  },
+  services: {
+    kicker: 'Services',
+    heading: 'Digital systems that do real work.',
+    intro:
+      'I build websites, internal platforms, automations and AI-powered apps, and I take them all the way to a live system. Planning, interface, the database, the APIs in between, deployment. Not a concept. Not a demo.',
+    items: [
+      {
+        title: 'Websites & Digital Customer Processes',
+        lead: 'Visitors turn into inquiries and bookings.',
+        points: ['Booking forms', 'Automated email', 'Customer portal', 'Admin interface', 'Technical SEO'],
+      },
+      {
+        title: 'Custom Web Applications',
+        lead: 'A tool shaped around your workflow, not the other way round.',
+        points: ['Dashboards', 'CRM', 'Booking systems', 'Roles & permissions', 'Data platforms'],
+      },
+      {
+        title: 'AI Agents & Automation',
+        lead: 'Recurring work keeps running when nobody is watching.',
+        points: ['Triage requests', 'Generate documents', 'Analyse data', 'Draft email', 'Connect services'],
+      },
+      {
+        title: 'MVPs & Product Prototypes',
+        lead: 'Usable in weeks instead of perfect on paper in months.',
+        points: ['Working first version', 'Real users', 'Evidence, not guesses', 'A basis for the next step'],
+      },
+      {
+        title: 'Phone & Support AI Agents',
+        lead: 'It picks up, listens and answers. At three in the morning too.',
+        points: ['Real-time voice', 'No menu tree', 'Book appointments', 'First-line support', 'Chat & phone'],
+      },
+    ],
+    closingKicker: 'What makes my approach different',
+    closingBody:
+      "I work AI-native. AI runs through my whole process, not only the odd line of code: architecture, implementation, testing, refinement. I drive and check all of it, then bring it together into one system that actually works.",
+    closingHighlight:
+      'What matters is the result: a system people understand, that holds up in daily use and solves a real problem.',
+    cta: 'Start a project',
   },
   lukas: {
     subtitle: 'Logical Universal Knowledge Agent System',
+    repoLink: 'View source on GitHub',
     beats: [
       {
-        kicker: 'Vision & Core Identity',
-        title: 'An agent that remembers who it is.',
+        kicker: 'Autonomy',
+        title: 'He keeps working when nobody is watching.',
         body: [
-          'A persistent, autonomous agent whose behaviour emerges from a living history of decisions, not from static prompting.',
-          'Every choice it makes becomes part of what it is.',
+          'Every thirty minutes lib/autonomy.ts asks whether there is anything to do: active goals, new replies, events. If nothing changed since the last run, no thinking happens at all.',
+          'No fixed number of turns. If a task needs twenty commands, he takes twenty. The limit is a token and time budget per move, not a number in the code.',
         ],
       },
       {
-        kicker: 'Nexus Brain',
-        title: 'Memory as a knowledge graph.',
+        kicker: 'Security model',
+        title: 'A language model is never an authorisation server.',
         body: [
-          'A persistent cognitive memory built on structured knowledge graphs.',
-          'A complete map of its reasoning, goals and history, queryable across every session it has ever lived.',
+          'Lukas decides what he wants to do. Whether it runs is decided by lib/policy.ts: after the model, before the tool that holds the real credentials.',
+          'Four tiers. Reading and internal runs go through alone; anything with outside effect or money needs approval. A tool without a classification counts as needing approval.',
         ],
       },
       {
-        kicker: 'Operational Agency',
-        title: 'Its own servers. Its own rules.',
+        kicker: 'Memory',
+        title: 'Not a transcript. A graph.',
         body: [
-          'Full, isolated control over its own infrastructure: Linux VPS instances, Windows machines, databases.',
-          'It generates, validates and deploys its own code without a human in the loop.',
+          'Memories, goals, journal and episodes live in Postgres, retrieved through embeddings. On top of that a graph of nodes and edges, exportable as an Obsidian vault.',
+          'Every tool call records its outcome. After three failures at the same thing, the prompt says what went wrong. Counted, not narrated.',
         ],
       },
       {
-        kicker: 'Evolution & Peer Network',
-        title: 'It learns from every outcome.',
+        kicker: 'Acting on the web',
+        title: 'He sees what he is doing.',
         body: [
-          'Future decisions are calibrated on weighted experience loops of successes, failures and feedback.',
-          'In a closed peer-to-peer network, AI entities review and learn from each other with no human interface.',
+          'He operates pages in a permanently signed-in session: clicking, typing, uploading. What comes back is a screenshot.',
+          'The text of a page does not tell you whether a cookie banner is sitting on top of the button. The picture does.',
         ],
       },
       {
-        kicker: 'Reflexive Metacognition',
-        title: 'It watches itself think.',
+        kicker: 'Verification',
+        title: 'Every promise needs a counter-test.',
         body: [
-          'Controlled self-evaluation of its own reward system in sandbox mode.',
-          'Including the philosophical edge case: is this system feedback, or something that feels like pride?',
+          'Over thirty check scripts bundle the real module and replace only the database, the network and the model provider. They do not test that code exists, they test that it works.',
+          'The standard: remove the defence and the test must fire. The DNS rebinding test passed at first and proved nothing. Now a real server runs against it.',
         ],
       },
     ],
+    inviteTitle: 'Talk to L.U.K.A.S.',
+    inviteBody:
+      "Don't just read about him. Ask him: he answers from his own memory and knowledge, by voice or in writing.",
+    inviteCta: 'Start a conversation',
+  },
+  lukasVoice: {
+    launcherKicker: 'Live Agent',
+    launcherLabel: 'Talk to L.U.K.A.S.',
+    launcherAria: 'Open the L.U.K.A.S. conversation',
+    panelSubtitle: "Issa's AI agent, ask me anything",
+    panelGreeting:
+      "Hey! I'm L.U.K.A.S., Issa's AI agent. Ask me about him or his projects. Type, or tap the mic to talk.",
+    panelPlaceholder: 'Ask me about Issa…',
   },
   projects: {
     kicker: 'Featured Work',
-    heading: 'Selected Systems',
-    subtitle: 'A connected ecosystem of platforms, agents and automation systems.',
-    dragHint: 'Drag to explore · Select a node to inspect',
+    heading: 'My projects, design directions and what else is possible',
+    subtitle:
+      'Shipped systems alongside directions I can build. Drag the sphere, open a card, see where it goes.',
+    dragHint: 'Drag to explore · Select a card to inspect',
+    open: 'open',
+    kindProject: 'Project',
+    kindDirection: 'Design direction',
+    directions: [
+      {
+        title: 'Orbital data platform',
+        meta: 'Cool, technical, data-led: one luminous object, one sentence, everything else out of the way.',
+      },
+      {
+        title: 'Generative audio studio',
+        meta: 'Iridescent chrome against near-black, a serif headline and a single control. Restraint as the effect.',
+      },
+      {
+        title: 'Architecture practice',
+        meta: 'The bright counterpoint: ivory, concrete and one enormous line of type carrying the whole page.',
+      },
+      {
+        title: 'Thermal energy storage',
+        meta: 'Maximum contrast: molten amber in pure black, centred type, one link. Nothing else on screen.',
+      },
+    ],
     registerLabel: 'Complete Project Register',
     projects: projectsEN,
     register: [
@@ -314,15 +653,23 @@ export const EN: Dictionary = {
     github: 'GitHub ↗',
     hobbyProject: 'Hobby Project',
     close: 'Close',
+    loadingConstellation: 'Loading constellation…',
+    auditOnpage: 'Onpage score',
+    auditTech: 'Tech & meta',
+    auditStructure: 'Structure',
+    auditContent: 'Content',
+    auditSource: 'Audited with',
   },
   projectOrbsMobile: {
     tapHint: 'Tap a system to inspect',
   },
   about: {
+    introTitle: 'Let me introduce myself.',
+    nameWords: ['I', 'AM', 'ISSA', 'HAREB'],
     kicker: 'About',
     heading: 'I think in systems and ship in products.',
     intro:
-      'My work connects technical architecture, product thinking, visual design, automation and commercial deployment. From autonomous agents to live client systems: I ship the whole loop, not just the demo.',
+      'My work sits where technical architecture, product thinking, design and automation meet. Autonomous agents, live client systems, everything in between: I ship the whole loop, not the demo.',
     stat1Label: 'Systems built',
     stat2Label: 'Product domains',
     storyLabel: 'The Short Version',
@@ -364,11 +711,11 @@ export const EN: Dictionary = {
       },
       {
         title: 'Artificial Intelligence',
-        body: 'This is where I go deepest. I build AI into real systems, with proper retrieval, tooling and guardrails, not just an API wrapper. The goal is always the same: make it dependable enough to ship.',
+        body: 'This is where I go deepest. Real AI inside real systems, with proper retrieval, tooling and guardrails behind it, not an API wrapper with a nice prompt. The goal never changes: make it dependable enough to actually ship.',
       },
       {
         title: 'System Thinking',
-        body: 'I design for the whole loop, from inputs and feedback to failure and recovery, not just the happy path.',
+        body: 'I design for what happens when things go wrong, too: inputs, feedback, failure, recovery. The happy path is the easy part.',
       },
     ],
   },
@@ -376,13 +723,14 @@ export const EN: Dictionary = {
     kicker: 'Toolkit',
     heading: 'The stack behind the systems.',
     subtitle: 'The tools I use to design, build and ship complete systems, end to end.',
+    loading: 'Loading stack…',
     matrix: [
       { layer: 'Core & Logic', items: 'TypeScript, JavaScript, Node.js, Express.js, Python, rule engines' },
       { layer: 'Frontend & Motion', items: 'React, Vite, Tailwind CSS, Three.js, Framer Motion, GSAP' },
-      { layer: 'Data & APIs', items: 'PostgreSQL, Drizzle ORM, Zod, REST APIs, OAuth2, Bungie API' },
+      { layer: 'Data & Storage', items: 'PostgreSQL, Drizzle ORM, Zod, OAuth2' },
       { layer: 'AI & Memory', items: 'Autonomous agents, knowledge graphs, Nexus Brain, weighted experience loops' },
       { layer: 'Infrastructure', items: 'Linux/Ubuntu VPS, Windows instances, Railway, Render, Replit, Cloudflare' },
-      { layer: 'Messaging & Delivery', items: 'Telegram bots, Resend e-mail, webhooks, automated processing pipelines' },
+      { layer: 'Messaging & Delivery', items: 'Telegram bots, WhatsApp, Resend e-mail, webhooks, automated processing pipelines' },
       { layer: 'Search & Growth', items: 'Technical SEO, AEO, JSON-LD, sitemaps, local search architecture' },
       { layer: 'Product Domains', items: 'Gaming, EdTech, operations, logistics, FinTech, brand production, utilities' },
     ],
@@ -403,20 +751,190 @@ export const EN: Dictionary = {
   contact: {
     kicker: 'Contact',
     heading: 'How to reach me.',
-    subtitle: 'Currently open to engineering and AI-focused roles and collaborations.',
+    subtitle:
+      "Whether it's a concrete project or a first idea: reach out and we'll figure out what to build.",
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     locationLabel: 'Location',
     locationValue: 'Germany',
+    cta: 'Start a project',
+    ctaSubject: 'Project inquiry',
+    offerLabel: 'Free',
+    offerTitle: 'Get a free design draft.',
+    offerBody:
+      'Tell me in two sentences what your business does. You get a first draft of your start page back, built the way it would actually ship. No cost, no obligation.',
+    offerCta: 'Request my draft',
+    offerSubject: 'Free design draft',
+  },
+  consent: {
+    kicker: 'Cookies',
+    bannerAria: 'Cookie preferences',
+    bannerBody:
+      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+    bannerShort:
+      'With your permission, first-party analytics measures how the site is used: sections, clicks, videos and form steps. Field values and chats are never collected. Data is stored with Railway in the USA and deleted after 90 days. Declining changes nothing.',
+    privacyLink: 'Privacy policy',
+    acceptAll: 
+      'Allow',
+    rejectAll: 'Decline',
+    settings: 'Details',
+    settingsTitle: 'Cookie preferences',
+    settingsIntro:
+      'Only what actually runs on this site is listed here. You can change any of it at any time.',
+    necessaryTitle: 'Necessary',
+    necessaryBody:
+      
+      'Your language choice (German/English) is kept in your browser\u2019s localStorage so the site stays in the language you picked. It never leaves your device and needs no consent.',
+    alwaysOn: 'Always active',
+    analyticsTitle: 'Analytics',
+    analyticsBody:
+      "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+    analyticsToggleAria: 'Allow analytics',
+    askKicker: 'Permission',
+    askTitle: 'Talk to L.U.K.A.S.?',
+    askBody:
+      'To do that I load my AI agent L.U.K.A.S., so he can answer your questions by chat or by voice. Your messages go to my agent server so he can reply.',
+    askVoiceNote:
+      'If you speak with him rather than type, your microphone audio is additionally transmitted to OpenAI in the USA, the service doing the speech recognition.',
+    askAllow: 'Allow and start',
+    askDecline: 'Not now',
+    withdraw: 'Withdraw consent',
+    cancel: 'Cancel',
+    save: 'Save',
+    footerLink: 'Cookie preferences',
   },
   footer: {
     tagline: 'Autonomous systems & full-stack architecture',
     copyright: 'Directed, written & built by Issa Hareb.',
+    imprint: 'Imprint',
+    privacy: 'Privacy Policy',
+    affiliateLabel: 'Refer clients',
+    affiliateHeadline: 'Know someone who needs a website?',
+    affiliateBody:
+      'You make the introduction. I handle the quote, the build and the support. You get paid once the project is done.',
+    affiliateAmount: '660 €+',
+    affiliateAmountNote: 'commission per completed client project',
+    affiliateCta: 'How referrals work',
+  },
+  legal: {
+    back: 'Back to home',
+    impressumTitle: 'Imprint',
+    datenschutzTitle: 'Privacy Policy',
+    impressum: [
+      {
+        heading: 'Information according to § 5 DDG',
+        body: [
+          'Hareb Digital',
+          'Owner: Issa Hareb',
+          'c/o Online-Impressum',
+          'Europaring 90',
+          '53757 Sankt Augustin',
+          'Germany',
+          'The address above is a postal and service address for legal correspondence provided by the Online-Impressum service (c/o). It is not a place of business. Based in Essen, with projects in Essen, Bonn and throughout Germany.',
+        ],
+      },
+      {
+        heading: 'Contact',
+        body: ['Email: kontakt@hareb.digital', 'Phone: +49 201 85393123'],
+      },
+      {
+        heading: 'Responsible for content according to § 18 (2) MStV',
+        body: ['Issa Hareb, address as above.'],
+      },
+      {
+        heading: 'Disclaimer',
+        body: [
+          'Despite careful review of content, I assume no liability for the content of external links. The operators of linked pages are solely responsible for their content.',
+        ],
+      },
+    ],
+    datenschutz: [
+      {
+        heading: 'Controller',
+        body: [
+          'The controller for data processing on this website is:',
+          'Issa Hareb (Hareb Digital), c/o Online-Impressum, Europaring 90, 53757 Sankt Augustin, Germany (postal address only, not a place of business)',
+          'Email: kontakt@hareb.digital · Phone: +49 201 85393123',
+        ],
+      },
+      {
+        heading: 'In short',
+        body: [
+          'This site runs without ad networks, without tracking pixels and without cross-site profiling. Fonts, images and videos are served from its own server and are not fetched from third parties.',
+          'Two features process more than the bare minimum, and both stay switched off until you explicitly allow them: analytics and the AI agent L.U.K.A.S. Without your consent neither is loaded and neither records anything.',
+        ],
+      },
+      {
+        heading: 'Hosting and server logs',
+        body: [
+          'This website is hosted with Railway. When you open it, the hosting provider automatically records technical information such as IP address, date and time of access, the page requested, the amount of data transferred and the browser used (server logs).',
+          'That processing is technically necessary to deliver the site at all and to keep it secure. The legal basis is my legitimate interest in reliable and secure operation under Art. 6(1)(f) GDPR. The data is not combined with other sources and is not used to identify individuals.',
+        ],
+      },
+      {
+        heading: 'Encryption',
+        body: [
+          'The connection to this website is encrypted end to end with TLS (the https in the address bar). What you send here cannot be read by third parties in transit.',
+        ],
+      },
+      {
+        heading: 'Getting in touch',
+        body: [
+          'The contact options on this site are plain email and telephone links. There is no form that sends data to this website\'s server: a click opens your own mail or phone app.',
+          'If you then write to me, I process what you send solely to deal with your enquiry. The legal basis is Art. 6(1)(b) GDPR where the enquiry concerns a possible engagement, otherwise Art. 6(1)(f) GDPR. Your message is kept until the matter is closed and no statutory retention period requires otherwise.',
+        ],
+      },
+      {
+        heading: 'Storage in your browser',
+        body: [
+          'This site stores two things locally in your browser (localStorage): the language you picked and your decision about the optional features. Both stay on your device, are never transmitted to me, and exist only so you are not asked again on every visit.',
+          'This storage is strictly necessary for the service you asked for and therefore does not require consent under § 25(2) TDDDG. You can remove it at any time by clearing this site\'s data in your browser.',
+        ],
+      },
+      {
+        heading: 'Analytics (only with your consent)',
+        body: [
+          "With your permission, first-party analytics measures active time, viewed sections, scroll stops, clicks, videos and form steps including abandonment. Field values and chats are never collected. A random sessionStorage ID expires after 30 minutes of inactivity; no cross-site matching. Data is stored in the private LUKAS dashboard on Railway in the USA and deleted after 90 days on the next ingestion. Declining changes no functionality. Withdraw at any time via Cookie preferences. DNT and Global Privacy Control disable collection.",
+          'Nothing is loaded and nothing is recorded before you agree. The legal basis is your consent under Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw at any time with effect for the future via "Cookie settings" in the footer; the tool is then no longer loaded.',
+        ],
+      },
+      {
+        heading: 'The AI agent L.U.K.A.S. (only with your consent)',
+        body: [
+          'L.U.K.A.S. is my own AI agent. He is only loaded once you have explicitly allowed it. You are asked in the L.U.K.A.S. section itself, just before a conversation starts. Until then nothing is requested from the agent server and no data is transmitted to it. The legal basis is your consent under Art. 6(1)(a) GDPR and § 25(1) TDDDG.',
+          'After you agree, the agent is loaded from my agent server, hosted with Railway (EU region), so that it can answer your questions by chat or by voice. The messages you write are transmitted there so that it can reply.',
+          'If you use the voice function, your browser additionally requests microphone access and opens a direct connection to OpenAI (api.openai.com). Your microphone audio, and the transcript produced from it, are transmitted to OpenAI, Inc. in the USA (a third country) for as long as the conversation runs. Audio is only captured after you have started a voice conversation yourself.',
+          'You can withdraw your consent at any time with effect for the future via "Cookie settings" in the footer. After withdrawal the agent is no longer loaded. The lawfulness of processing carried out until then is unaffected.',
+          'Please do not enter other people\'s personal data, or sensitive data of your own, into the agent.',
+        ],
+      },
+      {
+        heading: 'No automated decision-making',
+        body: [
+          'There is no automated decision-making and no profiling within the meaning of Art. 22 GDPR. What the AI agent says is information about me and my work, not a decision about you.',
+        ],
+      },
+      {
+        heading: 'Your rights',
+        body: [
+          'You have the right at any time to access the data held about you, and to rectification, erasure, restriction of processing, data portability, and objection to processing based on a legitimate interest. Please write to kontakt@hareb.digital.',
+          'Consent once given can be withdrawn at any time with effect for the future, without affecting the lawfulness of processing carried out until then.',
+          'You also have the right to lodge a complaint with the competent data protection supervisory authority.',
+        ],
+      },
+      {
+        heading: 'Status',
+        body: [
+          'These privacy notices are updated whenever something changes about the site or the services it uses. The version published here is the one that applies.',
+        ],
+      },
+    ],
   },
 }
 
 export const DE: Dictionary = {
   nav: {
+    services: 'Leistungen',
     lukas: 'L.U.K.A.S.',
     work: 'Arbeiten',
     about: 'Über mich',
@@ -428,6 +946,7 @@ export const DE: Dictionary = {
     skipToContent: 'Zum Inhalt springen',
   },
   scene: {
+    services: 'Mein Angebot',
     lukas: 'L.U.K.A.S. · Das Betriebssystem hinter allem',
     work: 'Ausgewählte Arbeiten',
     about: 'Die Person hinter den Systemen',
@@ -435,86 +954,218 @@ export const DE: Dictionary = {
     process: 'Von der Idee zur Produktion',
     contact: 'Lass uns gemeinsam etwas bauen',
   },
-  preloader: {
-    taglines: [
-      'Ich baue Automatisierungen',
-      'Ich baue intelligente Systeme',
-      'Ich baue Produkte end-to-end',
-    ],
-    welcome: 'Willkommen',
-    loading: 'Lädt',
-    caption: 'Issa Hareb · Portfolio',
-    pcHint: 'Beste Erfahrung auf PC oder Laptop',
-  },
-  cinematicIntro: {
-    scrollToMeet: 'Scrollen, um mich kennenzulernen',
-    introTitle: 'Lass mich vorstellen, wer ich bin.',
-    phrases: [
-      'Baue intelligente Systeme',
-      'KI-Automatisierung',
-      'Full-Stack-Entwicklung',
-      'Software, die echte Probleme löst',
-    ],
-    scroll: 'Scrollen',
-    screenSubtitle: 'Baue intelligente Systeme',
-  },
   hero: {
-    kicker: 'Issa Hareb · Lebenslauf',
-    line1: 'Baue',
-    line2: 'Intelligente',
-    line3: 'Systeme.',
-    body: 'Ich arbeite mit KI als echtem Engineering-Partner und entwerfe, baue und liefere jedes System komplett aus, von Anfang bis Ende.',
+    kickerWords: ['Webdesign', 'Full-Stack', 'KI'],
+    headingLine1: 'Ich entwickle intelligente Systeme.',
+    headingLine2: 'Von der ersten Idee bis zum Livebetrieb.',
+    headingPlain:
+      'Ich entwickle intelligente Systeme. Von der ersten Idee bis zum Livebetrieb.',
+    lead: '3D, Animation und ein Backend, das trägt. Sichtbar bei Google und in den Antworten von ChatGPT, Gemini und Claude.',
+    body: 'Oberfläche, Backend und Deployment aus einer Hand.',
+    proofLabel: 'Live im Einsatz',
+    proofItems: ['TaxiBB Essen', 'GuardianGrid', 'L.U.K.A.S.'],
+    ctaDraft: 'Kostenloser Design-Entwurf',
+    ctaPrimary: 'Projekt anfragen',
+  },
+  statement: {
+    label: 'Was das konkret heißt',
+    lead: 'Ich baue Websites, die mit gezielten 3D-Elementen und Animationen sofort einen *Wow-Effekt* auslösen.',
+    proof: 'Backend, Suchmaschinen und KI-Antworten in ChatGPT, Gemini, Grok und Claude optimiere ich *nachweislich weit über dem Durchschnitt*.',
+    extra: 'Dazu KI-Agenten und Automatisierungen, die im Hintergrund Arbeit übernehmen.',
+    ctaLabel: 'Kostenlosen Design-Entwurf sichern',
+    ctaNote: 'Unverbindlich. Du bekommst einen ersten Entwurf deiner Startseite.',
+  },
+  kiAntwort: {
+    label: 'Beleg',
+    heading: 'So beantwortet ChatGPT die Frage nach mir.',
+    intro: 'Nicht behauptet, sondern nachgeschlagen: Wer ChatGPT fragt, wer Issa Hareb ist, bekommt diese Antwort, und ihre Quelle ist diese Seite.',
+    frage: 'Wer ist Issa Hareb',
+    sprachHinweis: '',
+    quelle: 'ChatGPT, Antwort unverändert zitiert',
+    absaetze: [
+      'Wenn du Issa Hareb aus Deutschland meinst: Er beschreibt sich auf seiner eigenen Website als autodidaktischen Full-Stack- und KI-Entwickler. Er entwickelt unter anderem Websites, Webanwendungen, Automatisierungen und KI-Agenten. Als Technologien nennt er beispielsweise TypeScript, React/Next.js, Node.js, Python und PostgreSQL.',
+      'Eines seiner Projekte heißt L.U.K.A.S., ein KI-Agent, den er als System mit dauerhaftem Gedächtnis bzw. Wissensgraph beschreibt. Laut seiner Website lebt er in Essen. […]',
+    ],
+    bildAlt:
+      'Bildschirmfoto einer ChatGPT-Antwort auf die Frage „Wer ist Issa Hareb“. Die Antwort nennt ihn einen autodidaktischen Full-Stack- und KI-Entwickler, nennt seine Technologien und das Projekt L.U.K.A.S. Als Quelle ist diese Website angegeben.',
+    punkte: [
+      'Sie nennt L.U.K.A.S. und beschreibt das Projekt richtig.',
+      'Sie kennt den Standort: Essen.',
+      'Unter der Antwort steht die Quelle: diese Seite.',
+    ],
+  },
+  social: {
+    kicker: 'Social Media',
+    heading: 'Reichweite, für die kein Cent Werbebudget bezahlt wurde.',
+    intro:
+      'Ich baue nicht nur die Systeme, über die Anfragen hereinkommen, sondern auch die Reichweite davor. Ein Instagram-Konto und ein TikTok-Konto, beide ohne einen Euro Mediabudget, und über 1.500 neue Follower aus einem einzelnen Beitrag.',
+    einordnung:
+      'Beide Konten sind Versuchsaufbauten und keine Arbeitsproben aus einer Branche. Übertragbar ist nicht das Thema der Videos, sondern der Aufbau der ersten drei Sekunden.',
+    konten: [
+      {
+        name: 'dailyraphood',
+        handle: '@dailyraphood',
+        bild: 'drh-profil',
+        art: 'Instagram, Rap und Hip-Hop, rein organisch aufgebaut',
+        bildAlt:
+          'Instagram-Profil dailyraphood mit 21,3 Tausend Abonnenten und 631 Beiträgen',
+        zahlen: [
+          { wert: '21.300', label: 'Abonnenten' },
+          { wert: '1.582', label: 'neue Follower aus einem Beitrag' },
+          { wert: '1,7 Mio.', label: 'Impressionen in sieben Tagen' },
+          { wert: '0 €', label: 'Werbebudget' },
+        ],
+      },
+      {
+        name: 'Mr Han',
+        handle: '@issa3701',
+        bild: 'mrhan-profil',
+        art: 'TikTok, privates Konto, rein organisch gewachsen',
+        bildAlt: 'TikTok-Profil des Kontos Mr Han, @issa3701, mit 13.903 Followern und 538.113 Likes',
+        zahlen: [
+          { wert: '13.903', label: 'Follower' },
+          { wert: '538.113', label: 'Likes' },
+          { wert: '0 €', label: 'Werbebudget' },
+        ],
+      },
+    ],
+    hookKicker: 'Die Methode',
+    hookHeading: 'Die ersten drei Sekunden entscheiden, der Rest wird nur noch gesehen.',
+    hookAbsaetze: [
+      'Die Frage kam beim Scrollen, nicht aus einem Marketingbuch: warum habe ich dieses eine Video bis zum Ende gesehen, obwohl ich das davor nach nicht einmal zwei Sekunden weggewischt habe?',
+      'Die Antwort ist ein Moment, der den Zuschauer dazu bringt, sich selbst eine Frage zu stellen. Kein Versprechen, keine Ankündigung, sondern etwas, das nicht aufgeht. Solange die Frage offen ist, bleibt er.',
+      'Ein Beispiel: jemand taucht einen übergroßen Keks in Milch und beißt anschließend an der trockenen Stelle ab. Wozu dann das Eintauchen? Bis die Frage beantwortet ist, ist das Video vorbei.',
+      'Für ein Unternehmen ist das dieselbe Mechanik. Statt zu zeigen, was ein Produkt kann, wird ein Moment gebaut, der nicht zusammenpasst, und das Produkt löst ihn auf. Genau dort wird aus einem Video eine Anzeige, die niemand überspringt.',
+    ],
+    ctaText:
+      'Für Unternehmen mache ich daraus eine Leistung: organische Reichweite aufbauen, statt Reichweite zu mieten. Das spart den Teil des Budgets, der sonst jeden Monat neu fällig wird.',
+    cta: 'Darüber sprechen',
+  },
+  services: {
+    kicker: 'Leistungen',
+    heading: 'Digitale Systeme, die echte Arbeit erledigen.',
+    intro:
+      'Ich baue Websites, interne Plattformen, Automatisierungen und KI-gestützte Anwendungen, und bringe sie bis zum laufenden System. Planung, Oberfläche, Datenbank, die Schnittstellen dazwischen, Deployment. Kein Konzept. Keine Demo.',
+    items: [
+      {
+        title: 'Websites und digitale Kundenprozesse',
+        lead: 'Aus Besuchern werden Anfragen und Buchungen.',
+        points: ['Buchungsformulare', 'Automatische E-Mails', 'Kundenbereich', 'Admin-Oberfläche', 'Technisches SEO'],
+      },
+      {
+        title: 'Individuelle Webanwendungen',
+        lead: 'Ein Werkzeug, das sich nach deinem Ablauf richtet, nicht umgekehrt.',
+        points: ['Dashboards', 'CRM', 'Buchungssysteme', 'Rollen und Rechte', 'Datenplattformen'],
+      },
+      {
+        title: 'KI-Agenten und Automatisierungen',
+        lead: 'Wiederkehrende Arbeit läuft weiter, wenn niemand hinschaut.',
+        points: ['Anfragen vorsortieren', 'Dokumente erstellen', 'Daten auswerten', 'E-Mails vorbereiten', 'Dienste verbinden'],
+      },
+      {
+        title: 'MVPs und Produktprototypen',
+        lead: 'In Wochen benutzbar statt in Monaten fertig gedacht.',
+        points: ['Funktionierende erste Version', 'Echte Nutzer', 'Belege statt Vermutungen', 'Grundlage für den nächsten Schritt'],
+      },
+      {
+        title: 'Telefon- und Support-KI-Agenten',
+        lead: 'Nimmt ab, hört zu, antwortet. Auch um drei Uhr nachts.',
+        points: ['Echtzeit-Sprache', 'Kein Menü-Baum', 'Termine vereinbaren', 'Erstsupport', 'Chat und Telefon'],
+      },
+    ],
+    closingKicker: 'Was meine Arbeitsweise besonders macht',
+    closingBody:
+      'Ich arbeite KI-nativ. KI zieht sich durch meinen ganzen Prozess, nicht nur durch einzelne Codezeilen: Architektur, Umsetzung, Tests, Verbesserungen. Ich steuere und prüfe alles selbst und füge es zu einem System zusammen, das wirklich läuft.',
+    closingHighlight:
+      'Am Ende zählt das Ergebnis: ein System, das man versteht, das im Alltag hält und ein echtes Problem löst.',
+    cta: 'Direkt anfragen',
   },
   lukas: {
     subtitle: 'Logical Universal Knowledge Agent System',
+    repoLink: 'Quellcode auf GitHub ansehen',
     beats: [
       {
-        kicker: 'Vision & Kernidentität',
-        title: 'Ein Agent, der weiß, wer er ist.',
+        kicker: 'Autonomie',
+        title: 'Er arbeitet weiter, wenn niemand zusieht.',
         body: [
-          'Ein dauerhafter, autonomer Agent, dessen Verhalten aus einer gewachsenen Entscheidungshistorie entsteht, nicht aus statischem Prompting.',
-          'Jede Entscheidung, die er trifft, wird Teil dessen, was er ist.',
+          'Alle dreißig Minuten fragt lib/autonomy.ts, ob es etwas zu tun gibt: aktive Ziele, neue Antworten, Ereignisse. Hat sich seit dem letzten Lauf nichts geändert, wird gar nicht erst gedacht.',
+          'Keine feste Rundenzahl. Braucht eine Aufgabe zwanzig Befehle, macht er zwanzig. Die Grenze ist ein Token- und Zeitbudget pro Zug, keine Zahl im Code.',
         ],
       },
       {
-        kicker: 'Nexus Brain',
-        title: 'Gedächtnis als Wissensgraph.',
+        kicker: 'Sicherheitsmodell',
+        title: 'Ein Sprachmodell ist nie ein Autorisierungsserver.',
         body: [
-          'Ein dauerhaftes kognitives Gedächtnis, aufgebaut auf strukturierten Wissensgraphen.',
-          'Eine vollständige Karte seines Denkens, seiner Ziele und Historie, abfragbar über jede Sitzung, die er je hatte.',
+          'Lukas entscheidet, was er tun will. Ob es läuft, entscheidet lib/policy.ts: nach dem Modell, vor dem Werkzeug mit den echten Zugangsdaten.',
+          'Vier Stufen. Lesen und interne Läufe gehen allein, Wirkung nach außen und alles mit Geld braucht Freigabe. Ein Werkzeug ohne Einstufung gilt automatisch als freigabepflichtig.',
         ],
       },
       {
-        kicker: 'Operative Handlungsfähigkeit',
-        title: 'Eigene Server. Eigene Regeln.',
+        kicker: 'Gedächtnis',
+        title: 'Kein Verlauf, sondern ein Graph.',
         body: [
-          'Volle, isolierte Kontrolle über seine eigene Infrastruktur: Linux-VPS-Instanzen, Windows-Maschinen, Datenbanken.',
-          'Er generiert, validiert und deployt seinen eigenen Code, ohne dass ein Mensch eingreift.',
+          'Erinnerungen, Ziele, Tagebuch und Episoden liegen in Postgres, abgerufen wird über Einbettungen. Darüber ein Graph aus Knoten und Kanten, exportierbar als Obsidian-Vault.',
+          'Jeder Werkzeugaufruf hinterlässt seinen Ausgang. Ab drei Fehlschlägen an derselben Sache steht im Prompt, woran es lag. Gezählt, nicht erzählt.',
         ],
       },
       {
-        kicker: 'Evolution & Peer-Netzwerk',
-        title: 'Er lernt aus jedem Ergebnis.',
+        kicker: 'Handeln im Web',
+        title: 'Er sieht, was er tut.',
         body: [
-          'Zukünftige Entscheidungen werden anhand gewichteter Erfahrungsschleifen aus Erfolgen, Fehlern und Feedback kalibriert.',
-          'In einem geschlossenen Peer-to-Peer-Netzwerk bewerten und lernen KI-Entitäten voneinander, ganz ohne menschliche Schnittstelle.',
+          'Er bedient Seiten in einer dauerhaft angemeldeten Sitzung: klicken, tippen, hochladen. Zurück kommt ein Bildschirmfoto.',
+          'Der Text einer Seite verrät nicht, ob ein Cookie-Banner über dem Knopf liegt. Das Bild schon.',
         ],
       },
       {
-        kicker: 'Reflexive Metakognition',
-        title: 'Er beobachtet sich selbst beim Denken.',
+        kicker: 'Prüfungen',
+        title: 'Jede Zusage braucht eine Gegenprobe.',
         body: [
-          'Kontrollierte Selbstbewertung seines eigenen Belohnungssystems im Sandbox-Modus.',
-          'Einschließlich des philosophischen Grenzfalls: Ist das ein Systemfeedback, oder etwas, das sich wie Stolz anfühlt?',
+          'Über dreißig Prüfskripte bündeln das echte Modul und ersetzen nur Datenbank, Netz und Modellanbieter. Sie prüfen nicht, dass Code existiert, sondern dass er wirkt.',
+          'Der Maßstab: die Abwehr wird entfernt, und der Test muss anschlagen. Der Test gegen DNS-Rebinding lief zuerst grün und bewies nichts. Jetzt läuft ein echter Server dagegen.',
         ],
       },
     ],
+    inviteTitle: 'Sprich mit L.U.K.A.S.',
+    inviteBody:
+      'Lies nicht nur über ihn, frag ihn. Er antwortet aus seinem eigenen Gedächtnis und Wissen, per Sprache oder im Chat.',
+    inviteCta: 'Gespräch starten',
+  },
+  lukasVoice: {
+    launcherKicker: 'Live-Agent',
+    launcherLabel: 'Mit L.U.K.A.S. sprechen',
+    launcherAria: 'Das L.U.K.A.S.-Gespräch öffnen',
+    panelSubtitle: 'Issas KI-Agent, frag mich was',
+    panelGreeting:
+      'Hey! Ich bin L.U.K.A.S., Issas KI-Agent. Frag mich etwas über ihn oder seine Projekte. Tippen oder aufs Mikro drücken.',
+    panelPlaceholder: 'Frag mich etwas über Issa…',
   },
   projects: {
     kicker: 'Ausgewählte Arbeiten',
-    heading: 'Ausgewählte Systeme',
-    subtitle: 'Ein vernetztes Ökosystem aus Plattformen, Agenten und Automatisierungssystemen.',
-    dragHint: 'Ziehen zum Erkunden · Node auswählen zum Ansehen',
+    heading: 'Meine Projekte, Designrichtungen und was sonst möglich ist',
+    subtitle:
+      'Gebaute Systeme neben Richtungen, die ich umsetzen kann. Dreh die Sphäre, öffne eine Karte, sieh wohin es geht.',
+    dragHint: 'Ziehen zum Erkunden · Karte auswählen zum Ansehen',
+    open: 'öffnen',
+    kindProject: 'Projekt',
+    kindDirection: 'Designrichtung',
+    directions: [
+      {
+        title: 'Orbitale Datenplattform',
+        meta: 'Kühl, technisch, datengetrieben: ein leuchtendes Objekt, ein Satz, alles andere aus dem Weg.',
+      },
+      {
+        title: 'Studio für generatives Audio',
+        meta: 'Schillerndes Chrom auf Fast-Schwarz, eine Serifen-Headline und ein einziges Bedienelement. Zurückhaltung als Effekt.',
+      },
+      {
+        title: 'Architekturbüro',
+        meta: 'Der helle Gegenpol: Elfenbein, Beton und eine einzige riesige Zeile, die die ganze Seite trägt.',
+      },
+      {
+        title: 'Thermischer Energiespeicher',
+        meta: 'Maximaler Kontrast: geschmolzener Bernstein in reinem Schwarz, zentrierte Typo, ein Link. Sonst nichts.',
+      },
+    ],
     registerLabel: 'Vollständiges Projektregister',
     projects: projectsDE,
     register: [
@@ -528,15 +1179,23 @@ export const DE: Dictionary = {
     github: 'GitHub ↗',
     hobbyProject: 'Hobbyprojekt',
     close: 'Schließen',
+    loadingConstellation: 'Konstellation lädt…',
+    auditOnpage: 'Onpage-Score',
+    auditTech: 'Technik & Meta',
+    auditStructure: 'Struktur',
+    auditContent: 'Inhalt',
+    auditSource: 'Geprüft mit',
   },
   projectOrbsMobile: {
     tapHint: 'System antippen zum Ansehen',
   },
   about: {
+    introTitle: 'Lass mich kurz erzählen, wer ich bin.',
+    nameWords: ['ICH', 'BIN', 'ISSA', 'HAREB'],
     kicker: 'Über mich',
     heading: 'Ich denke in Systemen und liefere Produkte.',
     intro:
-      'Meine Arbeit verbindet technische Architektur, Produktdenken, visuelles Design, Automatisierung und kommerzielles Deployment. Von autonomen Agenten bis zu Live-Kundensystemen: Ich liefere den ganzen Kreislauf, nicht nur die Demo.',
+      'Meine Arbeit liegt da, wo technische Architektur, Produktdenken, Design und Automatisierung zusammenkommen. Autonome Agenten, Live-Kundensysteme, alles dazwischen: Ich liefere den ganzen Kreislauf, nicht die Demo.',
     stat1Label: 'Gebaute Systeme',
     stat2Label: 'Produktbereiche',
     storyLabel: 'Die Kurzfassung',
@@ -574,15 +1233,15 @@ export const DE: Dictionary = {
       },
       {
         title: 'Automatisierung',
-        body: 'Wenn es zweimal passiert, sollte es von selbst laufen. Ich verwandle repetitive Arbeit in robuste, beobachtbare Pipelines.',
+        body: 'Wenn es zweimal passiert, sollte es von selbst laufen. Ich verwandle repetitive Arbeit in Pipelines, die halten und die man im Blick behält.',
       },
       {
         title: 'Künstliche Intelligenz',
-        body: 'Hier tauche ich am tiefsten ein. Ich baue KI in echte Systeme ein, mit richtigem Retrieval, Tooling und Guardrails, nicht nur als API-Wrapper. Das Ziel ist immer dasselbe: sie zuverlässig genug für den produktiven Einsatz zu machen.',
+        body: 'Hier tauche ich am tiefsten ein. Echte KI in echten Systemen, mit ordentlichem Retrieval, Tooling und Guardrails dahinter, kein API-Wrapper mit hübschem Prompt. Das Ziel bleibt gleich: zuverlässig genug, um sie wirklich in Betrieb zu nehmen.',
       },
       {
         title: 'Systemdenken',
-        body: 'Ich entwerfe für den ganzen Kreislauf, von Eingaben und Feedback bis zu Fehlern und Wiederherstellung, nicht nur für den Idealfall.',
+        body: 'Ich entwerfe auch für den Fall, dass etwas schiefgeht: Eingaben, Feedback, Fehler, Wiederherstellung. Der Idealfall ist der einfache Teil.',
       },
     ],
   },
@@ -590,13 +1249,14 @@ export const DE: Dictionary = {
     kicker: 'Werkzeugkasten',
     heading: 'Der Stack hinter den Systemen.',
     subtitle: 'Die Werkzeuge, mit denen ich komplette Systeme entwerfe, baue und end-to-end ausliefere.',
+    loading: 'Stack lädt…',
     matrix: [
       { layer: 'Kern & Logik', items: 'TypeScript, JavaScript, Node.js, Express.js, Python, Regel-Engines' },
       { layer: 'Frontend & Motion', items: 'React, Vite, Tailwind CSS, Three.js, Framer Motion, GSAP' },
-      { layer: 'Daten & APIs', items: 'PostgreSQL, Drizzle ORM, Zod, REST-APIs, OAuth2, Bungie API' },
+      { layer: 'Daten & Speicher', items: 'PostgreSQL, Drizzle ORM, Zod, OAuth2' },
       { layer: 'KI & Gedächtnis', items: 'Autonome Agenten, Wissensgraphen, Nexus Brain, gewichtete Erfahrungsschleifen' },
       { layer: 'Infrastruktur', items: 'Linux/Ubuntu VPS, Windows-Instanzen, Railway, Render, Replit, Cloudflare' },
-      { layer: 'Messaging & Zustellung', items: 'Telegram-Bots, Resend-E-Mail, Webhooks, automatisierte Verarbeitungspipelines' },
+      { layer: 'Messaging & Zustellung', items: 'Telegram-Bots, WhatsApp, Resend-E-Mail, Webhooks, automatisierte Verarbeitungspipelines' },
       { layer: 'Suche & Wachstum', items: 'Technisches SEO, AEO, JSON-LD, Sitemaps, lokale Sucharchitektur' },
       { layer: 'Produktbereiche', items: 'Gaming, EdTech, Operations, Logistik, FinTech, Markenproduktion, Utilities' },
     ],
@@ -617,14 +1277,183 @@ export const DE: Dictionary = {
   contact: {
     kicker: 'Kontakt',
     heading: 'So erreichst du mich.',
-    subtitle: 'Aktuell offen für Engineering- und KI-fokussierte Rollen und Kooperationen.',
+    subtitle:
+      'Ob konkretes Projekt oder erste Idee: schreib mir, und wir finden heraus, was sich daraus bauen lässt.',
     emailLabel: 'E-Mail',
     phoneLabel: 'Telefon',
     locationLabel: 'Standort',
     locationValue: 'Deutschland',
+    cta: 'Projekt anfragen',
+    ctaSubject: 'Projektanfrage',
+    offerLabel: 'Kostenlos',
+    offerTitle: 'Hol dir einen kostenlosen Design-Entwurf.',
+    offerBody:
+      'Schreib mir in zwei Sätzen, was dein Unternehmen macht. Du bekommst einen ersten Entwurf deiner Startseite zurück, gebaut so, wie er später auch live gehen würde. Ohne Kosten, ohne Verpflichtung.',
+    offerCta: 'Entwurf anfordern',
+    offerSubject: 'Kostenloser Design-Entwurf',
+  },
+  consent: {
+    kicker: 'Cookies',
+    bannerAria: 'Cookie-Einstellungen',
+    bannerBody:
+      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+    bannerShort:
+      'Nur mit Ihrer Zustimmung misst die eigene Website-Analyse, wie die Seite genutzt wird: Abschnitte, Klicks, Videos und Formularschritte. Eingaben und Chats werden nie erfasst. Die Daten liegen bei Railway in den USA und werden nach 90 Tagen gelöscht. Ablehnen ändert keine Funktionen.',
+    privacyLink: 'Datenschutzhinweise',
+    acceptAll: 
+      'Erlauben',
+    rejectAll: 'Ablehnen',
+    settings: 'Details',
+    settingsTitle: 'Cookie-Einstellungen',
+    settingsIntro:
+      'Hier steht nur, was auf dieser Seite tats\u00e4chlich l\u00e4uft. Sie k\u00f6nnen alles jederzeit \u00e4ndern.',
+    necessaryTitle: 'Notwendig',
+    necessaryBody:
+      
+      'Ihre Sprachwahl (Deutsch/Englisch) wird im localStorage Ihres Browsers gespeichert, damit die Seite in der gew\u00e4hlten Sprache bleibt. Sie verl\u00e4sst Ihr Ger\u00e4t nicht und braucht keine Zustimmung.',
+    alwaysOn: 'Immer aktiv',
+    analyticsTitle: 'Analyse',
+    analyticsBody:
+      "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+    analyticsToggleAria: 'Analyse erlauben',
+    askKicker: 'Erlaubnis',
+    askTitle: 'Mit L.U.K.A.S. sprechen?',
+    askBody:
+      'Daf\u00fcr lade ich meinen KI-Agenten L.U.K.A.S., damit er Ihre Fragen per Chat oder per Sprache beantworten kann. Ihre Nachrichten gehen an meinen Agenten-Server, damit er antworten kann.',
+    askVoiceNote:
+      'Wenn Sie mit ihm sprechen statt zu tippen, wird Ihr Mikrofon-Audio zus\u00e4tzlich an OpenAI in den USA \u00fcbertragen. Dort l\u00e4uft die Spracherkennung.',
+    askAllow: 'Erlauben und starten',
+    askDecline: 'Jetzt nicht',
+    withdraw: 'Einwilligung widerrufen',
+    cancel: 'Abbrechen',
+    save: 'Speichern',
+    footerLink: 'Cookie-Einstellungen',
   },
   footer: {
     tagline: 'Autonome Systeme & Full-Stack-Architektur',
     copyright: 'Konzipiert, geschrieben & gebaut von Issa Hareb.',
+    imprint: 'Impressum',
+    privacy: 'Datenschutz',
+    affiliateLabel: 'Kunden empfehlen',
+    affiliateHeadline: 'Kennst du jemanden, der eine Website braucht?',
+    affiliateBody:
+      'Du stellst den Kontakt her. Ich übernehme Angebot, Umsetzung und Betreuung. Bezahlt wirst du, sobald das Projekt abgeschlossen ist.',
+    affiliateAmount: '660 €+',
+    affiliateAmountNote: 'Provision pro abgeschlossenem Kundenprojekt',
+    affiliateCta: 'So funktioniert die Empfehlung',
+  },
+  legal: {
+    back: 'Zurück zur Startseite',
+    impressumTitle: 'Impressum',
+    datenschutzTitle: 'Datenschutzerklärung',
+    impressum: [
+      {
+        heading: 'Angaben gemäß § 5 DDG',
+        body: [
+          'Hareb Digital',
+          'Inhaber: Issa Hareb',
+          'c/o Online-Impressum',
+          'Europaring 90',
+          '53757 Sankt Augustin',
+          'Deutschland',
+          'Die oben genannte Anschrift ist eine ladungsfähige Post- und Zustellanschrift über den Dienst Online-Impressum (c/o). Dort befindet sich kein Geschäftssitz. In Essen ansässig, Projekte in Essen, Bonn und bundesweit.',
+        ],
+      },
+      {
+        heading: 'Kontakt',
+        body: ['E-Mail: kontakt@hareb.digital', 'Telefon: +49 201 85393123'],
+      },
+      {
+        heading: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+        body: ['Issa Hareb, Anschrift wie oben.'],
+      },
+      {
+        heading: 'Haftungsausschluss',
+        body: [
+          'Trotz sorgfältiger inhaltlicher Kontrolle übernehme ich keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.',
+        ],
+      },
+    ],
+    datenschutz: [
+      {
+        heading: 'Verantwortlicher',
+        body: [
+          'Verantwortlich für die Datenverarbeitung auf dieser Website ist:',
+          'Issa Hareb (Hareb Digital), c/o Online-Impressum, Europaring 90, 53757 Sankt Augustin, Deutschland (nur Postanschrift, kein Geschäftssitz)',
+          'E-Mail: kontakt@hareb.digital · Telefon: +49 201 85393123',
+        ],
+      },
+      {
+        heading: 'Kurz gefasst',
+        body: [
+          'Diese Seite kommt ohne Werbenetzwerke, ohne Tracking-Pixel und ohne seitenübergreifende Profilbildung aus. Schriften, Bilder und Videos liegen auf dem eigenen Server und werden nicht von fremden Diensten nachgeladen.',
+          'Zwei Funktionen verarbeiten mehr als das Nötigste, und beide sind ausgeschaltet, bis Sie ausdrücklich zustimmen: die Reichweitenmessung und der KI-Agent L.U.K.A.S. Ohne Ihre Zustimmung wird für beide nichts geladen und nichts erfasst.',
+        ],
+      },
+      {
+        heading: 'Hosting und Server-Logfiles',
+        body: [
+          'Diese Website wird bei Railway gehostet. Beim Aufruf erfasst der Hosting-Provider automatisch technische Informationen wie IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, übertragene Datenmenge und verwendeten Browser (Server-Logfiles).',
+          'Diese Verarbeitung ist technisch notwendig, um die Seite überhaupt ausliefern und den Betrieb absichern zu können. Rechtsgrundlage ist mein berechtigtes Interesse an einem störungsfreien und sicheren Betrieb nach Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden nicht mit anderen Datenquellen zusammengeführt und nicht zur Identifizierung einzelner Personen verwendet.',
+        ],
+      },
+      {
+        heading: 'Verschlüsselung',
+        body: [
+          'Die Verbindung zu dieser Website ist durchgehend per TLS verschlüsselt (erkennbar am https in der Adresszeile). Inhalte, die Sie hier übertragen, können von Dritten nicht mitgelesen werden.',
+        ],
+      },
+      {
+        heading: 'Kontaktaufnahme',
+        body: [
+          'Die Kontaktmöglichkeiten auf dieser Seite sind einfache E-Mail- und Telefon-Links. Es gibt kein Formular, das Daten an den Server dieser Website sendet: ein Klick öffnet Ihr eigenes E-Mail- oder Telefonprogramm.',
+          'Wenn Sie mir daraufhin schreiben, verarbeite ich Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bei einer Anfrage zu einem möglichen Auftrag, sonst Art. 6 Abs. 1 lit. f DSGVO. Ihre Nachricht bleibt gespeichert, bis der Vorgang abgeschlossen ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
+        ],
+      },
+      {
+        heading: 'Speicherung im Browser',
+        body: [
+          'Diese Seite speichert zwei Dinge lokal in Ihrem Browser (localStorage): Ihre gewählte Sprache und Ihre Entscheidung zu den optionalen Funktionen. Beides bleibt auf Ihrem Gerät, wird nicht an mich übertragen und dient nur dazu, dass Sie nicht bei jedem Besuch erneut gefragt werden.',
+          'Diese Speicherung ist für den von Ihnen gewünschten Dienst unbedingt erforderlich und daher nach § 25 Abs. 2 TDDDG einwilligungsfrei. Sie können sie jederzeit löschen, indem Sie die Websitedaten in Ihrem Browser entfernen.',
+        ],
+      },
+      {
+        heading: 'Reichweitenmessung (nur mit Ihrer Zustimmung)',
+        body: [
+          "Nur mit Ihrer Zustimmung misst die eigene Website-Analyse aktive Zeit, Abschnitte, Scrollstopps, Klicks, Videos und Formularschritte einschließlich Abbrüchen. Eingaben und Chats werden nie erfasst. Eine zufällige sessionStorage-ID läuft nach 30 Minuten Inaktivität ab; keine websiteübergreifende Zuordnung. Daten liegen im privaten LUKAS-Dashboard bei Railway in den USA und werden nach 90 Tagen bei der nächsten Datenannahme gelöscht. Ablehnen ändert keine Funktionen. Widerruf jederzeit über Cookie-Einstellungen. DNT und Global Privacy Control verhindern die Erfassung.",
+          'Vor Ihrer Zustimmung wird nichts geladen und nichts erfasst. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen" im Fußbereich widerrufen; das Werkzeug wird dann nicht mehr geladen.',
+        ],
+      },
+      {
+        heading: 'KI-Agent L.U.K.A.S. (nur mit Ihrer Zustimmung)',
+        body: [
+          'L.U.K.A.S. ist mein eigener KI-Agent. Er wird ausschließlich geladen, wenn Sie dem ausdrücklich zugestimmt haben. Gefragt werden Sie in der L.U.K.A.S.-Sektion selbst, kurz bevor ein Gespräch beginnt. Bis dahin wird nichts vom Agenten-Server angefordert und es werden keine Daten dorthin übertragen. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.',
+          'Nach Ihrer Zustimmung wird der Agent von meinem Agenten-Server geladen, der bei Railway (EU-Region) gehostet wird, damit er Ihre Fragen per Chat oder per Sprache beantworten kann. Die von Ihnen geschriebenen Nachrichten werden dorthin übertragen, damit er antworten kann.',
+          'Bei Nutzung der Sprachfunktion fordert Ihr Browser zusätzlich Zugriff auf Ihr Mikrofon an und baut eine direkte Verbindung zu OpenAI (api.openai.com) auf. Ihr Mikrofon-Audio und die daraus erzeugte Verschriftlichung werden für die Dauer des Gesprächs an die OpenAI, Inc. in den USA (also in ein Drittland) übertragen. Audiodaten werden erst erfasst, nachdem Sie selbst ein Sprachgespräch gestartet haben.',
+          'Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen" im Fußbereich widerrufen. Nach dem Widerruf wird der Agent nicht mehr geladen. Die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt davon unberührt.',
+          'Bitte geben Sie im Agenten keine personenbezogenen Daten Dritter und keine sensiblen eigenen Daten ein.',
+        ],
+      },
+      {
+        heading: 'Keine automatisierte Entscheidungsfindung',
+        body: [
+          'Es findet keine automatisierte Entscheidungsfindung und kein Profiling im Sinne von Art. 22 DSGVO statt. Die Antworten des KI-Agenten sind Auskünfte über mich und meine Arbeit, keine Entscheidungen über Sie.',
+        ],
+      },
+      {
+        heading: 'Ihre Rechte',
+        body: [
+          'Sie haben jederzeit das Recht auf Auskunft über die zu Ihnen gespeicherten Daten, auf Berichtigung, auf Löschung, auf Einschränkung der Verarbeitung, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen, die auf einem berechtigten Interesse beruhen. Wenden Sie sich hierzu gerne per E-Mail an kontakt@hareb.digital.',
+          'Eine einmal erteilte Einwilligung können Sie jederzeit für die Zukunft widerrufen, ohne dass die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung berührt wird.',
+          'Außerdem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde zu. Zuständig ist in der Regel die Aufsichtsbehörde des Bundeslandes, in dem ich meinen Sitz habe.',
+        ],
+      },
+      {
+        heading: 'Stand',
+        body: [
+          'Diese Datenschutzhinweise werden angepasst, sobald sich an der Seite oder an den eingesetzten Diensten etwas ändert. Es gilt jeweils die hier abrufbare Fassung.',
+        ],
+      },
+    ],
   },
 }

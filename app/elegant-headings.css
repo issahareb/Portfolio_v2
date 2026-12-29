@@ -1,0 +1,27 @@
+/* Remove remaining duplicate or terminal-like labels without altering genuine
+   code/terminal elements elsewhere on the site. */
+
+/* Projects already has a full section headline; the old kicker is redundant. */
+#work > div:first-child > div:first-child {
+  display: none;
+}
+
+/* Project metadata stays compact, but uses the normal interface typeface. */
+#work .font-label {
+  font-family: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* L.U.K.A.S. beats are strong enough with title + body; remove the little
+   terminal-style kicker above each title. */
+#lukas [data-beat] > span {
+  display: none;
+}
+
+#lukas [data-lukas-sub],
+#lukas a.font-label {
+  font-family: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.01em !important;
+  font-weight: 500;
+}
